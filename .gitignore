@@ -129,3 +129,9 @@ Module.symvers
 Mkfile.old
 Makefile.old
 dkms.conf
+
+# Pycache
+src/**/__pycache__/
+src/**/*.pyc
+src/**/*.pyo
+src/**/*.pyd
