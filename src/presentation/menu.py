@@ -1,15 +1,5 @@
 import curses
-
-class BaseScreen:
-    def __init__(self, manager) -> None:
-        self.manager = manager
-
-    def draw(self, stdscr):
-        raise NotImplementedError
-
-    def handle_input(self, key):
-        raise NotImplementedError
-
+from .base import BaseScreen
 
 class MenuScreen(BaseScreen):
     def __init__(self, manager) -> None:
@@ -65,30 +55,11 @@ class MenuScreen(BaseScreen):
 
             if option == 0:
                 # TODO: подключить экран игры
-                self.manager.message("Запуск новой игры...")
+                self.manager.message("Entering new game...")
             elif option == 1:
-                self.manager.message("Продолжение игры (пока заглушка)")
+                self.manager.message("Resume game [TEMP]")
             elif option == 2:
-                self.manager.message("Таблица рекордов (пока заглушка)")
+                self.manager.message("Records [TEMP]")
             elif option == 3:
                 self.manager.running = False
 
-
-class ScreenManager:
-    def __init__(self):
-        self.screen = MenuScreen(self)
-        self.running = True
-
-    def message(self, text):
-        self.temp_message = text
-
-    def loop(self, stdscr):
-        while self.running:
-            self.screen.draw(stdscr)
-
-            if hasattr(self, "temp_message"):
-                stdscr.addstr(1, 2, f"[INFO] {self.temp_message}")
-                del self.temp_message
-
-            key = stdscr.getch()
-            self.screen.handle_input(key)
