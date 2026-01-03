@@ -57,3 +57,23 @@ class PlayerController:
 
         player.x = new_x
         player.y = new_y
+
+    def try_go_up(self):
+        level = self.game.dungeon.get_current_level()
+        player = self.game.player
+
+        if (player.x, player.y) == level.stairs_down:
+            new_level = self.game.dungeon.go_down()
+            player.x, player.y = new_level.stairs_up
+            new_level.reset_visability()
+            new_level.reveal_around(player.x, player.y)
+
+    def try_go_down(self):
+        level = self.game.dungeon.get_current_level()
+        player = self.game.player
+
+        if (player.x, player.y) == level.stairs_up:
+            new_level = self.game.dungeon.go_down()
+            player.x, player.y = new_level.stairs_down
+            new_level.reset_visability()
+            new_level.reveal_around(player.x, player.y)
