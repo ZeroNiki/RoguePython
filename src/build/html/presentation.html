@@ -182,20 +182,27 @@ running: Состояния запуска окна</p>
 <dt class="sig sig-object py" id="presentation.menu.MenuScreen">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.menu.</span></span><span class="sig-name descname"><span class="pre">MenuScreen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.MenuScreen" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="#presentation.base.BaseScreen" title="presentation.base.BaseScreen"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseScreen</span></code></a></p>
+<p>Главное меню. Появляется При самом запуске</p>
+<dl class="simple">
+<dt>Аттрибуты:</dt><dd><p>manager: мэнеджер окон</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.MenuScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.MenuScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Отрисовка экрана
-:type stdscr: 
-:param stdscr: Основной экран</p>
+<dd><p>Класс отрисовки который взят из BaseScreen</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.MenuScreen.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.MenuScreen.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Обработка нажатия клавиш
-:type key: 
-:param key: Клавиша</p>
+<dd><p>Обработка ввода пользователя</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="presentation.menu.MenuScreen.items">
+<span class="sig-name descname"><span class="pre">items</span></span><a class="headerlink" href="#presentation.menu.MenuScreen.items" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Индекс текущего выделенного пункта меню</p>
 </dd></dl>
 
 </dd></dl>
