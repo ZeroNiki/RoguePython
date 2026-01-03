@@ -25,13 +25,14 @@ class GameScreen(BaseScreen):
         curses.curs_set(0)
         level = self.game.dungeon.get_current_level()
         player = self.game.player
+        level.reveal_around(player.x, player.y, radius=5)
 
         for y in range(level.height):
             for x in range(level.width):
-                if x == player.x and y == player.y:
-                    ch = "@"
+                if not level.visible[y][x]:
+                    ch = " "
                 else:
-                    ch = level.tiles[y][x]
+                    ch = "@" if (x == player.x and y == player.y) else level.tiles[y][x]
 
                 stdscr.addch(y, x, ch)
 
