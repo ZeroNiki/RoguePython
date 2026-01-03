@@ -1,0 +1,38 @@
+import curses
+
+class PlayerController:
+    def __init__(self, game_state) -> None:
+        self.game = game_state
+
+    def handle_input(self, key):
+        dx, dy = 0, 0
+
+        if key == curses.KEY_UP or key in (ord('w'), ord('W')):
+            dy = -1
+        elif key == curses.KEY_DOWN or key in (ord('s'), ord('S')):
+            dy = 1
+        elif key == curses.KEY_LEFT or key in (ord('a'), ord('A')):
+            dx = -1
+        elif key == curses.KEY_RIGHT or key in (ord('d'), ord('D')):
+            dx = 1
+
+        self.move_player(dx, dy)
+
+
+    def move_player(self, dx, dy):
+        level = self.game.dungeon.get_current_level()
+        player = self.game.player
+
+        new_x = player.x + dx
+        new_y = player.y + dy
+
+        if new_x < 0 and new_x > level.width:
+            return
+        if new_y < 0 and new_y > level.width:
+            return
+
+        if level.tiles[new_y][new_x] == level.WALL:
+            return
+
+        player.x = new_x
+        player.y = new_y
