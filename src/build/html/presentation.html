@@ -15,6 +15,8 @@
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="player module" href="player.html" />
+    <link rel="prev" title="presentation" href="modules.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -43,15 +45,30 @@
 <dt class="sig sig-object py" id="presentation.base.BaseScreen">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.base.</span></span><span class="sig-name descname"><span class="pre">BaseScreen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.base.BaseScreen" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Базовое окно. От него должны наследоваться другие. Такие как Menu PauseMenu GameScreen и тд</p>
+<dl class="simple">
+<dt>Аттрибуты:</dt><dd><p>manager: Это ScreenManager, передаётся каждому экрану.</p>
+</dd>
+<dt>Через него экран может:</dt><dd><p>сменить текущий экран: self.manager.screen = NewScreen(self.manager)
+послать сообщение в статус-бар: self.manager.message(«text»)
+завершить игру: self.manager.running = False</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.base.BaseScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.base.BaseScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Отрисовка экрана
+:type stdscr: 
+:param stdscr: Основной экран</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.base.BaseScreen.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.base.BaseScreen.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Обработка нажатия клавиш
+:type key: 
+:param key: Клавиша</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -133,15 +150,28 @@
 <dt class="sig sig-object py" id="presentation.manager.ScreenManager">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.manager.</span></span><span class="sig-name descname"><span class="pre">ScreenManager</span></span><a class="headerlink" href="#presentation.manager.ScreenManager" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Менеджер состояния окон</p>
+<dl class="simple">
+<dt>Аттрибуты:</dt><dd><p>screen: Основное (первое) окно
+running: Состояния запуска окна</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.manager.ScreenManager.loop">
 <span class="sig-name descname"><span class="pre">loop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.manager.ScreenManager.loop" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Цикл котороый позволяет дрежать окно в активном состоянии</p>
+<dl class="simple">
+<dt>Описание:</dt><dd><p>Пока running = True окно будет держатся в включенном состоянии
+также к ниму при определенный действиях будет добовлятся текст и ключь нажимаемой клавиши</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.manager.ScreenManager.message">
 <span class="sig-name descname"><span class="pre">message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.manager.ScreenManager.message" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Сообщение в текущее окно</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -155,12 +185,18 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.MenuScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.MenuScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Отрисовка экрана
+:type stdscr: 
+:param stdscr: Основной экран</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.MenuScreen.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.MenuScreen.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Обработка нажатия клавиш
+:type key: 
+:param key: Клавиша</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -171,12 +207,18 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.PauseMenuScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.PauseMenuScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Отрисовка экрана
+:type stdscr: 
+:param stdscr: Основной экран</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.PauseMenuScreen.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.PauseMenuScreen.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Обработка нажатия клавиш
+:type key: 
+:param key: Клавиша</p>
+</dd></dl>
 
 </dd></dl>
 
@@ -235,11 +277,23 @@ player (Player): игрок.</p>
     </div>
 </search>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">presentation</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="player.html">player module</a></li>
+</ul>
+</li>
+</ul>
 
 <div class="relations">
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">presentation</a><ul>
+      <li>Previous: <a href="modules.html" title="предыдущая глава">presentation</a></li>
+      <li>Next: <a href="player.html" title="следующая глава">player module</a></li>
+  </ul></li>
   </ul></li>
 </ul>
 </div>
