@@ -1,6 +1,7 @@
 import curses
 from .base import BaseScreen
 from .game import GameScreen
+from .state import GameState
 
 class MenuScreen(BaseScreen):
     def __init__(self, manager) -> None:
@@ -55,8 +56,8 @@ class MenuScreen(BaseScreen):
             option = self.current
 
             if option == 0:
-                # TODO: подключить экран игры
-                self.manager.screen = GameScreen(self.manager)
+                state = GameState()
+                self.manager.screen = GameScreen(self.manager, state)
             elif option == 1:
                 self.manager.message("Resume game [TEMP]")
             elif option == 2:

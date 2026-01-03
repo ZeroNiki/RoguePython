@@ -1,20 +1,29 @@
 import curses
 from .base import BaseScreen
+from .state import GameState
 
 class GameScreen(BaseScreen):
-    def __init__(self, manager) -> None:
+    def __init__(self, manager, game_state) -> None:
         super().__init__(manager)
+        self.game = game_state
 
     def draw(self, stdscr):
         stdscr.clear()
-        h, w = stdscr.getmaxyx()
+        curses.curs_set(0)
+        level = self.game.dungeon.get_current_level()
+        player = self.game.player
 
-        title = "Game (Empty for now)"
-        stdscr.addstr(1, (w - len(title)) // 2, title, curses.A_BOLD)
+        for y in range(level.height):
+            for x in range(level.width):
+                if x == player.x and y == player.y:
+                    ch = "@"
+                else:
+                    ch = level.tiles[y][x]
 
-        stdscr.addstr(h // 2, w // 2 - 10, "Here will be the dungeon")
+                stdscr.addch(y, x, ch)
 
-        stdscr.addstr(h - 2, 2, "Press ESC or P to pause")
+        stdscr.addstr(level.height + 1, 0, "ESC — back to menu")
+
         stdscr.refresh()
 
 
@@ -70,7 +79,8 @@ class PauseMenuScreen(BaseScreen):
 
             # New game
             elif option == 1:
-                self.manager.screen = GameScreen(self.manager)
+                state = GameState()
+                self.manager.screen = GameScreen(self.manager, state)
 
             # Exit to main menu
             elif option == 2:
