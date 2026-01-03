@@ -10,6 +10,7 @@ class Level:
 
         self.tiles = [[self.WALL for _ in range(width)] for _ in range(height)]
         self.rooms = []
+        self.visible = [[False for _ in range(width)] for _ in range(height)]
 
         self.generate(max_rooms, min_size, max_size)
 
@@ -69,3 +70,17 @@ class Level:
     def print_ascii(self):
         for row in self.tiles:
             print("".join(row))
+
+    def reveal_around(self, x, y, radius=5):
+        """Открывает клетки вокруг позиции игрока.
+
+        Args:
+            x (int): координата X игрока.
+            y (int): координата Y игрока.
+            radius (int, optional): радиус видимости. Defaults to 5.
+        """
+        for dy in range(-radius, radius + 1):
+            for dx in range(-radius, radius + 1):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < self.width and 0 <= ny < self.height:
+                    self.visible[ny][nx] = True
