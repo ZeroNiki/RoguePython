@@ -23,7 +23,7 @@ class GameScreen(BaseScreen):
         """
         stdscr.clear()
         curses.curs_set(0)
-        level = self.game.dungeon.get_current_level()
+        level = self.game.level_manager.get_current_level()
         player = self.game.player
         level.reveal_around(player.x, player.y, radius=5)
 

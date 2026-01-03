@@ -41,7 +41,7 @@ class PlayerController:
             dx (int): смещение по X.
             dy (int): смещение по Y.
         """
-        level = self.game.dungeon.get_current_level()
+        level = self.game.level_manager.get_current_level()
         player = self.game.player
 
         new_x = player.x + dx
@@ -59,11 +59,11 @@ class PlayerController:
         player.y = new_y
 
         if (player.x, player.y) == level.stairs_down:
-            new_level = self.game.dungeon.go_down()
+            new_level = self.game.level_manager.go_down()
             player.x, player.y = new_level.stairs_up
             new_level.reset_visability()
         elif (player.x, player.y) == level.stairs_up:
-            new_level = self.game.dungeon.go_up()
+            new_level = self.game.level_manager.go_up()
             player.x, player.y = new_level.stairs_down
             new_level.reset_visability()
 
@@ -72,17 +72,15 @@ class PlayerController:
         player.x, player.y = pos
 
     def try_go_down(self):
-        lm = self.game.level_manager
-        level = lm.get_current_level()
+        level = self.game.level_manager.get_current_level()
         if (self.game.player.x, self.game.player.y) == level.stairs_down:
-            new_level = lm.go_down()
+            new_level = self.game.level_manager.go_down()
             self.move_player_to(new_level.stairs_up)
             new_level.reset_visibility()
 
     def try_go_up(self):
-        lm = self.game.level_manager
-        level = lm.get_current_level()
+        level = self.game.level_manager.get_current_level()
         if (self.game.player.x, self.game.player.y) == level.stairs_up:
-            new_level = lm.go_up()
+            new_level = self.game.level_manager.go_up()
             self.move_player_to(new_level.stairs_down)
             new_level.reset_visibility()
