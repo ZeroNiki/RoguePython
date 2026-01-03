@@ -35,7 +35,12 @@ class Level:
         #: Матрица видимости для тумана войны
         self.visible = [[False for _ in range(width)] for _ in range(height)]
 
+        self.stairs_up = None
+        self.stairs_down = None
+        self.visability = None
+
         self.generate(max_rooms, min_size, max_size)
+        self.place_stairs()
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -156,3 +161,23 @@ class Level:
                 nx, ny = x + dx, y + dy
                 if 0 <= nx < self.width and 0 <= ny < self.height:
                     self.visible[ny][nx] = True
+
+    def reset_visability(self):
+        self.visability = [
+            [False for _ in range(self.width)]
+            for _ in range(self.height)
+        ]
+
+
+    def place_stairs(self):
+        first_room = self.rooms[0]
+        last_room = self.rooms[-1]
+
+        self.stairs_up = self.center(first_room) 
+        self.stairs_down = self.center(last_room) 
+
+        ux, uy = self.stairs_up
+        dx, dy = self.stairs_down
+
+        self.tiles[uy][ux] = '<'
+        self.tiles[dy][dx] = '>'
