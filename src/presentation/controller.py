@@ -1,10 +1,25 @@
 import curses
 
 class PlayerController:
+    """Контроллер игрока: обрабатывает ввод и перемещение.
+
+    Атрибуты:
+        game (GameState): объект состояния игры
+    """
     def __init__(self, game_state) -> None:
+        """Инициализация контроллера.
+
+        Args:
+            game_state (GameState): состояние игры.
+        """
         self.game = game_state
 
     def handle_input(self, key):
+        """Обрабатывает нажатие клавиши и двигает игрока.
+
+        Args:
+            key (int): код клавиши, полученный от curses.
+        """
         dx, dy = 0, 0
 
         if key == curses.KEY_UP or key in (ord('w'), ord('W')):
@@ -20,6 +35,12 @@ class PlayerController:
 
 
     def move_player(self, dx, dy):
+        """Двигает игрока, проверяя стены и границы.
+
+        Args:
+            dx (int): смещение по X.
+            dy (int): смещение по Y.
+        """
         level = self.game.dungeon.get_current_level()
         player = self.game.player
 

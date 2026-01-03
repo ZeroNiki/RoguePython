@@ -1,15 +1,26 @@
 import curses
 from .base import BaseScreen
-from .state import GameState
 from .controller import PlayerController
 
 class GameScreen(BaseScreen):
+    """Экран игры для curses: рисует карту и игрока."""
+
     def __init__(self, manager, game_state) -> None:
+        """
+        Args:
+            manager (ScreenManager): менеджер экранов.
+            game_state (GameState): текущее состояние игры.
+        """
         super().__init__(manager)
         self.game = game_state
         self.controller = PlayerController(game_state)
 
     def draw(self, stdscr):
+        """Рисует карту и игрока на экране.
+
+        Args:
+            stdscr (curses.window): основное окно curses.
+        """
         stdscr.clear()
         curses.curs_set(0)
         level = self.game.dungeon.get_current_level()
@@ -30,6 +41,11 @@ class GameScreen(BaseScreen):
 
 
     def handle_input(self, key):
+        """Обрабатывает ввод клавиш.
+
+        Args:
+            key (int): код клавиши.
+        """
         if key in [27, ord('p'), ord('P')]:
             from .menu import PauseMenuScreen
             self.manager.screen = PauseMenuScreen(self.manager, game=self)
