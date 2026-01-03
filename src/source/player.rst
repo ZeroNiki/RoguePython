@@ -1,7 +1,7 @@
 player module
 =============
 
-.. automodule:: player
+.. automodule:: entities.player
    :members:
    :show-inheritance:
    :undoc-members:

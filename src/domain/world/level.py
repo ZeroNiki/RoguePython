@@ -1,6 +1,24 @@
 import random
 
+
 class Level:
+    """
+    Один уровень (карта подземелья).
+
+    Представляет случайно сгенерированную карту с комнатами и коридорами.
+    Используется алгоритм разбиения на прямоугольные комнаты.
+
+    Константы:
+        WALL (#): символ стены
+        FLOOR (.): символ пола
+
+    :param int width: ширина уровня в тайлах
+    :param int height: высота уровня в тайлах
+    :param int max_rooms: максимальное количество комнат
+    :param int min_size: минимальная ширина/высота комнаты
+    :param int max_size: максимальная ширина/высота комнаты
+    """
+
     WALL = "#"
     FLOOR = "."
 
@@ -8,13 +26,25 @@ class Level:
         self.width = width
         self.height = height
 
+        #: Двумерный массив тайлов карты
         self.tiles = [[self.WALL for _ in range(width)] for _ in range(height)]
+
+        #: Список сгенерированных комнат (x1, y1, x2, y2)
         self.rooms = []
+
+        #: Матрица видимости для тумана войны
         self.visible = [[False for _ in range(width)] for _ in range(height)]
 
         self.generate(max_rooms, min_size, max_size)
 
     def generate(self, max_rooms, min_size, max_size):
+        """
+        Генерирует набор комнат и соединяющих их коридоров.
+
+        :param int max_rooms: максимум комнат
+        :param int min_size: минимальный размер комнаты
+        :param int max_size: максимальный размер комнаты
+        """
         for _ in range(max_rooms):
             w = random.randint(min_size, max_size)
             h = random.randint(min_size, max_size)
@@ -24,15 +54,19 @@ class Level:
 
             new_room = (x, y, x + w, y + h)
 
+            # если пересекается — пропускаем комнату
             if self.intersect(new_room):
                 continue
 
+            # вырезаем пол комнаты
             self.carve_room(*new_room)
 
+            # соединяем с предыдущей комнатой
             if self.rooms:
-                (p_x, p_y) = self.center(self.rooms[-1]) 
-                (n_x, n_y) = self.center(new_room) 
+                (p_x, p_y) = self.center(self.rooms[-1])
+                (n_x, n_y) = self.center(new_room)
 
+                # случайно сначала по X затем Y или наоборот
                 if random.random() < 0.5:
                     self.carve_h(p_x, n_x, p_y)
                     self.carve_v(p_y, n_y, n_x)
@@ -42,21 +76,49 @@ class Level:
 
             self.rooms.append(new_room)
 
-
     def carve_room(self, x1, y1, x2, y2):
+        """
+        Создает прямоугольную комнату, заменяя стены полом.
+
+        :param int x1: левая координата
+        :param int y1: верхняя координата
+        :param int x2: правая координата
+        :param int y2: нижняя координата
+        """
         for y in range(y1, y2):
             for x in range(x1, x2):
                 self.tiles[y][x] = self.FLOOR
 
     def carve_h(self, x1, x2, y):
+        """
+        Создает горизонтальный коридор.
+
+        :param int x1: начальный X
+        :param int x2: конечный X
+        :param int y: координата Y коридора
+        """
         for x in range(min(x1, x2), max(x1, x2) + 1):
             self.tiles[y][x] = self.FLOOR
 
     def carve_v(self, y1, y2, x):
+        """
+        Создает вертикальный коридор.
+
+        :param int y1: начальный Y
+        :param int y2: конечный Y
+        :param int x: координата X коридора
+        """
         for y in range(min(y1, y2), max(y1, y2) + 1):
             self.tiles[y][x] = self.FLOOR
 
     def intersect(self, new):
+        """
+        Проверяет пересечение комнаты с существующими.
+
+        :param tuple new: новая комната (x1, y1, x2, y2)
+        :return: True если пересекается
+        :rtype: bool
+        """
         x1, y1, x2, y2 = new
         for x3, y3, x4, y4 in self.rooms:
             if (x1 <= x4 and x2 >= x3 and y1 <= y4 and y2 >= y3):
@@ -64,20 +126,30 @@ class Level:
         return False
 
     def center(self, room):
+        """
+        Возвращает центр комнаты.
+
+        :param tuple room: (x1, y1, x2, y2)
+        :return: координаты центра (x, y)
+        :rtype: tuple[int, int]
+        """
         x1, y1, x2, y2 = room
         return (x1 + x2) // 2, (y1 + y2) // 2
 
     def print_ascii(self):
+        """
+        Печатает карту уровня в консоль в виде ASCII.
+        """
         for row in self.tiles:
             print("".join(row))
 
     def reveal_around(self, x, y, radius=5):
-        """Открывает клетки вокруг позиции игрока.
+        """
+        Открывает клетки вокруг позиции игрока (туман войны).
 
-        Args:
-            x (int): координата X игрока.
-            y (int): координата Y игрока.
-            radius (int, optional): радиус видимости. Defaults to 5.
+        :param int x: координата X игрока
+        :param int y: координата Y игрока
+        :param int radius: радиус видимости
         """
         for dy in range(-radius, radius + 1):
             for dx in range(-radius, radius + 1):

@@ -1,5 +1,5 @@
 from domain.world.dungeon import Dungeon
-from domain.character.player import Player
+from domain.entities.player import Player
 
 class GameState:
     """Класс состояния игры.
