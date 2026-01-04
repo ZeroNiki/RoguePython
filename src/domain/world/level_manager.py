@@ -60,6 +60,10 @@ class LevelManager:
         if floor not in self.levels:
             level = self.generator.generate_level()
             level.place_stairs()
+
+            if self.player is not None:
+                level.place_player(self.player)
+
             self.levels[floor] = level
 
     def go_down(self) -> Level:

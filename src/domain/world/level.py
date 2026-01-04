@@ -1,5 +1,7 @@
 from domain.entities.player import Player
 from domain.entities.enemy import Enemy
+from domain.world.corridor import Corridor
+from domain.world.room import Room 
 import random
 
 
@@ -24,7 +26,7 @@ class Level:
     WALL = "#"
     FLOOR = "."
 
-    def __init__(self, width, height, max_rooms=10, min_size=4, max_size=8, enemy_count=7) -> None:
+    def __init__(self, width, height, max_rooms=9, min_size=4, max_size=8, enemy_count=7) -> None:
         self.width = width
         self.height = height
 
@@ -42,6 +44,10 @@ class Level:
         self.entities = []
         self.player = None
 
+        #: Информации об комнатах и корридорах
+        self.rooms = []
+        self.corridors = []
+
         self.stairs_up = None
         self.stairs_down = None
         self.visability = None
@@ -58,55 +64,34 @@ class Level:
         :param int min_size: минимальный размер комнаты
         :param int max_size: максимальный размер комнаты
         """
-        for _ in range(max_rooms):
+        for _ in range(min(max_rooms, 9)):
+
             w = random.randint(min_size, max_size)
             h = random.randint(min_size, max_size)
 
             x = random.randint(1, self.width - w - 1)
             y = random.randint(1, self.height - h - 1)
 
-            new_room = (x, y, x + w, y + h)
+            new_room = Room(x, y, x + w, y + h)
 
-            #: если пересекается — пропускаем комнату
             if self.intersect(new_room):
                 continue
 
-            #: вырезаем пол комнаты
-            self.carve_room(*new_room)
+            self.carve_room(new_room)
 
-            #: соединяем с предыдущей комнатой
             if self.rooms:
-                (p_x, p_y) = self.center(self.rooms[-1])
-                (n_x, n_y) = self.center(new_room)
-
-                #: случайно сначала по X затем Y или наоборот
-                if random.random() < 0.5:
-                    self.carve_h(p_x, n_x, p_y)
-                    self.carve_v(p_y, n_y, n_x)
-                else:
-                    self.carve_v(p_y, n_y, p_x)
-                    self.carve_h(p_x, n_x, n_y)
+                self.connect_rooms(self.rooms[-1], new_room)
 
             self.rooms.append(new_room)
 
     def spawn_enemies(self, count=7):
         for _ in range(count):
-            while True:
-                x = random.randint(1, self.width - 2)
-                y = random.randint(1, self.height - 2)
+            room = random.choice(self.rooms)
+            x = random.randint(room.x1 + 1, room.x2 - 2)
+            y = random.randint(room.y1 + 1, room.y2 - 2)
 
-                #: только по полу
-                if self.tiles[y][x] != self.FLOOR:
-                    continue
-
-                #: не на лестницах
-                if (x, y) == self.stairs_up or (x, y) == self.stairs_down:
-                    continue
-
-                #: создаем врага
-                enemy = Enemy(x, y)
-                self.enimies.append(enemy)
-                break
+            enemy = Enemy(x, y)
+            self.enimies.append(enemy)
 
     def place_player(self, player: Player):
         self.player = player
@@ -114,17 +99,12 @@ class Level:
         player.place(x, y)
         self.entities.append(player)
 
-    def carve_room(self, x1, y1, x2, y2):
+    def carve_room(self, room: Room):
         """
         Создает прямоугольную комнату, заменяя стены полом.
-
-        :param int x1: левая координата
-        :param int y1: верхняя координата
-        :param int x2: правая координата
-        :param int y2: нижняя координата
         """
-        for y in range(y1, y2):
-            for x in range(x1, x2):
+        for y in range(room.y1, room.y2):
+            for x in range(room.x1, room.x2):
                 self.tiles[y][x] = self.FLOOR
 
     def carve_h(self, x1, x2, y):
@@ -149,7 +129,7 @@ class Level:
         for y in range(min(y1, y2), max(y1, y2) + 1):
             self.tiles[y][x] = self.FLOOR
 
-    def intersect(self, new):
+    def intersect(self, new: Room):
         """
         Проверяет пересечение комнаты с существующими.
 
@@ -157,22 +137,16 @@ class Level:
         :return: True если пересекается
         :rtype: bool
         """
-        x1, y1, x2, y2 = new
-        for x3, y3, x4, y4 in self.rooms:
-            if (x1 <= x4 and x2 >= x3 and y1 <= y4 and y2 >= y3):
+        for room in self.rooms:
+            if new.intersects(room):
                 return True
         return False
 
-    def center(self, room):
+    def center(self, room: Room):
         """
         Возвращает центр комнаты.
-
-        :param tuple room: (x1, y1, x2, y2)
-        :return: координаты центра (x, y)
-        :rtype: tuple[int, int]
         """
-        x1, y1, x2, y2 = room
-        return (x1 + x2) // 2, (y1 + y2) // 2
+        return room.center()
 
     def print_ascii(self):
         """
@@ -245,3 +219,30 @@ class Level:
                     )
                     if not occupied:
                         enemy.place(new_x, new_y)
+
+    def connect_rooms(self, room1: Room, room2: Room):
+        """Соединяет комнаты"""
+        x1, y1 = room1.center()
+        x2, y2 = room2.center()
+
+        corridor_tiles = []
+
+        if random.random() < 0.5:
+            #: горизонт → вертикаль
+            for x in range(min(x1, x2), max(x1, x2) + 1):
+                corridor_tiles.append((x, y1))
+
+            for y in range(min(y1, y2), max(y1, y2) + 1):
+                corridor_tiles.append((x2, y))
+        else:
+            #: вертикаль → горизонт
+            for y in range(min(y1, y2), max(y1, y2) + 1):
+                corridor_tiles.append((x1, y))
+
+            for x in range(min(x1, x2), max(x1, x2) + 1):
+                corridor_tiles.append((x, y2))
+
+        for x, y in corridor_tiles:
+            self.tiles[y][x] = self.FLOOR
+
+        self.corridors.append(Corridor(corridor_tiles))
