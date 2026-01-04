@@ -53,12 +53,18 @@ class GameScreen(BaseScreen):
         stdscr.addstr(hud_start_y + 3, hud_start_x, f"HP: {player.stats.hp}/{player.stats.max_hp}")
         stdscr.addstr(hud_start_y + 4, hud_start_x, f"Attack: {player.stats.attack}")
         stdscr.addstr(hud_start_y + 5, hud_start_x, f"Defense: {player.stats.defense}")
-        stdscr.addstr(hud_start_y + 7, hud_start_x, "Inventory: [empty]")
 
         stdscr.addstr(hud_start_y + 10, hud_start_x, "HELP", curses.A_BOLD)
         stdscr.addstr(hud_start_y + 12, hud_start_x, "ESC — back to menu")
         stdscr.addstr(hud_start_y + 14, hud_start_x, "W/A/S/D to move")
 
+        hud_y = level.height + 1
+        hud_text = (
+            f"Weapon: {player.current_weapon.name if player.current_weapon else 'None'} | "
+            f"STR: {player.strength} | AGI: {player.agility}"
+        )
+        stdscr.addstr(hud_y, 0, hud_text)
+        
         stdscr.refresh()
 
 
