@@ -42,6 +42,7 @@ class PlayerController:
             dy (int): смещение по Y.
         """
         level = self.game.level_manager.get_current_level()
+        level.update_enemies()
         player = self.game.player
 
         new_x = player.x + dx
