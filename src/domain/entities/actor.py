@@ -25,6 +25,17 @@ class Actor(Entity):
         :param other: цель для атаки (другой Actor)
         :return: фактический урон, нанесенный цели
         """
-        damage = max(0, self.stats.attack - other.stats.defense)
+        base_attack = self.stats.attack
+
+        weapon_damage = 0
+        #: если Actor – Player и у него есть оружие
+        if hasattr(self, "current_weapon") and self.current_weapon:
+            weapon_damage = self.current_weapon.damage
+
+        total_attack = base_attack + weapon_damage
+
+        damage = max(0, total_attack - other.stats.defense)
+
         other.stats.take_damage(damage)
+
         return damage
