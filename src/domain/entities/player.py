@@ -1,16 +1,17 @@
 from .stats import Stats
 from .actor import Actor
 from .items.weapon import Weapon
+from .item import Item
 
 class Player(Actor):
-    """Класс игрока."""
+    """Класс игрока с характеристиками, рюкзаком и боевой механикой."""
 
     def __init__(self, x=0, y=0):
         """
         Инициализация игрока с базовыми характеристиками.
 
-        :param x: стартовая координата X
-        :param y: стартовая координата Y
+        :param int x: стартовая координата X
+        :param int y: стартовая координата Y
         """
         stats = Stats(
             hp=20,
@@ -19,31 +20,86 @@ class Player(Actor):
         )
         super().__init__(x, y, "@", "Player", stats)
 
-        self.inventory = []
-        self.inventory_limit = 10
-
+        #: Основные характеристики
         self.strength = 5
         self.agility = 5
+        self.max_hp = stats.hp
 
+        #: Инвентарь
+        self.inventory: list[Item] = []
+        self.inventory_limit = 10
         self.current_weapon: Weapon | None = None
 
-    def add_item(self, item):
-        """Добавляет предмет в инвентарь если есть место."""
+        #: Счётчик золота / сокровищ
+        self.gold = 0
+
+    def add_item(self, item: Item) -> bool:
+        """Добавляет предмет в инвентарь, если есть место.
+
+        :param item: объект предмета
+        :return: True если добавлен, False если инвентарь полный
+        """
         if len(self.inventory) >= self.inventory_limit:
             return False
         self.inventory.append(item)
         return True
 
-    def remove_item(self, item):
-        """Удаляет предмет если он есть."""
+    def remove_item(self, item: Item) -> bool:
+        """Удаляет предмет из инвентаря, если он есть.
+
+        :param item: объект предмета
+        :return: True если предмет был удалён, иначе False
+        """
         if item in self.inventory:
             self.inventory.remove(item)
             return True
         return False
 
-    def list_inventory(self):
-        """Возвращает список предметов."""
+    def list_inventory(self) -> list[Item]:
+        """Возвращает список предметов в инвентаре."""
         return self.inventory
 
     def equip_weapon(self, weapon: Weapon):
+        """Экипирует оружие игрока.
+
+        :param weapon: объект оружия
+        """
         self.current_weapon = weapon
+
+    def use_item(self, item: Item):
+        """Использует предмет из инвентаря, применяя его бонусы.
+
+        Предмет может изменять силу, ловкость, здоровье или максимальное здоровье.
+
+        :param item: объект предмета
+        """
+        if item not in self.inventory:
+            return False
+
+        self.strength += getattr(item, 'strength_bonus', 0)
+        self.agility += getattr(item, 'agility_bonus', 0)
+
+        if getattr(item, 'hp_bonus', 0):
+            self.stats.heal(item.hp_bonus)
+
+        if getattr(item, 'max_hp_bonus', 0):
+            self.max_hp += item.max_hp_bonus
+            self.stats.max_hp = self.max_hp
+            self.stats.hp = min(self.stats.hp + item.max_hp_bonus, self.max_hp)
+
+        self.remove_item(item)
+        return True
+
+    def is_alive(self):
+        """Проверяет жив ли игрок.
+
+        :return: True если здоровье > 0, иначе False
+        """
+        return self.stats.hp > 0
+
+    def gain_gold(self, amount: int):
+        """Добавляет сокровища игроку.
+
+        :param amount: количество золота
+        """
+        self.gold += amount

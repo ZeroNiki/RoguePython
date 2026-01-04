@@ -33,6 +33,13 @@ class PlayerController:
             dx = -1
         elif key == curses.KEY_RIGHT or key in (ord('d'), ord('D')):
             dx = 1
+        elif key in (ord('h'), ord('H')):
+            player = self.game.player
+            if player.current_weapon:
+                self.manager.message(f"You swing {player.current_weapon.name}!")
+            else:
+                self.manager.message("You have no weapon equipped.")
+            return
 
         self.move_player(dx, dy)
 
@@ -112,7 +119,8 @@ class PlayerController:
             level = self.game.level_manager.get_current_level()
             if enemy in level.enimies:
                 level.enimies.remove(enemy)
-            messages.append(f"{enemy.name} is defeated!")
+            player.gain_gold(5)
+            messages.append(f"{enemy.name} is defeated! You gained 5 gold.")
 
         #: Проверка, умер ли игрок
         if not player.stats.is_alive():
