@@ -214,3 +214,34 @@ class Level:
 
         self.tiles[uy][ux] = '<'
         self.tiles[dy][dx] = '>'
+
+    def update_enemies(self):
+        """
+        Обновляет положение все врагов на уровне.
+        Логика этого говнокода такова: враг движается к игроку на 1 клетку по X или Y
+        """
+        if self.player is None:
+            return
+
+        px, py = self.player.get_position()
+
+        for enemy in self.enimies:
+            ex, ey = enemy.get_position()
+            dx = dy = 0
+
+            #: Двигаемся по X, если горизонтальное расстояние больше вертикального 
+            if abs(px - ex) > abs(py - ey):
+                dx = 1 if px > ex else -1
+            else:
+                dy = 1 if py > ey else -1
+
+            #: проверка на стенку
+            new_x, new_y = ex + dx, ey + dy
+            if 0 <= new_x < self.width and 0 <= new_y < self.height:
+                if self.tiles[new_y][new_x] != self.WALL:
+                    occupied = any(
+                        ent.get_position() == (new_x, new_y) for ent in self.entities + self.enimies
+                        if ent != enemy
+                    )
+                    if not occupied:
+                        enemy.place(new_x, new_y)
