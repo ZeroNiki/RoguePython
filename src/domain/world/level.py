@@ -1,3 +1,5 @@
+from domain.entities.player import Player
+from domain.entities.enemy import Enemy
 import random
 
 
@@ -22,7 +24,7 @@ class Level:
     WALL = "#"
     FLOOR = "."
 
-    def __init__(self, width, height, max_rooms=10, min_size=4, max_size=8) -> None:
+    def __init__(self, width, height, max_rooms=10, min_size=4, max_size=8, enemy_count=7) -> None:
         self.width = width
         self.height = height
 
@@ -35,12 +37,18 @@ class Level:
         #: Матрица видимости для тумана войны
         self.visible = [[False for _ in range(width)] for _ in range(height)]
 
+        #: Информация об сущностях
+        self.enimies = []
+        self.entities = []
+        self.player = None
+
         self.stairs_up = None
         self.stairs_down = None
         self.visability = None
 
         self.generate(max_rooms, min_size, max_size)
         self.place_stairs()
+        self.spawn_enemies(count=enemy_count)
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -59,19 +67,19 @@ class Level:
 
             new_room = (x, y, x + w, y + h)
 
-            # если пересекается — пропускаем комнату
+            #: если пересекается — пропускаем комнату
             if self.intersect(new_room):
                 continue
 
-            # вырезаем пол комнаты
+            #: вырезаем пол комнаты
             self.carve_room(*new_room)
 
-            # соединяем с предыдущей комнатой
+            #: соединяем с предыдущей комнатой
             if self.rooms:
                 (p_x, p_y) = self.center(self.rooms[-1])
                 (n_x, n_y) = self.center(new_room)
 
-                # случайно сначала по X затем Y или наоборот
+                #: случайно сначала по X затем Y или наоборот
                 if random.random() < 0.5:
                     self.carve_h(p_x, n_x, p_y)
                     self.carve_v(p_y, n_y, n_x)
@@ -80,6 +88,31 @@ class Level:
                     self.carve_h(p_x, n_x, n_y)
 
             self.rooms.append(new_room)
+
+    def spawn_enemies(self, count=7):
+        for _ in range(count):
+            while True:
+                x = random.randint(1, self.width - 2)
+                y = random.randint(1, self.height - 2)
+
+                #: только по полу
+                if self.tiles[y][x] != self.FLOOR:
+                    continue
+
+                #: не на лестницах
+                if (x, y) == self.stairs_up or (x, y) == self.stairs_down:
+                    continue
+
+                #: создаем врага
+                enemy = Enemy(x, y)
+                self.enimies.append(enemy)
+                break
+
+    def place_player(self, player: Player):
+        self.player = player
+        x, y = self.center(self.rooms[0])
+        player.place(x, y)
+        self.entities.append(player)
 
     def carve_room(self, x1, y1, x2, y2):
         """
