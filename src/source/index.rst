@@ -1,10 +1,10 @@
-.. Roguelike 1980 documentation master file, created by
-   sphinx-quickstart on Sat Jan  3 13:38:30 2026.
+.. Rogue 1980 documentation master file, created by
+   sphinx-quickstart on Sun Jan  4 14:10:28 2026.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-Roguelike 1980 documentation
-============================
+Rogue 1980 documentation
+========================
 
 Add your content using ``reStructuredText`` syntax. See the
 `reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_

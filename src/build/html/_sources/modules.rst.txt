@@ -1,10 +1,9 @@
-presentation
-============
+entities
+========
 
 .. toctree::
    :maxdepth: 4
 
-   presentation
-   player
    entities
    world
+   presentation

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Алфавитный указатель &#8212; документация Roguelike 1980 v0.1</title>
+    <title>Алфавитный указатель &#8212; документация Rogue 1980 v0.1</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
@@ -35,7 +35,8 @@
 <h1 id="index">Алфавитный указатель</h1>
 
 <div class="genindex-jumpbox">
- <a href="#B"><strong>B</strong></a>
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
  | <a href="#C"><strong>C</strong></a>
  | <a href="#D"><strong>D</strong></a>
  | <a href="#E"><strong>E</strong></a>
@@ -53,6 +54,18 @@
  | <a href="#W"><strong>W</strong></a>
  
 </div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="entities.html#entities.actor.Actor">Actor (класс в entities.actor)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="entities.html#entities.actor.Actor.attack_target">attack_target() (метод entities.actor.Actor)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -80,13 +93,6 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li>
-    domain.entities.player
-
-      <ul>
-        <li><a href="entities.html#module-domain.entities.player">module</a>
-</li>
-      </ul></li>
       <li><a href="presentation.html#presentation.base.BaseScreen.draw">draw() (метод presentation.base.BaseScreen)</a>
 
       <ul>
@@ -98,15 +104,15 @@
 </li>
       </ul></li>
   </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="world.html#world.dungeon.Dungeon">Dungeon (класс в world.dungeon)</a>
-</li>
-  </ul></td>
 </tr></table>
 
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="entities.html#entities.enemy.Enemy">Enemy (класс в entities.enemy)</a>
+</li>
+      <li><a href="world.html#world.level.Level.enimies">enimies (атрибут world.level.Level)</a>
+</li>
       <li>
     entities
 
@@ -114,15 +120,45 @@
         <li><a href="entities.html#module-entities">module</a>
 </li>
       </ul></li>
+      <li>
+    entities.actor
+
+      <ul>
+        <li><a href="entities.html#module-entities.actor">module</a>
+</li>
+      </ul></li>
+      <li>
+    entities.enemy
+
+      <ul>
+        <li><a href="entities.html#module-entities.enemy">module</a>
+</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    entities.entity
+
+      <ul>
+        <li><a href="entities.html#module-entities.entity">module</a>
+</li>
+      </ul></li>
       <li>
     entities.player
 
       <ul>
-        <li><a href="player.html#module-entities.player">module</a>
+        <li><a href="entities.html#module-entities.player">module</a>
 </li>
       </ul></li>
+      <li>
+    entities.stats
+
+      <ul>
+        <li><a href="entities.html#module-entities.stats">module</a>
+</li>
+      </ul></li>
+      <li><a href="entities.html#entities.entity.Entity">Entity (класс в entities.entity)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -141,11 +177,21 @@
 </li>
       <li><a href="presentation.html#presentation.state.GameState">GameState (класс в presentation.state)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="world.html#world.level.Level.generate">generate() (метод world.level.Level)</a>
 </li>
-      <li><a href="world.html#world.dungeon.Dungeon.get_current_level">get_current_level() (метод world.dungeon.Dungeon)</a>
+      <li><a href="world.html#world.level_manager.LevelManager.generate_if_not_exists">generate_if_not_exists() (метод world.level_manager.LevelManager)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="world.html#world.level_manager.LevelGenerator.generate_level">generate_level() (метод world.level_manager.LevelGenerator)</a>
+</li>
+      <li><a href="world.html#world.level_manager.LevelManager.get_current_level">get_current_level() (метод world.level_manager.LevelManager)</a>
+</li>
+      <li><a href="entities.html#entities.entity.Entity.get_position">get_position() (метод entities.entity.Entity)</a>
+</li>
+      <li><a href="world.html#world.level_manager.LevelManager.go_down">go_down() (метод world.level_manager.LevelManager)</a>
+</li>
+      <li><a href="world.html#world.level_manager.LevelManager.go_up">go_up() (метод world.level_manager.LevelManager)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -166,6 +212,10 @@
 </li>
       </ul></li>
   </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="entities.html#entities.stats.Stats.heal">heal() (метод entities.stats.Stats)</a>
+</li>
+  </ul></td>
 </tr></table>
 
 <h2 id="I">I</h2>
@@ -175,6 +225,8 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="entities.html#entities.stats.Stats.is_alive">is_alive() (метод entities.stats.Stats)</a>
+</li>
       <li><a href="presentation.html#presentation.menu.MenuScreen.items">items (атрибут presentation.menu.MenuScreen)</a>
 </li>
   </ul></td>
@@ -185,8 +237,12 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="world.html#world.level.Level">Level (класс в world.level)</a>
 </li>
+      <li><a href="world.html#world.level_manager.LevelGenerator">LevelGenerator (класс в world.level_manager)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="world.html#world.level_manager.LevelManager">LevelManager (класс в world.level_manager)</a>
+</li>
       <li><a href="presentation.html#presentation.manager.ScreenManager.loop">loop() (метод presentation.manager.ScreenManager)</a>
 </li>
   </ul></td>
@@ -205,11 +261,17 @@
     module
 
       <ul>
-        <li><a href="entities.html#module-domain.entities.player">domain.entities.player</a>
-</li>
         <li><a href="entities.html#module-entities">entities</a>
 </li>
-        <li><a href="player.html#module-entities.player">entities.player</a>
+        <li><a href="entities.html#module-entities.actor">entities.actor</a>
+</li>
+        <li><a href="entities.html#module-entities.enemy">entities.enemy</a>
+</li>
+        <li><a href="entities.html#module-entities.entity">entities.entity</a>
+</li>
+        <li><a href="entities.html#module-entities.player">entities.player</a>
+</li>
+        <li><a href="entities.html#module-entities.stats">entities.stats</a>
 </li>
         <li><a href="presentation.html#module-presentation">presentation</a>
 </li>
@@ -229,14 +291,18 @@
 </li>
         <li><a href="world.html#module-world">world</a>
 </li>
-        <li><a href="world.html#module-world.dungeon">world.dungeon</a>
-</li>
         <li><a href="world.html#module-world.level">world.level</a>
+</li>
+        <li><a href="world.html#module-world.level_manager">world.level_manager</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="entities.html#entities.entity.Entity.move">move() (метод entities.entity.Entity)</a>
+</li>
       <li><a href="presentation.html#presentation.controller.PlayerController.move_player">move_player() (метод presentation.controller.PlayerController)</a>
+</li>
+      <li><a href="presentation.html#presentation.controller.PlayerController.move_player_to">move_player_to() (метод presentation.controller.PlayerController)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -246,18 +312,14 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="presentation.html#presentation.menu.PauseMenuScreen">PauseMenuScreen (класс в presentation.menu)</a>
 </li>
-      <li><a href="entities.html#domain.entities.player.Player.place_on">place_on() (метод domain.entities.player.Player)</a>
-
-      <ul>
-        <li><a href="player.html#entities.player.Player.place_on">(метод entities.player.Player)</a>
+      <li><a href="entities.html#entities.entity.Entity.place">place() (метод entities.entity.Entity)</a>
 </li>
-      </ul></li>
-      <li><a href="entities.html#domain.entities.player.Player">Player (класс в domain.entities.player)</a>
-
-      <ul>
-        <li><a href="player.html#entities.player.Player">(класс в entities.player)</a>
+      <li><a href="world.html#world.level.Level.place_player">place_player() (метод world.level.Level)</a>
 </li>
-      </ul></li>
+      <li><a href="world.html#world.level.Level.place_stairs">place_stairs() (метод world.level.Level)</a>
+</li>
+      <li><a href="entities.html#entities.player.Player">Player (класс в entities.player)</a>
+</li>
       <li><a href="presentation.html#presentation.controller.PlayerController">PlayerController (класс в presentation.controller)</a>
 </li>
       <li>
@@ -326,10 +388,12 @@
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="world.html#world.level.Level.reveal_around">reveal_around() (метод world.level.Level)</a>
+      <li><a href="world.html#world.level.Level.reset_visability">reset_visability() (метод world.level.Level)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="world.html#world.level.Level.reveal_around">reveal_around() (метод world.level.Level)</a>
+</li>
       <li><a href="world.html#world.level.Level.rooms">rooms (атрибут world.level.Level)</a>
 </li>
   </ul></td>
@@ -341,12 +405,26 @@
       <li><a href="presentation.html#presentation.manager.ScreenManager">ScreenManager (класс в presentation.manager)</a>
 </li>
   </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="world.html#world.level.Level.spawn_enemies">spawn_enemies() (метод world.level.Level)</a>
+</li>
+      <li><a href="entities.html#entities.stats.Stats">Stats (класс в entities.stats)</a>
+</li>
+  </ul></td>
 </tr></table>
 
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="entities.html#entities.stats.Stats.take_damage">take_damage() (метод entities.stats.Stats)</a>
+</li>
       <li><a href="world.html#world.level.Level.tiles">tiles (атрибут world.level.Level)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="presentation.html#presentation.controller.PlayerController.try_go_down">try_go_down() (метод presentation.controller.PlayerController)</a>
+</li>
+      <li><a href="presentation.html#presentation.controller.PlayerController.try_go_up">try_go_up() (метод presentation.controller.PlayerController)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -374,17 +452,17 @@
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li>
-    world.dungeon
-
-      <ul>
-        <li><a href="world.html#module-world.dungeon">module</a>
-</li>
-      </ul></li>
-      <li>
     world.level
 
       <ul>
         <li><a href="world.html#module-world.level">module</a>
+</li>
+      </ul></li>
+      <li>
+    world.level_manager
+
+      <ul>
+        <li><a href="world.html#module-world.level_manager">module</a>
 </li>
       </ul></li>
   </ul></td>
@@ -398,7 +476,7 @@
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="index.html">Roguelike 1980</a></h1>
+<h1 class="logo"><a href="index.html">Rogue 1980</a></h1>
 
 
 
@@ -419,7 +497,7 @@
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="modules.html">presentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">entities</a></li>
 </ul>
 
 <div class="relations">

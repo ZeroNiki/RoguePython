@@ -4,18 +4,18 @@ world package
 Submodules
 ----------
 
-world.dungeon module
---------------------
-
-.. automodule:: world.dungeon
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 world.level module
 ------------------
 
 .. automodule:: world.level
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+world.level\_manager module
+---------------------------
+
+.. automodule:: world.level_manager
    :members:
    :show-inheritance:
    :undoc-members:
