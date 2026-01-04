@@ -47,25 +47,27 @@ class PlayerController:
         new_x = player.x + dx
         new_y = player.y + dy
 
-        if new_x < 0 and new_x > level.width:
+        #: границы карты
+        if new_x < 0 or new_x >= level.width:
             return
-        if new_y < 0 and new_y > level.width:
+        if new_y < 0 or new_y >= level.height:
             return
 
+        #: стена?
         if level.tiles[new_y][new_x] == level.WALL:
             return
 
+        #: двигаемся
         player.x = new_x
         player.y = new_y
 
+        #: переход вниз
         if (player.x, player.y) == level.stairs_down:
             new_level = self.game.level_manager.go_down()
-            player.x, player.y = new_level.stairs_up
-            new_level.reset_visability()
+
+        #: переход вверх
         elif (player.x, player.y) == level.stairs_up:
             new_level = self.game.level_manager.go_up()
-            player.x, player.y = new_level.stairs_down
-            new_level.reset_visability()
 
     def move_player_to(self, pos):
         player = self.game.player

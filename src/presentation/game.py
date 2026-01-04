@@ -32,7 +32,14 @@ class GameScreen(BaseScreen):
                 if not level.visible[y][x]:
                     ch = " "
                 else:
-                    ch = "@" if (x == player.x and y == player.y) else level.tiles[y][x]
+                    if (x, y) == (player.x, player.y):
+                        ch = player.char 
+                    else:
+                        enemy = next((e for e in level.enimies if (x, y) == (e.x, e.y)), None)
+                        if enemy:
+                            ch = enemy.char
+                        else:
+                            ch = level.tiles[y][x]
 
                 stdscr.addch(y, x, ch)
 
