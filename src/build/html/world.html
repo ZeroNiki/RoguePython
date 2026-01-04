@@ -15,6 +15,8 @@
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="presentation package" href="presentation.html" />
+    <link rel="prev" title="entities package" href="entities.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -241,10 +243,29 @@ FLOOR (.): символ пола</p>
 <dt class="sig sig-object py" id="world.level_manager.LevelGenerator">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">world.level_manager.</span></span><span class="sig-name descname"><span class="pre">LevelGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_rooms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level_manager.LevelGenerator" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Генератор уровней подземелья.</p>
+<dl class="simple">
+<dt>Отвечает за:</dt><dd><ul class="simple">
+<li><p>создание новых объектов Level;</p></li>
+<li><p>настройку параметров генерации: размеры уровня, количество комнат и размеры комнат;</p></li>
+<li><p>возможность добавления врагов при генерации уровня.</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="world.level_manager.LevelGenerator.generate_level">
 <span class="sig-name descname"><span class="pre">generate_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#world.level_manager.LevelGenerator.generate_level" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Генерирует новый уровень.</p>
+<p>Создаёт объект Level с заданными параметрами и (опционально) добавляет врагов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>сгенерированный объект уровня.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#world.level.Level" title="world.level.Level">Level</a></p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -252,25 +273,80 @@ FLOOR (.): символ пола</p>
 <dt class="sig sig-object py" id="world.level_manager.LevelManager">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">world.level_manager.</span></span><span class="sig-name descname"><span class="pre">LevelManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">generator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_floor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level_manager.LevelManager" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Менеджер уровней подземелья.</p>
+<dl class="simple">
+<dt>Отвечает за:</dt><dd><ul class="simple">
+<li><p>хранение всех сгенерированных уровней;</p></li>
+<li><p>текущий этаж, на котором находится игрок;</p></li>
+<li><p>создание уровней по мере необходимости;</p></li>
+<li><p>перемещение игрока между уровнями.</p></li>
+</ul>
+</dd>
+<dt>Атрибуты:</dt><dd><p>generator (LevelGenerator): генератор уровней.
+levels (Dict[int, Level]): словарь всех уровней, где ключ — номер этажа.
+current_floor (int): текущий этаж.
+player (Player): объект игрока.</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="world.level_manager.LevelManager.generate_if_not_exists">
 <span class="sig-name descname"><span class="pre">generate_if_not_exists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">floor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level_manager.LevelManager.generate_if_not_exists" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Генерирует уровень, если он ещё не существует.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>floor</strong> (<em>int</em>) – этаж, который необходимо сгенерировать.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="world.level_manager.LevelManager.get_current_level">
 <span class="sig-name descname"><span class="pre">get_current_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#world.level_manager.LevelManager.get_current_level" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Возвращает текущий уровень, на котором находится игрок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>объект текущего уровня.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#world.level.Level" title="world.level.Level">Level</a></p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="world.level_manager.LevelManager.go_down">
 <span class="sig-name descname"><span class="pre">go_down</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#world.level_manager.LevelManager.go_down" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Перемещает игрока на следующий этаж вниз.</p>
+<p>Генерирует уровень при необходимости, размещает игрока на лестнице вверх
+нового уровня и добавляет его в список сущностей уровня.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>объект нового уровня, на который переместился игрок.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#world.level.Level" title="world.level.Level">Level</a></p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="world.level_manager.LevelManager.go_up">
 <span class="sig-name descname"><span class="pre">go_up</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#world.level_manager.LevelManager.go_up" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Перемещает игрока на этаж вверх.</p>
+<p>Если игрок на первом этаже, остаётся на нём.
+Размещает игрока на лестнице вниз уровня и добавляет его в список сущностей уровня.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>объект уровня, на который переместился игрок.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#world.level.Level" title="world.level.Level">Level</a></p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -306,11 +382,24 @@ FLOOR (.): символ пола</p>
     </div>
 </search>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">entities</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="entities.html">entities package</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">world package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presentation.html">presentation package</a></li>
+</ul>
+</li>
+</ul>
 
 <div class="relations">
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">entities</a><ul>
+      <li>Previous: <a href="entities.html" title="предыдущая глава">entities package</a></li>
+      <li>Next: <a href="presentation.html" title="следующая глава">presentation package</a></li>
+  </ul></li>
   </ul></li>
 </ul>
 </div>

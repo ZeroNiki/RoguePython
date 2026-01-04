@@ -1,33 +1,77 @@
-import random
 from typing import Dict
-
 from .level import Level
 from domain.entities.player import Player
-from domain.entities.enemy import Enemy 
 
 class LevelManager:
+    """
+    Менеджер уровней подземелья.
+
+    Отвечает за:
+        - хранение всех сгенерированных уровней;
+        - текущий этаж, на котором находится игрок;
+        - создание уровней по мере необходимости;
+        - перемещение игрока между уровнями.
+
+    Атрибуты:
+        generator (LevelGenerator): генератор уровней.
+        levels (Dict[int, Level]): словарь всех уровней, где ключ — номер этажа.
+        current_floor (int): текущий этаж.
+        player (Player): объект игрока.
+    """
+
     def __init__(self, generator, start_floor) -> None:
+        """
+        Инициализация LevelManager.
+
+        Создаёт игрока, генерирует стартовый уровень и размещает игрока на нём.
+
+        Args:
+            generator (LevelGenerator): генератор уровней.
+            start_floor (int): этаж, с которого начинается игра.
+        """
         self.generator = generator
         self.levels: Dict[int, Level] = {}
         self.current_floor = start_floor 
 
         self.player = Player()
 
+        # Генерация стартового уровня
         self.generate_if_not_exists(self.current_floor)
 
+        # Размещение игрока на стартовом уровне
         self.levels[self.current_floor].place_player(self.player)
 
+    def get_current_level(self) -> Level:
+        """
+        Возвращает текущий уровень, на котором находится игрок.
 
-    def get_current_level(self):
+        Returns:
+            Level: объект текущего уровня.
+        """
         return self.levels[self.current_floor]
 
-    def generate_if_not_exists(self, floor):
+    def generate_if_not_exists(self, floor: int) -> None:
+        """
+        Генерирует уровень, если он ещё не существует.
+
+        Args:
+            floor (int): этаж, который необходимо сгенерировать.
+        """
         if floor not in self.levels:
             level = self.generator.generate_level()
             level.place_stairs()
             self.levels[floor] = level
 
-    def go_down(self):
+    def go_down(self) -> Level:
+        """
+        Перемещает игрока на следующий этаж вниз.
+
+        Генерирует уровень при необходимости, размещает игрока на лестнице вверх
+        нового уровня и добавляет его в список сущностей уровня.
+
+        Returns:
+            Level: объект нового уровня, на который переместился игрок.
+        """
         self.current_floor += 1
         self.generate_if_not_exists(self.current_floor)
 
@@ -41,7 +85,16 @@ class LevelManager:
 
         return level
 
-    def go_up(self):
+    def go_up(self) -> Level:
+        """
+        Перемещает игрока на этаж вверх.
+
+        Если игрок на первом этаже, остаётся на нём.
+        Размещает игрока на лестнице вниз уровня и добавляет его в список сущностей уровня.
+
+        Returns:
+            Level: объект уровня, на который переместился игрок.
+        """
         if self.current_floor == 1:
             return self.get_current_level()
 
@@ -56,15 +109,43 @@ class LevelManager:
 
         return level
 
+
 class LevelGenerator:
+    """
+    Генератор уровней подземелья.
+
+    Отвечает за:
+        - создание новых объектов Level;
+        - настройку параметров генерации: размеры уровня, количество комнат и размеры комнат;
+        - возможность добавления врагов при генерации уровня.
+    """
+
     def __init__(self, width=60, height=25, max_rooms=10, min_size=4, max_size=8):
+        """
+        Инициализация генератора уровня.
+
+        Args:
+            width (int, optional): ширина уровня в тайлах. Defaults to 60.
+            height (int, optional): высота уровня в тайлах. Defaults to 25.
+            max_rooms (int, optional): максимальное количество комнат на уровне. Defaults to 10.
+            min_size (int, optional): минимальная ширина/высота комнаты. Defaults to 4.
+            max_size (int, optional): максимальная ширина/высота комнаты. Defaults to 8.
+        """
         self.width = width
         self.height = height
         self.max_rooms = max_rooms
         self.min_size = min_size
         self.max_size = max_size
 
-    def generate_level(self):
+    def generate_level(self) -> Level:
+        """
+        Генерирует новый уровень.
+
+        Создаёт объект Level с заданными параметрами и (опционально) добавляет врагов.
+
+        Returns:
+            Level: сгенерированный объект уровня.
+        """
         level = Level(
             width=self.width,
             height=self.height,
