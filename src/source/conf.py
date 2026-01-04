@@ -2,10 +2,6 @@ import os
 import sys
 sys.path.insert(0, os.path.abspath(".."))
 
-# Если хочешь точечно
-sys.path.insert(0, os.path.abspath("../presentation"))
-sys.path.insert(0, os.path.abspath("../domain"))
-sys.path.insert(0, os.path.abspath("../dataLayer"))
 # Configuration file for the Sphinx documentation builder.
 #
 # For the full list of built-in configuration values, see the documentation:

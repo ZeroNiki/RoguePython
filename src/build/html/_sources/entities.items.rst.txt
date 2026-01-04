@@ -1,0 +1,21 @@
+entities.items package
+======================
+
+Submodules
+----------
+
+entities.items.weapon module
+----------------------------
+
+.. automodule:: entities.items.weapon
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: entities.items
+   :members:
+   :show-inheritance:
+   :undoc-members:

@@ -15,6 +15,7 @@
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="items package" href="items.html" />
     <link rel="prev" title="world package" href="world.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
@@ -76,13 +77,26 @@
 <span id="presentation-controller-module"></span><h2>presentation.controller module<a class="headerlink" href="#module-presentation.controller" title="Ссылка на этот заголовок">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.controller.</span></span><span class="sig-name descname"><span class="pre">PlayerController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">game_state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController" title="Ссылка на это определение">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.controller.</span></span><span class="sig-name descname"><span class="pre">PlayerController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">game_state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Контроллер игрока: обрабатывает ввод и перемещение.</p>
 <dl class="simple">
 <dt>Атрибуты:</dt><dd><p>game (GameState): объект состояния игры</p>
 </dd>
 </dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="presentation.controller.PlayerController.attack_actor">
+<span class="sig-name descname"><span class="pre">attack_actor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attacker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.attack_actor" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Атака с проверкой попадания, урона и применения.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="presentation.controller.PlayerController.fight">
+<span class="sig-name descname"><span class="pre">fight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enemy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.fight" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Пошаговый бой игрока с врагом.</p>
+<p>Возвращает список сообщений для отображения в интерфейсе.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.handle_input" title="Ссылка на это определение">¶</a></dt>
@@ -304,6 +318,7 @@ player (Player): игрок.</p>
 <li class="toctree-l2"><a class="reference internal" href="entities.html">entities package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="items.html">items package</a></li>
 </ul>
 </li>
 </ul>
@@ -314,6 +329,7 @@ player (Player): игрок.</p>
   <li><a href="index.html">Documentation overview</a><ul>
   <li><a href="modules.html">entities</a><ul>
       <li>Previous: <a href="world.html" title="предыдущая глава">world package</a></li>
+      <li>Next: <a href="items.html" title="следующая глава">items package</a></li>
   </ul></li>
   </ul></li>
 </ul>

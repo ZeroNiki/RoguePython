@@ -43,7 +43,7 @@
 <span id="world-level-module"></span><h2>world.level module<a class="headerlink" href="#module-world.level" title="Ссылка на этот заголовок">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="world.level.Level">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">world.level.</span></span><span class="sig-name descname"><span class="pre">Level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_rooms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enemy_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level.Level" title="Ссылка на это определение">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">world.level.</span></span><span class="sig-name descname"><span class="pre">Level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_rooms</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enemy_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">7</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level.Level" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Один уровень (карта подземелья).</p>
 <p>Представляет случайно сгенерированную карту с комнатами и коридорами.
@@ -91,18 +91,8 @@ FLOOR (.): символ пола</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="world.level.Level.carve_room">
-<span class="sig-name descname"><span class="pre">carve_room</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level.Level.carve_room" title="Ссылка на это определение">¶</a></dt>
+<span class="sig-name descname"><span class="pre">carve_room</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">room</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level.Level.carve_room" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Создает прямоугольную комнату, заменяя стены полом.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>x1</strong> (<em>int</em>) – левая координата</p></li>
-<li><p><strong>y1</strong> (<em>int</em>) – верхняя координата</p></li>
-<li><p><strong>x2</strong> (<em>int</em>) – правая координата</p></li>
-<li><p><strong>y2</strong> (<em>int</em>) – нижняя координата</p></li>
-</ul>
-</dd>
-</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -124,17 +114,12 @@ FLOOR (.): символ пола</p>
 <dt class="sig sig-object py" id="world.level.Level.center">
 <span class="sig-name descname"><span class="pre">center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">room</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level.Level.center" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Возвращает центр комнаты.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>room</strong> (<em>tuple</em>) – (x1, y1, x2, y2)</p>
-</dd>
-<dt class="field-even">Результат<span class="colon">:</span></dt>
-<dd class="field-even"><p>координаты центра (x, y)</p>
-</dd>
-<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tuple[int, int]</p>
-</dd>
-</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="world.level.Level.connect_rooms">
+<span class="sig-name descname"><span class="pre">connect_rooms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">room1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">room2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#world.level.Level.connect_rooms" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Соединяет комнаты</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -214,7 +199,7 @@ FLOOR (.): символ пола</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="world.level.Level.rooms">
 <span class="sig-name descname"><span class="pre">rooms</span></span><a class="headerlink" href="#world.level.Level.rooms" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Список сгенерированных комнат (x1, y1, x2, y2)</p>
+<dd><p>Информации об комнатах и корридорах</p>
 </dd></dl>
 
 <dl class="py method">
@@ -226,6 +211,13 @@ FLOOR (.): символ пола</p>
 <dt class="sig sig-object py" id="world.level.Level.tiles">
 <span class="sig-name descname"><span class="pre">tiles</span></span><a class="headerlink" href="#world.level.Level.tiles" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Двумерный массив тайлов карты</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="world.level.Level.update_enemies">
+<span class="sig-name descname"><span class="pre">update_enemies</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#world.level.Level.update_enemies" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обновляет положение все врагов на уровне.
+Логика этого говнокода такова: враг движается к игроку на 1 клетку по X или Y</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -388,6 +380,7 @@ player (Player): объект игрока.</p>
 <li class="toctree-l2"><a class="reference internal" href="entities.html">entities package</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">world package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presentation.html">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="items.html">items package</a></li>
 </ul>
 </li>
 </ul>

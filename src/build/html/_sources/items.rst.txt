@@ -1,0 +1,21 @@
+items package
+=============
+
+Submodules
+----------
+
+items.weapon module
+-------------------
+
+.. automodule:: items.weapon
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+Module contents
+---------------
+
+.. automodule:: items
+   :members:
+   :show-inheritance:
+   :undoc-members:
