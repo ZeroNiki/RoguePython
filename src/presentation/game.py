@@ -13,7 +13,7 @@ class GameScreen(BaseScreen):
         """
         super().__init__(manager)
         self.game = game_state
-        self.controller = PlayerController(game_state)
+        self.controller = PlayerController(game_state, self.manager)
 
     def draw(self, stdscr):
         """Рисует карту и игрока на экране.
@@ -72,5 +72,10 @@ class GameScreen(BaseScreen):
             from .menu import PauseMenuScreen
             self.manager.screen = PauseMenuScreen(self.manager, game=self)
             return
+        elif key in (ord('h'), ord('H')):
+            if self.game.player.current_weapon:
+                self.manager.message(f"You swing {self.game.player.current_weapon.name}!")
+            else:
+                self.manager.message("You have no weapon equipped.")
 
         self.controller.handle_input(key)

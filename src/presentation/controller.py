@@ -1,3 +1,4 @@
+import random
 import curses
 
 class PlayerController:
@@ -6,13 +7,15 @@ class PlayerController:
     Атрибуты:
         game (GameState): объект состояния игры
     """
-    def __init__(self, game_state) -> None:
+    def __init__(self, game_state, manager) -> None:
         """Инициализация контроллера.
 
         Args:
             game_state (GameState): состояние игры.
         """
         self.game = game_state
+        self.manager = manager
+        self.player_dead = False
 
     def handle_input(self, key):
         """Обрабатывает нажатие клавиши и двигает игрока.
@@ -48,6 +51,10 @@ class PlayerController:
         new_x = player.x + dx
         new_y = player.y + dy
 
+        #: игрок мертв, движения нет
+        if getattr(self.game, "player_dead", False):
+            return
+
         #: границы карты
         if new_x < 0 or new_x >= level.width:
             return
@@ -56,6 +63,19 @@ class PlayerController:
 
         #: стена?
         if level.tiles[new_y][new_x] == level.WALL:
+            return
+
+        #: Проверка на врага
+        target_enemy = None
+        for enemy in level.enimies:
+            if (enemy.x, enemy.y) == (new_x, new_y):
+                target_enemy = enemy
+                break
+
+        if target_enemy:
+            msgs = self.fight(player, target_enemy)
+            for msg in msgs:
+                self.manager.message(msg)
             return
 
         #: двигаемся
@@ -69,6 +89,55 @@ class PlayerController:
         #: переход вверх
         elif (player.x, player.y) == level.stairs_up:
             new_level = self.game.level_manager.go_up()
+
+    def fight(self, player, enemy):
+        """
+        Пошаговый бой игрока с врагом.
+
+        Возвращает список сообщений для отображения в интерфейсе.
+        """
+        messages = []
+
+        #: Игрок атакует
+        msg = self.attack_actor(player, enemy)
+        messages.append(msg)
+
+        #: Враг атакует игрока, если жив
+        if enemy.stats.is_alive():
+            msg = self.attack_actor(enemy, player)
+            messages.append(msg)
+
+        #: Проверка, умер ли враг
+        if not enemy.stats.is_alive():
+            level = self.game.level_manager.get_current_level()
+            if enemy in level.enimies:
+                level.enimies.remove(enemy)
+            messages.append(f"{enemy.name} is defeated!")
+
+        #: Проверка, умер ли игрок
+        if not player.stats.is_alive():
+            self.manager.message("You have died! Game over.")
+            self.game.player_dead = True
+
+        return messages
+
+    def attack_actor(self, attacker, target):
+        """
+        Атака с проверкой попадания, урона и применения.
+        """
+        # 1. Проверка попадания
+        hit_chance = 0.5 + 0.05 * (getattr(attacker, 'agility', 5) - getattr(target, 'agility', 5))
+        if random.random() > hit_chance:
+            return f"{attacker.name} missed {target.name}!"
+
+        # 2. Расчет урона
+        base_attack = getattr(attacker, 'strength', 5)
+        weapon_damage = getattr(attacker, 'current_weapon', None).damage if getattr(attacker, 'current_weapon', None) else 0
+        damage = max(0, base_attack + weapon_damage - getattr(target.stats, 'defense', 0))
+
+        # 3. Применение урона
+        target.stats.take_damage(damage)
+        return f"{attacker.name} hits {target.name} for {damage} damage!"
 
     def move_player_to(self, pos):
         player = self.game.player
