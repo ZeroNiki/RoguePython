@@ -27,6 +27,7 @@ class GameScreen(BaseScreen):
         player = self.game.player
         level.reveal_around(player.x, player.y, radius=5)
 
+        #: отрисовка карты и врагов
         for y in range(level.height):
             for x in range(level.width):
                 if not level.visible[y][x]:
@@ -43,7 +44,20 @@ class GameScreen(BaseScreen):
 
                 stdscr.addch(y, x, ch)
 
-        stdscr.addstr(level.height + 1, 0, "ESC — back to menu")
+        #: Информационный интерфейс
+        hud_start_y = 0
+        hud_start_x = level.width + 2
+        hud_start_x = level.width + 2  # рисуем справа от карты
+        stdscr.addstr(hud_start_y, hud_start_x, "PLAYER INFO", curses.A_BOLD)
+        stdscr.addstr(hud_start_y + 2, hud_start_x, f"Name: {player.name}")
+        stdscr.addstr(hud_start_y + 3, hud_start_x, f"HP: {player.stats.hp}/{player.stats.max_hp}")
+        stdscr.addstr(hud_start_y + 4, hud_start_x, f"Attack: {player.stats.attack}")
+        stdscr.addstr(hud_start_y + 5, hud_start_x, f"Defense: {player.stats.defense}")
+        stdscr.addstr(hud_start_y + 7, hud_start_x, "Inventory: [empty]")
+
+        stdscr.addstr(hud_start_y + 10, hud_start_x, "HELP", curses.A_BOLD)
+        stdscr.addstr(hud_start_y + 12, hud_start_x, "ESC — back to menu")
+        stdscr.addstr(hud_start_y + 14, hud_start_x, "W/A/S/D to move")
 
         stdscr.refresh()
 
