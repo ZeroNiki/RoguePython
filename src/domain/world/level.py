@@ -64,8 +64,9 @@ class Level:
         :param int min_size: минимальный размер комнаты
         :param int max_size: максимальный размер комнаты
         """
-        for _ in range(min(max_rooms, 9)):
-
+        attempts = 0
+        while len(self.rooms) < max_rooms and attempts < 100:
+            attempts += 1
             w = random.randint(min_size, max_size)
             h = random.randint(min_size, max_size)
 

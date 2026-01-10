@@ -18,6 +18,7 @@ class LevelManager:
         current_floor (int): текущий этаж.
         player (Player): объект игрока.
     """
+    MAX_FLOOR = 21
 
     def __init__(self, generator, start_floor) -> None:
         """
@@ -76,6 +77,9 @@ class LevelManager:
         Returns:
             Level: объект нового уровня, на который переместился игрок.
         """
+        if self.current_floor >= self.MAX_FLOOR:
+            return self.get_current_level()
+
         self.current_floor += 1
         self.generate_if_not_exists(self.current_floor)
 
@@ -124,7 +128,7 @@ class LevelGenerator:
         - возможность добавления врагов при генерации уровня.
     """
 
-    def __init__(self, width=60, height=25, max_rooms=10, min_size=4, max_size=8):
+    def __init__(self, width=60, height=25, max_rooms=9, min_size=4, max_size=8):
         """
         Инициализация генератора уровня.
 
