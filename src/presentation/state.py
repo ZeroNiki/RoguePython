@@ -1,3 +1,4 @@
+from dataLayer.save_manager import SaveManager
 from domain.entities.items.weapon import Weapon
 from domain.entities.player import Player
 from domain.world.level_manager import LevelManager

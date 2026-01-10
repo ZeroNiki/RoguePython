@@ -1,4 +1,6 @@
 from typing import Dict
+
+from dataLayer.save_manager import SaveManager
 from .level import Level
 from domain.entities.player import Player
 
@@ -35,6 +37,7 @@ class LevelManager:
         self.current_floor = start_floor 
 
         self.player = Player()
+        self.save_manager = SaveManager()
 
         # Генерация стартового уровня
         self.generate_if_not_exists(self.current_floor)
@@ -79,6 +82,11 @@ class LevelManager:
         """
         if self.current_floor >= self.MAX_FLOOR:
             return self.get_current_level()
+
+        self.save_manager.save_progress(
+            floor=self.current_floor,
+            player=self.player
+        )
 
         self.current_floor += 1
         self.generate_if_not_exists(self.current_floor)

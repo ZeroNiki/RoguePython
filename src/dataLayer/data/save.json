@@ -1,0 +1,14 @@
+{
+    "floor": 1,
+    "player": {
+        "hp": 20,
+        "max_hp": 20,
+        "strength": 5,
+        "agility": 5,
+        "gold": 0,
+        "weapon": "Rusty sword",
+        "inventory": [
+            "Rusty sword"
+        ]
+    }
+}
