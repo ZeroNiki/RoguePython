@@ -86,8 +86,13 @@ class Level:
             self.rooms.append(new_room)
 
     def spawn_enemies(self, count=7):
+        if len(self.rooms) <= 1:
+            return
+
+        safe_rooms = self.rooms[1:]
+
         for _ in range(count):
-            room = random.choice(self.rooms)
+            room = random.choice(safe_rooms)
             x = random.randint(room.x1 + 1, room.x2 - 2)
             y = random.randint(room.y1 + 1, room.y2 - 2)
 
