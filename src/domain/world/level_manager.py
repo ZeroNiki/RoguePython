@@ -1,3 +1,4 @@
+import random
 from typing import Dict
 
 from dataLayer.save_manager import SaveManager
@@ -34,6 +35,7 @@ class LevelManager:
         """
         self.generator = generator
         self.levels: Dict[int, Level] = {}
+        self.level_seeds: Dict[int, int] = {}
         self.current_floor = start_floor 
 
         self.player = Player()
@@ -61,14 +63,20 @@ class LevelManager:
         Args:
             floor (int): этаж, который необходимо сгенерировать.
         """
-        if floor not in self.levels:
-            level = self.generator.generate_level()
-            level.place_stairs()
+        if floor in self.levels:
+            return
 
-            if self.player is not None:
-                level.place_player(self.player)
+        if floor not in self.level_seeds:
+            self.level_seeds[floor] = random.randint(0, 10_000_000)
 
-            self.levels[floor] = level
+        seed = self.level_seeds[floor]
+
+        random.seed(seed)
+
+        level = self.generator.generate_level()
+        level.place_stairs()
+
+        self.levels[floor] = level
 
     def go_down(self) -> Level:
         """
@@ -85,7 +93,8 @@ class LevelManager:
 
         self.save_manager.save_progress(
             floor=self.current_floor,
-            player=self.player
+            player=self.player,
+            level_seeds=self.level_seeds
         )
 
         self.current_floor += 1

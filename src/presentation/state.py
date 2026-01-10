@@ -15,7 +15,7 @@ class GameState:
     def __init__(self):
         """Инициализация нового состояния игры."""
         self.level_manager = LevelManager(generator=LevelGenerator(), start_floor=1)
-        self.player = Player()
+        self.player = self.level_manager.player 
         self.save_manager = SaveManager()
 
         starter_sword = Weapon("Rusty sword", damage=3)
@@ -29,15 +29,34 @@ class GameState:
         if not save:
             return False
 
-        floor = save["floor"]
-        player_data = save["player"]
+        self.level_manager = LevelManager(
+            generator=LevelGenerator(),
+            start_floor=save["floor"]
+        )
 
-        self.player.load_from_save(player_data)
+        self.level_manager.level_seeds = {
+            int(k): v for k, v in save["seed"].items()
+        }
 
-        self.level_manager.current_floor = floor
-        self.level_manager.generate_if_not_exists(floor)
+        self.level_manager.current_floor = save["floor"]
 
-        level = self.level_manager.get_current_level()
-        level.place_player(self.player)
+        self.level_manager.generate_if_not_exists(save["floor"])
 
+        player = self.level_manager.player
+        pdata = save["player"]
+
+        player.stats.hp = pdata["hp"]
+        player.stats.max_hp = pdata["max_hp"]
+        player.strength = pdata["strength"]
+        player.agility = pdata["agility"]
+        player.gold = pdata["gold"]
+
+        if pdata.get("weapon"):
+            weapon = Weapon(pdata["weapon"], damage=3)
+            player.add_item(weapon)
+            player.equip_weapon(weapon)
+
+        self.level_manager.get_current_level().place_player(player)
+
+        self.player = player
         return True

@@ -1,22 +1,18 @@
-import sys
-import os
 import json
 from pathlib import Path
-
 
 class SaveManager:
     """
     Отвечает за сохранение и загрузку прогресса игры.
     """
 
-    MAIN_PATH = os.path.dirname(os.path.abspath(__file__))
+    def __init__(self) -> None:
+        self.path = Path(__file__).parent / "data" / "save.json"
 
-    def __init__(self, path = f"{MAIN_PATH}/data/save.json") -> None:
-        self.path = Path(path)
-
-    def save_progress(self, floor, player):
+    def save_progress(self, floor, player, level_seeds):
         data = {
             "floor": floor,
+            "seed": level_seeds,
             "player": {
                 "hp": player.stats.hp,
                 "max_hp": player.stats.max_hp,
