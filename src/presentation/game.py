@@ -60,6 +60,7 @@ class GameScreen(BaseScreen):
 
         hud_y = level.height + 1
         hud_text = (
+            f"Floor: {self.game.level_manager.current_floor}/21 | "
             f"Weapon: {player.current_weapon.name if player.current_weapon else 'None'} | "
             f"STR: {player.strength} | AGI: {player.agility}"
         )
