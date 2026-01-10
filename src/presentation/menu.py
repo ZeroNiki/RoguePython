@@ -91,7 +91,16 @@ class MenuScreen(BaseScreen):
 
                 self.manager.screen = GameScreen(self.manager, state)
             elif option == 2:
-                self.manager.message("Records [TEMP]")
+                self.manager.message("Records...")
+                state = GameState()
+                leaderboard = state.leaderboard
+                top_attempts = leaderboard.get_top_attempts(10)
+                self.manager.message("TOP ATTEMPTS:")
+                for i, a in enumerate(top_attempts, 1):
+                    status = "✓" if a["completed"] else "✗"
+                    self.manager.message(
+                        f"{i}. {a['player_name']} - Floor: {a['max_floor']} Gold: {a['gold']} Completed: {status}"
+                    )
             elif option == 3:
                 self.manager.running = False
 

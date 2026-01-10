@@ -28,6 +28,9 @@ class PlayerController:
             key (int): код клавиши, полученный от curses.
         """
 
+        if getattr(self, "player_dead", False):
+            return
+
         if not self.DEBUG:
             return
 
@@ -70,6 +73,10 @@ class PlayerController:
             dx (int): смещение по X.
             dy (int): смещение по Y.
         """
+
+        if self.player_dead:
+            return
+
         level = self.game.level_manager.get_current_level()
         level.update_enemies()
         player = self.game.player
@@ -144,7 +151,9 @@ class PlayerController:
         #: Проверка, умер ли игрок
         if not player.stats.is_alive():
             self.manager.message("You have died! Game over.")
-            self.game.player_dead = True
+            self.game.save_attempt_on_exit()
+            self.player_dead = True
+            setattr(self, "player_dead", True)
 
         return messages
 
@@ -176,6 +185,11 @@ class PlayerController:
             new_level = self.game.level_manager.go_down()
             self.move_player_to(new_level.stairs_up)
             new_level.reset_visibility()
+
+        if self.game.level_manager.current_floor >= self.game.level_manager.MAX_FLOOR:
+            self.manager.message("You completed the dungeon!")
+            self.game.save_attempt_on_exit()
+            self.manager.running = False
 
     def try_go_up(self):
         level = self.game.level_manager.get_current_level()

@@ -1,6 +1,6 @@
+from dataLayer.leaderboard import LeaderboardManager
 from dataLayer.save_manager import SaveManager
 from domain.entities.items.weapon import Weapon
-from domain.entities.player import Player
 from domain.world.level_manager import LevelManager
 from domain.world.level_manager import LevelGenerator 
 
@@ -17,6 +17,7 @@ class GameState:
         self.level_manager = LevelManager(generator=LevelGenerator(), start_floor=1)
         self.player = self.level_manager.player 
         self.save_manager = SaveManager()
+        self.leaderboard = LeaderboardManager()
 
         starter_sword = Weapon("Rusty sword", damage=3)
 
@@ -60,3 +61,12 @@ class GameState:
 
         self.player = player
         return True
+
+    def save_attempt_on_exit(self):
+        completed = self.level_manager.current_floor >= self.level_manager.MAX_FLOOR and self.player.is_alive()
+        self.leaderboard.save_attempt(
+            player_name=self.player.name,
+            max_floor=self.level_manager.current_floor,
+            gold=self.player.gold,
+            completed=completed
+        ) 

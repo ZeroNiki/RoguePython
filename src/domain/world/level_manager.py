@@ -101,12 +101,17 @@ class LevelManager:
         self.generate_if_not_exists(self.current_floor)
 
         level = self.get_current_level()
+        level.place_player(self.player)
 
         x, y = level.stairs_up
         self.player.place(x, y)
 
         if self.player not in level.entities:
             level.entities.append(self.player)
+
+        for enemy in level.enimies:
+            if enemy not in level.entities:
+                level.entities.append(enemy)
 
         return level
 
