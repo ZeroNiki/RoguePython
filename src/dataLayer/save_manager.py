@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+
 class SaveManager:
     """
     Отвечает за сохранение и загрузку прогресса игры.
@@ -21,7 +22,7 @@ class SaveManager:
                 "gold": player.gold,
                 "weapon": player.current_weapon.name if player.current_weapon else None,
                 "inventory": [item.name for item in player.inventory],
-            }
+            },
         }
 
         with self.path.open("w", encoding="utf-8") as f:

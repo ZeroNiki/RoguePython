@@ -1,5 +1,6 @@
 import os
 import sys
+
 sys.path.insert(0, os.path.abspath(".."))
 
 # Configuration file for the Sphinx documentation builder.
@@ -10,10 +11,10 @@ sys.path.insert(0, os.path.abspath(".."))
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'Rogue 1980'
-copyright = '2026, nellaror, madgeker'
-author = 'nellaror, madgeker'
-release = 'v0.1'
+project = "Rogue 1980"
+copyright = "2026, nellaror, madgeker"
+author = "nellaror, madgeker"
+release = "v0.1"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -21,19 +22,19 @@ release = 'v0.1'
 # -- Extensions -------------------------------------------------------------
 extensions = [
     "sphinx.ext.autodoc",
-    "sphinx.ext.napoleon",          # Google/NumPy style docstrings
-    "sphinx_autodoc_typehints",     # автоподстановка типов
-    "myst_parser",                  # Markdown support
+    "sphinx.ext.napoleon",  # Google/NumPy style docstrings
+    "sphinx_autodoc_typehints",  # автоподстановка типов
+    "myst_parser",  # Markdown support
 ]
 
 
-templates_path = ['_templates']
+templates_path = ["_templates"]
 exclude_patterns = []
 
-language = 'ru'
+language = "ru"
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = 'alabaster'
-html_static_path = ['_static']
+html_theme = "alabaster"
+html_static_path = ["_static"]

@@ -1,5 +1,6 @@
-from .actor import Actor 
+from .actor import Actor
 from .stats import Stats
+
 
 class Enemy(Actor):
     """Класс врага."""
@@ -12,9 +13,5 @@ class Enemy(Actor):
         :param y: координата Y
         :param name: имя врага (по умолчанию 'Goblin')
         """
-        stats = Stats(
-            hp=10,
-            attack=3,
-            defense=1
-        )
+        stats = Stats(hp=10, attack=3, defense=1)
         super().__init__(x, y, "g", name, stats)

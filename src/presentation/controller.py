@@ -1,6 +1,7 @@
 import random
 import curses
 
+
 class PlayerController:
     """Контроллер игрока: обрабатывает ввод и перемещение.
 
@@ -37,25 +38,25 @@ class PlayerController:
         dx, dy = 0, 0
 
         #: Обработка для читов
-        if key == ord('i'):
-            self.game.god_mode = not getattr(self.game, 'god_mode', False)
+        if key == ord("i"):
+            self.game.god_mode = not getattr(self.game, "god_mode", False)
             self.manager.message(f"God mode: {self.game.god_mode}")
-        elif key == ord('k'):
+        elif key == ord("k"):
             level = self.game.level_manager.get_current_level()
             level.enimies.clear()
             self.manager.message("All enemies killed")
-        elif key == ord('n'):
+        elif key == ord("n"):
             self.game.level_manager.go_down()
 
-        if key == curses.KEY_UP or key in (ord('w'), ord('W')):
+        if key == curses.KEY_UP or key in (ord("w"), ord("W")):
             dy = -1
-        elif key == curses.KEY_DOWN or key in (ord('s'), ord('S')):
+        elif key == curses.KEY_DOWN or key in (ord("s"), ord("S")):
             dy = 1
-        elif key == curses.KEY_LEFT or key in (ord('a'), ord('A')):
+        elif key == curses.KEY_LEFT or key in (ord("a"), ord("A")):
             dx = -1
-        elif key == curses.KEY_RIGHT or key in (ord('d'), ord('D')):
+        elif key == curses.KEY_RIGHT or key in (ord("d"), ord("D")):
             dx = 1
-        elif key in (ord('h'), ord('H')):
+        elif key in (ord("h"), ord("H")):
             player = self.game.player
             if player.current_weapon:
                 self.manager.message(f"You swing {player.current_weapon.name}!")
@@ -64,7 +65,6 @@ class PlayerController:
             return
 
         self.move_player(dx, dy)
-
 
     def move_player(self, dx, dy):
         """Двигает игрока, проверяя стены и границы.
@@ -162,14 +162,22 @@ class PlayerController:
         Атака с проверкой попадания, урона и применения.
         """
         # 1. Проверка попадания
-        hit_chance = 0.5 + 0.05 * (getattr(attacker, 'agility', 5) - getattr(target, 'agility', 5))
+        hit_chance = 0.5 + 0.05 * (
+            getattr(attacker, "agility", 5) - getattr(target, "agility", 5)
+        )
         if random.random() > hit_chance:
             return f"{attacker.name} missed {target.name}!"
 
         # 2. Расчет урона
-        base_attack = getattr(attacker, 'strength', 5)
-        weapon_damage = getattr(attacker, 'current_weapon', None).damage if getattr(attacker, 'current_weapon', None) else 0
-        damage = max(0, base_attack + weapon_damage - getattr(target.stats, 'defense', 0))
+        base_attack = getattr(attacker, "strength", 5)
+        weapon_damage = (
+            getattr(attacker, "current_weapon", None).damage
+            if getattr(attacker, "current_weapon", None)
+            else 0
+        )
+        damage = max(
+            0, base_attack + weapon_damage - getattr(target.stats, "defense", 0)
+        )
 
         # 3. Применение урона
         target.stats.take_damage(damage)

@@ -1,5 +1,6 @@
 from domain.entities.item import Item
 
+
 class Weapon(Item):
     def __init__(self, name: str, damage: int):
         super().__init__(

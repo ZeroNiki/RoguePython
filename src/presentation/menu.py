@@ -3,25 +3,21 @@ from .base import BaseScreen
 from .game import GameScreen
 from .state import GameState
 
+
 class MenuScreen(BaseScreen):
-    """ Главное меню. Появляется При самом запуске
+    """Главное меню. Появляется При самом запуске
 
     Аттрибуты:
          manager: мэнеджер окон
     """
+
     def __init__(self, manager) -> None:
-        """ Инициализация класса """
+        """Инициализация класса"""
         super().__init__(manager)
         """ Элементы меню """
-        self.items = [
-            "New game",
-            "Resume",
-            "Table of records",
-            "Exit"
-        ]
+        self.items = ["New game", "Resume", "Table of records", "Exit"]
         """Индекс текущего выделенного пункта меню"""
         self.current = 0
-
 
     def draw(self, stdscr):
         """Класс отрисовки который взят из BaseScreen"""
@@ -59,17 +55,16 @@ class MenuScreen(BaseScreen):
 
         stdscr.refresh()
 
-
     def handle_input(self, key):
-        """ Обработка ввода пользователя """
-        if key in (ord('q'), ord('Q')):
+        """Обработка ввода пользователя"""
+        if key in (ord("q"), ord("Q")):
             self.manager.running = False
 
-        elif key in (curses.KEY_DOWN, ord('s'), ord('S')):
+        elif key in (curses.KEY_DOWN, ord("s"), ord("S")):
             """Идем вниз"""
             self.current = (self.current + 1) % len(self.items)
 
-        elif key in (curses.KEY_UP, ord('w'), ord('W')):
+        elif key in (curses.KEY_UP, ord("w"), ord("W")):
             """Идем вверх"""
             self.current = (self.current - 1) % len(self.items)
 
@@ -104,17 +99,13 @@ class MenuScreen(BaseScreen):
             elif option == 3:
                 self.manager.running = False
 
+
 class PauseMenuScreen(BaseScreen):
     def __init__(self, manager, game):
         super().__init__(manager)
         self.game = game
-        self.items = [
-            "Resume",
-            "New game",
-            "Exit to main menu"
-        ]
+        self.items = ["Resume", "New game", "Exit to main menu"]
         self.current = 0
-        
 
     def draw(self, stdscr):
         stdscr.clear()
@@ -137,10 +128,10 @@ class PauseMenuScreen(BaseScreen):
         stdscr.refresh()
 
     def handle_input(self, key):
-        if key in (curses.KEY_DOWN, ord('s'), ord('S')):
+        if key in (curses.KEY_DOWN, ord("s"), ord("S")):
             self.current = (self.current + 1) % len(self.items)
 
-        elif key in (curses.KEY_UP, ord('w'), ord('W')):
+        elif key in (curses.KEY_UP, ord("w"), ord("W")):
             self.current = (self.current - 1) % len(self.items)
 
         elif key in (curses.KEY_ENTER, 10, 13):
@@ -158,4 +149,5 @@ class PauseMenuScreen(BaseScreen):
             # Exit to main menu
             elif option == 2:
                 from .menu import MenuScreen
+
                 self.manager.screen = MenuScreen(self.manager)

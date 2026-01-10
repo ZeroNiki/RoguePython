@@ -1,7 +1,7 @@
 from domain.entities.player import Player
 from domain.entities.enemy import Enemy
 from domain.world.corridor import Corridor
-from domain.world.room import Room 
+from domain.world.room import Room
 import random
 
 
@@ -26,7 +26,9 @@ class Level:
     WALL = "#"
     FLOOR = "."
 
-    def __init__(self, width, height, max_rooms=9, min_size=4, max_size=8, enemy_count=7) -> None:
+    def __init__(
+        self, width, height, max_rooms=9, min_size=4, max_size=8, enemy_count=7
+    ) -> None:
         self.width = width
         self.height = height
 
@@ -177,23 +179,21 @@ class Level:
 
     def reset_visability(self):
         self.visability = [
-            [False for _ in range(self.width)]
-            for _ in range(self.height)
+            [False for _ in range(self.width)] for _ in range(self.height)
         ]
-
 
     def place_stairs(self):
         first_room = self.rooms[0]
         last_room = self.rooms[-1]
 
-        self.stairs_up = self.center(first_room) 
-        self.stairs_down = self.center(last_room) 
+        self.stairs_up = self.center(first_room)
+        self.stairs_down = self.center(last_room)
 
         ux, uy = self.stairs_up
         dx, dy = self.stairs_down
 
-        self.tiles[uy][ux] = '<'
-        self.tiles[dy][dx] = '>'
+        self.tiles[uy][ux] = "<"
+        self.tiles[dy][dx] = ">"
 
     def update_enemies(self):
         """
@@ -209,7 +209,7 @@ class Level:
             ex, ey = enemy.get_position()
             dx = dy = 0
 
-            #: Двигаемся по X, если горизонтальное расстояние больше вертикального 
+            #: Двигаемся по X, если горизонтальное расстояние больше вертикального
             if abs(px - ex) > abs(py - ey):
                 dx = 1 if px > ex else -1
             else:
@@ -220,7 +220,8 @@ class Level:
             if 0 <= new_x < self.width and 0 <= new_y < self.height:
                 if self.tiles[new_y][new_x] != self.WALL:
                     occupied = any(
-                        ent.get_position() == (new_x, new_y) for ent in self.entities + self.enimies
+                        ent.get_position() == (new_x, new_y)
+                        for ent in self.entities + self.enimies
                         if ent != enemy
                     )
                     if not occupied:

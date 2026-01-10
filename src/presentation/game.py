@@ -2,6 +2,7 @@ import curses
 from .base import BaseScreen
 from .controller import PlayerController
 
+
 class GameScreen(BaseScreen):
     """Экран игры для curses: рисует карту и игрока."""
 
@@ -34,9 +35,11 @@ class GameScreen(BaseScreen):
                     ch = " "
                 else:
                     if (x, y) == (player.x, player.y):
-                        ch = player.char 
+                        ch = player.char
                     else:
-                        enemy = next((e for e in level.enimies if (x, y) == (e.x, e.y)), None)
+                        enemy = next(
+                            (e for e in level.enimies if (x, y) == (e.x, e.y)), None
+                        )
                         if enemy:
                             ch = enemy.char
                         else:
@@ -50,7 +53,9 @@ class GameScreen(BaseScreen):
         hud_start_x = level.width + 2  # рисуем справа от карты
         stdscr.addstr(hud_start_y, hud_start_x, "PLAYER INFO", curses.A_BOLD)
         stdscr.addstr(hud_start_y + 2, hud_start_x, f"Name: {player.name}")
-        stdscr.addstr(hud_start_y + 3, hud_start_x, f"HP: {player.stats.hp}/{player.stats.max_hp}")
+        stdscr.addstr(
+            hud_start_y + 3, hud_start_x, f"HP: {player.stats.hp}/{player.stats.max_hp}"
+        )
         stdscr.addstr(hud_start_y + 4, hud_start_x, f"Attack: {player.stats.attack}")
         stdscr.addstr(hud_start_y + 5, hud_start_x, f"Defense: {player.stats.defense}")
 
@@ -65,9 +70,8 @@ class GameScreen(BaseScreen):
             f"STR: {player.strength} | AGI: {player.agility}"
         )
         stdscr.addstr(hud_y, 0, hud_text)
-        
-        stdscr.refresh()
 
+        stdscr.refresh()
 
     def handle_input(self, key):
         """Обрабатывает ввод клавиш.
@@ -75,8 +79,9 @@ class GameScreen(BaseScreen):
         Args:
             key (int): код клавиши.
         """
-        if key in [27, ord('p'), ord('P')]:
+        if key in [27, ord("p"), ord("P")]:
             from .menu import PauseMenuScreen
+
             self.manager.screen = PauseMenuScreen(self.manager, game=self)
             return
 

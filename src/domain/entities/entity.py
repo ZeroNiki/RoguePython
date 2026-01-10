@@ -1,5 +1,6 @@
 from typing import Tuple
 
+
 class Entity:
     """Базовый класс для всех сущностей на карте.
 
@@ -23,7 +24,7 @@ class Entity:
         self.y = y
         self.char = char
         self.name = name
-    
+
     def move(self, dx: int, dy: int) -> None:
         """Перемещает сущность на карте относительно текущей позиции.
 

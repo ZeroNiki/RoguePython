@@ -5,6 +5,7 @@ from dataLayer.save_manager import SaveManager
 from .level import Level
 from domain.entities.player import Player
 
+
 class LevelManager:
     """
     Менеджер уровней подземелья.
@@ -21,6 +22,7 @@ class LevelManager:
         current_floor (int): текущий этаж.
         player (Player): объект игрока.
     """
+
     MAX_FLOOR = 21
 
     def __init__(self, generator, start_floor) -> None:
@@ -36,7 +38,7 @@ class LevelManager:
         self.generator = generator
         self.levels: Dict[int, Level] = {}
         self.level_seeds: Dict[int, int] = {}
-        self.current_floor = start_floor 
+        self.current_floor = start_floor
 
         self.player = Player()
         self.save_manager = SaveManager()
@@ -92,9 +94,7 @@ class LevelManager:
             return self.get_current_level()
 
         self.save_manager.save_progress(
-            floor=self.current_floor,
-            player=self.player,
-            level_seeds=self.level_seeds
+            floor=self.current_floor, player=self.player, level_seeds=self.level_seeds
         )
 
         self.current_floor += 1
@@ -182,7 +182,7 @@ class LevelGenerator:
             max_rooms=self.max_rooms,
             min_size=self.min_size,
             max_size=self.max_size,
-            enemy_count=7
+            enemy_count=7,
         )
 
         return level

@@ -3,6 +3,7 @@ from .actor import Actor
 from .items.weapon import Weapon
 from .item import Item
 
+
 class Player(Actor):
     """Класс игрока с характеристиками, рюкзаком и боевой механикой."""
 
@@ -13,11 +14,7 @@ class Player(Actor):
         :param int x: стартовая координата X
         :param int y: стартовая координата Y
         """
-        stats = Stats(
-            hp=20,
-            attack=5,
-            defense=2
-        )
+        stats = Stats(hp=20, attack=5, defense=2)
         super().__init__(x, y, "@", "Player", stats)
 
         #: Основные характеристики
@@ -76,13 +73,13 @@ class Player(Actor):
         if item not in self.inventory:
             return False
 
-        self.strength += getattr(item, 'strength_bonus', 0)
-        self.agility += getattr(item, 'agility_bonus', 0)
+        self.strength += getattr(item, "strength_bonus", 0)
+        self.agility += getattr(item, "agility_bonus", 0)
 
-        if getattr(item, 'hp_bonus', 0):
+        if getattr(item, "hp_bonus", 0):
             self.stats.heal(item.hp_bonus)
 
-        if getattr(item, 'max_hp_bonus', 0):
+        if getattr(item, "max_hp_bonus", 0):
             self.max_hp += item.max_hp_bonus
             self.stats.max_hp = self.max_hp
             self.stats.hp = min(self.stats.hp + item.max_hp_bonus, self.max_hp)

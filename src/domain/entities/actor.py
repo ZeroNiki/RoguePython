@@ -1,6 +1,7 @@
 from .entity import Entity
 from .stats import Stats
 
+
 class Actor(Entity):
     """
     Класс для сущностей, которые могут атаковать и иметь характеристики (здоровье, атака, защита).

@@ -8,8 +8,8 @@ class Item:
     """
 
     def __init__(
-        self, 
-        name: str, 
+        self,
+        name: str,
         item_type: str,
         description: str = "",
         strength_bonus: int = 0,
@@ -17,7 +17,7 @@ class Item:
         hp_bonus: int = 0,
         max_hp_bonus: int = 0,
         damage: int = 0,
-        value: int = 0
+        value: int = 0,
     ) -> None:
         self.name = name
         self.item_type = item_type

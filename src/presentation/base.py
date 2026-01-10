@@ -1,6 +1,6 @@
 class BaseScreen:
     """Базовое окно. От него должны наследоваться другие. Такие как Menu PauseMenu GameScreen и тд
-    
+
     Аттрибуты:
         manager: Это ScreenManager, передаётся каждому экрану.
 
@@ -9,6 +9,7 @@ class BaseScreen:
             послать сообщение в статус-бар: self.manager.message("text")
             завершить игру: self.manager.running = False
     """
+
     def __init__(self, manager) -> None:
         self.manager = manager
 
@@ -22,6 +23,6 @@ class BaseScreen:
     def handle_input(self, key):
         """Обработка нажатия клавиш
         Args:
-            key: Клавиша 
+            key: Клавиша
         """
         raise NotImplementedError
