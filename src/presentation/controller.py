@@ -7,6 +7,10 @@ class PlayerController:
     Атрибуты:
         game (GameState): объект состояния игры
     """
+
+    #: Аххх ты наглый читер. Ты шо gaUU?
+    DEBUG = True
+
     def __init__(self, game_state, manager) -> None:
         """Инициализация контроллера.
 
@@ -23,7 +27,22 @@ class PlayerController:
         Args:
             key (int): код клавиши, полученный от curses.
         """
+
+        if not self.DEBUG:
+            return
+
         dx, dy = 0, 0
+
+        #: Обработка для читов
+        if key == ord('i'):
+            self.game.god_mode = not getattr(self.game, 'god_mode', False)
+            self.manager.message(f"God mode: {self.game.god_mode}")
+        elif key == ord('k'):
+            level = self.game.level_manager.get_current_level()
+            level.enimies.clear()
+            self.manager.message("All enemies killed")
+        elif key == ord('n'):
+            self.game.level_manager.go_down()
 
         if key == curses.KEY_UP or key in (ord('w'), ord('W')):
             dy = -1
