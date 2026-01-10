@@ -15,12 +15,6 @@ class SaveManager:
         self.path = Path(path)
 
     def save_progress(self, floor, player):
-        """
-        Сохраняет прогресс игрока после прохождения уровня.
-
-        :param floor: номер пройденного уровня
-        :param player: объект Player
-        """
         data = {
             "floor": floor,
             "player": {
@@ -36,3 +30,13 @@ class SaveManager:
 
         with self.path.open("w", encoding="utf-8") as f:
             json.dump(data, f, indent=4, ensure_ascii=False)
+
+    def has_save(self) -> bool:
+        return self.path.exists()
+
+    def load_progress(self) -> dict | None:
+        if not self.has_save():
+            return None
+
+        with self.path.open("r", encoding="utf-8") as f:
+            return json.load(f)

@@ -103,3 +103,11 @@ class Player(Actor):
         :param amount: количество золота
         """
         self.gold += amount
+
+    def load_from_save(self, data):
+        self.stats.hp = data["hp"]
+        self.stats.max_hp = data["max_hp"]
+
+        self.strength = data["strength"]
+        self.agility = data["agility"]
+        self.gold = data["gold"]

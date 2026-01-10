@@ -82,7 +82,14 @@ class MenuScreen(BaseScreen):
                 state = GameState()
                 self.manager.screen = GameScreen(self.manager, state)
             elif option == 1:
-                self.manager.message("Resume game [TEMP]")
+                self.manager.message("Resume game")
+                state = GameState()
+
+                if not state.resume_game():
+                    self.manager.message("Save not found.")
+                    return
+
+                self.manager.screen = GameScreen(self.manager, state)
             elif option == 2:
                 self.manager.message("Records [TEMP]")
             elif option == 3:
