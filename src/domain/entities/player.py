@@ -15,7 +15,7 @@ class Player(Actor):
         :param int y: стартовая координата Y
         """
         stats = Stats(hp=20, attack=5, defense=2)
-        super().__init__(x, y, "@", "Player", stats)
+        super().__init__(x, y, "@", "Player", stats, "WHITE")
 
         #: Основные характеристики
         self.strength = 5

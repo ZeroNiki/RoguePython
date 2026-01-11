@@ -7,7 +7,7 @@ class Actor(Entity):
     Класс для сущностей, которые могут атаковать и иметь характеристики (здоровье, атака, защита).
     """
 
-    def __init__(self, x, y, char, name, stats: Stats):
+    def __init__(self, x, y, char, name, stats: Stats, color):
         """
         Инициализация актера.
 
@@ -17,7 +17,7 @@ class Actor(Entity):
         :param name: имя актера
         :param stats: объект Stats с характеристиками
         """
-        super().__init__(x, y, char, name)
+        super().__init__(x, y, char, name, color)
         self.stats = stats
 
     def attack_target(self, other: "Actor"):

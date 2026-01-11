@@ -11,7 +11,7 @@ class Entity:
         name (str): имя сущности.
     """
 
-    def __init__(self, x, y, char, name) -> None:
+    def __init__(self, x, y, char, name, color) -> None:
         """
         Инициализация сущности.
 
@@ -24,6 +24,7 @@ class Entity:
         self.y = y
         self.char = char
         self.name = name
+        self.color = color
 
     def move(self, dx: int, dy: int) -> None:
         """Перемещает сущность на карте относительно текущей позиции.

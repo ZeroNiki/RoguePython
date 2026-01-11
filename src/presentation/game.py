@@ -1,6 +1,7 @@
 import curses
 from .base import BaseScreen
 from .controller import PlayerController
+from .colors import COLOR_MAP
 
 
 class GameScreen(BaseScreen):
@@ -15,6 +16,26 @@ class GameScreen(BaseScreen):
         super().__init__(manager)
         self.game = game_state
         self.controller = PlayerController(game_state, self.manager)
+
+        self._init_colors()
+
+    def _init_colors(self):
+        curses.start_color()
+        curses.use_default_colors()
+
+        self.color_pairs = {}
+        pair_id = 1
+
+        for name, curses_color in COLOR_MAP.items():
+            curses.init_pair(pair_id, curses_color, -1)
+            self.color_pairs[name] = curses.color_pair(pair_id)
+            pair_id += 1
+
+    def draw_entity(self, stdscr, entity):
+        color_name = getattr(entity, "color", "WHITE")
+        color = self.color_pairs.get(color_name, curses.A_NORMAL)
+
+        stdscr.addch(entity.y, entity.x, entity.char, color | curses.A_BOLD)
 
     def draw(self, stdscr):
         """Рисует карту и игрока на экране.
@@ -32,20 +53,22 @@ class GameScreen(BaseScreen):
         for y in range(level.height):
             for x in range(level.width):
                 if not level.visible[y][x]:
-                    ch = " "
-                else:
-                    if (x, y) == (player.x, player.y):
-                        ch = player.char
-                    else:
-                        enemy = next(
-                            (e for e in level.enimies if (x, y) == (e.x, e.y)), None
-                        )
-                        if enemy:
-                            ch = enemy.char
-                        else:
-                            ch = level.tiles[y][x]
+                    stdscr.addch(y, x, " ")
+                    continue
 
-                stdscr.addch(y, x, ch)
+                if (x, y) == (player.x, player.y):
+                    self.draw_entity(stdscr, player)
+                    continue
+
+                enemy = next(
+                    (e for e in level.enimies if (x, y) == (e.x, e.y)), None
+                )
+
+                if enemy:
+                    self.draw_entity(stdscr, enemy)
+                    continue
+
+                stdscr.addch(y, x, level.tiles[y][x])
 
         #: Информационный интерфейс
         hud_start_y = 0
