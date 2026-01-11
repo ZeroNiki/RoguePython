@@ -68,5 +68,5 @@ class GameState:
             player_name=player.name,
             max_floor=self.level_manager.current_floor,
             treasure=player.treasure,
-            completed=getattr(player, "completed", False)
+            completed=getattr(player, "completed", False),
         )
