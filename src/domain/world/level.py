@@ -64,6 +64,7 @@ class Level:
         self.spawn_enemies(count=enemy_count)
         self.spawn_food(count=5)
         self.spawn_elixirs()
+        self.spawn_scrolls()
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -381,3 +382,23 @@ class Level:
             elixir.y = y
             self.items.append(elixir)
 
+    def spawn_scrolls(self, count=2):
+        from domain.entities.items.scroll import Scroll
+
+        for _ in range(count):
+            room = random.choice(self.rooms)
+            x = random.randint(room.x1 + 1, room.x2 - 2)
+            y = random.randint(room.y1 + 1, room.y2 - 2)
+
+            if any((x, y) == (i.x, i.y) for i in self.items):
+                continue
+
+            scroll = random.choice([
+                Scroll("Scroll of Strength", "strength", 2),
+                Scroll("Scroll of Agility", "agility", 2),
+                Scroll("Scroll of Vitality", "max_hp", 5)
+            ])
+
+            scroll.x = x
+            scroll.y = y
+            self.items.append(scroll)

@@ -11,6 +11,7 @@ class Elixir(Item):
         self.stat = stat
         self.amount = amount
         self.duration = duration
+        self.char = "!"
 
     def on_pickup(self, player, level):
         effect = Effect(

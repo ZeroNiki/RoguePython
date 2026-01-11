@@ -9,6 +9,7 @@ class Food(Item):
             hp_bonus=heal_amount
         )
         self.heal_amount = heal_amount
+        self.char = "%"
 
     def on_pickup(self, player, level):
         healed = min(

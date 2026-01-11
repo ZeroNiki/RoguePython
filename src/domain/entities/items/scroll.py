@@ -1,0 +1,21 @@
+from domain.entities.item import Item
+
+class Scroll(Item):
+    def __init__(self, name, stat, amount):
+        super().__init__(
+            name=name,
+            item_type="scroll",
+            description=f"Permanent +{amount} {stat}"
+        )
+        self.stat = stat #: "strength", "agility" или "max_hp"
+        self.amount = amount
+        self.char = "?"
+
+    def on_pickup(self, player, level):
+        if self.stat == "max_hp":
+            player.stats.max_hp += self.amount
+            player.stats.hp += self.amount
+        else:
+            setattr(player, self.stat, getattr(player, self.stat) + self.amount)
+
+        return f"You read {self.name}. {self.stat.capitalize()} permanently increased by {self.amount}!"

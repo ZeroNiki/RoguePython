@@ -77,10 +77,16 @@ class GameScreen(BaseScreen):
                     None
                 )
 
+                item = next((i for i in level.items if (i.x, i.y) == (x, y)), None)
                 if item:
-                    stdscr.addch(y, x, "%", self.color_pairs["GREEN"])
-                    continue
+                    color = self.color_pairs.get("GREEN", curses.A_NORMAL)
+                    if getattr(item, "item_type", "") == "elixir":
+                        color = self.color_pairs.get("BLUE", curses.A_NORMAL)
+                    elif getattr(item, "item_type", "") == "scroll":
+                        color = self.color_pairs.get("YELLOW", curses.A_NORMAL)
 
+                    stdscr.addch(y, x, getattr(item, "char", "?"), color)
+                    continue
                 stdscr.addch(y, x, level.tiles[y][x])
 
         #: Информационный интерфейс
