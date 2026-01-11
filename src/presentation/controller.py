@@ -111,17 +111,25 @@ class PlayerController:
                 self.manager.message(msg)
             return
 
+        for item in level.items:
+            if (item.x, item.y) == (new_x, new_y):
+                msg = item.on_pickup(player, level)
+                level.items.remove(item)
+                self.manager.message(msg)
+                break
+
         #: двигаемся
         player.x = new_x
         player.y = new_y
 
         #: переход вниз
         if (player.x, player.y) == level.stairs_down:
-            new_level = self.game.level_manager.go_down()
+            self.game.level_manager.go_down()
 
         #: переход вверх
         elif (player.x, player.y) == level.stairs_up:
-            new_level = self.game.level_manager.go_up()
+            self.game.level_manager.go_up()
+
 
     def fight(self, player, enemy):
         """

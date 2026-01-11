@@ -34,3 +34,10 @@ class Item:
 
     def __repr__(self):
         return f"<Item {self.name} ({self.item_type})>"
+
+    def on_pickup(self, player, level):
+        """
+        Что происходит при подборе.
+        Переопределяется в наследниках.
+        """
+        pass

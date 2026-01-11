@@ -72,6 +72,15 @@ class GameScreen(BaseScreen):
                     self.draw_entity(stdscr, enemy)
                     continue
 
+                item = next(
+                    (i for i in level.items if (i.x, i.y) == (x, y)),
+                    None
+                )
+
+                if item:
+                    stdscr.addch(y, x, "%", self.color_pairs["GREEN"])
+                    continue
+
                 stdscr.addch(y, x, level.tiles[y][x])
 
         #: Информационный интерфейс
@@ -97,6 +106,12 @@ class GameScreen(BaseScreen):
             f"STR: {player.strength} | AGI: {player.agility}"
         )
         stdscr.addstr(hud_y, 0, hud_text)
+
+        stdscr.addstr(
+            hud_start_y + 6,
+            hud_start_x,
+            f"Treasure: {player.treasure}"
+        )
 
         stdscr.refresh()
 

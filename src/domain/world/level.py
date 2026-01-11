@@ -52,6 +52,9 @@ class Level:
         self.rooms = []
         self.corridors = []
 
+        #: Айтемы
+        self.items = []
+
         self.stairs_up = None
         self.stairs_down = None
         self.visability = None
@@ -59,6 +62,7 @@ class Level:
         self.generate(max_rooms, min_size, max_size)
         self.place_stairs()
         self.spawn_enemies(count=enemy_count)
+        self.spawn_food(count=5)
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -327,3 +331,30 @@ class Level:
 
         if self.player and getattr(enemy, "treasure_value", 0) > 0:
             self.player.add_treasure(enemy.treasure_value)
+
+    def spawn_food(self, count=5):
+        from domain.entities.items.food import Food
+
+        if not self.rooms:
+            return
+
+        for _ in range(count):
+            room = random.choice(self.rooms)
+            x = random.randint(room.x1 + 1, room.x2 - 2)
+            y = random.randint(room.y1 + 1, room.y2 - 2)
+
+            if any(
+                (x, y) == ent.get_position()
+                for ent in self.entities + self.enimies
+            ):
+                continue
+
+            food = Food(
+                name="Meat",
+                heal_amount=random.randint(3, 7),
+                description="Looks edible."
+            )
+            food.x = x
+            food.y = y
+
+            self.items.append(food)
