@@ -17,6 +17,8 @@ class EnemyType:
     strength = 5
     agility = 5
 
+    hostility = 5
+
     @classmethod
     def spawn(cls, x, y) -> Enemy:
         stats = Stats(
@@ -37,4 +39,9 @@ class EnemyType:
         enemy.strength = cls.strength
         enemy.agility = cls.agility
 
+        cls.init_ai(enemy)
         return enemy
+
+    @classmethod
+    def init_ai(cls, enemy):
+        enemy.ai = None

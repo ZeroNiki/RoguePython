@@ -99,10 +99,29 @@ class Level:
             x = random.randint(room.x1 + 1, room.x2 - 2)
             y = random.randint(room.y1 + 1, room.y2 - 2)
 
+            if any(e.x == x and e.y == y for e in self.enimies):
+                continue
+
             enemy_type = random.choice(ENEMY_TYPES)
             enemy = enemy_type.spawn(x, y)
 
             self.enimies.append(enemy)
+
+    def is_walkable(self, x, y):
+        """
+        Проверяет, можно ли встать на клетку (не стена и не занята другими сущностями).
+        """
+        if not (0 <= x < self.width and 0 <= y < self.height):
+            return False
+
+        if self.tiles[y][x] == self.WALL:
+            return False
+
+        if any(ent.get_position() == (x, y) for ent in self.entities + self.enimies):
+            return False
+
+        return True
+
 
     def place_player(self, player: Player):
         self.player = player
@@ -198,7 +217,7 @@ class Level:
         self.tiles[uy][ux] = "<"
         self.tiles[dy][dx] = ">"
 
-    def update_enemies(self):
+    def update_enemies(self, game_state=None):
         """
         Обновляет положение все врагов на уровне.
         Логика этого говнокода такова: враг движается к игроку на 1 клетку по X или Y
@@ -206,29 +225,32 @@ class Level:
         if self.player is None:
             return
 
-        px, py = self.player.get_position()
-
         for enemy in self.enimies:
-            ex, ey = enemy.get_position()
-            dx = dy = 0
-
-            #: Двигаемся по X, если горизонтальное расстояние больше вертикального
-            if abs(px - ex) > abs(py - ey):
-                dx = 1 if px > ex else -1
+            if hasattr(enemy, "ai") and enemy.ai is not None:
+                enemy.ai(enemy, game_state)
             else:
-                dy = 1 if py > ey else -1
+                self.default_enemy_move(enemy)
 
-            #: проверка на стенку
-            new_x, new_y = ex + dx, ey + dy
-            if 0 <= new_x < self.width and 0 <= new_y < self.height:
-                if self.tiles[new_y][new_x] != self.WALL:
-                    occupied = any(
-                        ent.get_position() == (new_x, new_y)
-                        for ent in self.entities + self.enimies
-                        if ent != enemy
-                    )
-                    if not occupied:
-                        enemy.place(new_x, new_y)
+    def default_enemy_move(self, enemy):
+        px, py = self.player.get_position()
+        ex, ey = enemy.get_position()
+        dx = dy = 0
+
+        if abs(px - ex) > abs(py - ey):
+            dx = 1 if px > ex else -1
+        else:
+            dy = 1 if py > ey else -1
+
+        new_x, new_y = ex + dx, ey + dy
+        if 0 <= new_x < self.width and 0 <= new_y < self.height:
+            if self.tiles[new_y][new_x] != self.WALL:
+                occupied = any(
+                    ent.get_position() == (new_x, new_y)
+                    for ent in self.entities + self.enimies
+                    if ent != enemy
+                )
+                if not occupied:
+                    enemy.place(new_x, new_y)
 
     def connect_rooms(self, room1: Room, room2: Room):
         """Соединяет комнаты"""

@@ -78,7 +78,7 @@ class PlayerController:
             return
 
         level = self.game.level_manager.get_current_level()
-        level.update_enemies()
+        level.update_enemies(self.game)
         player = self.game.player
 
         new_x = player.x + dx
