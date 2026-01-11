@@ -301,3 +301,15 @@ class Level:
                 return False
 
         return True
+
+    def distance(self, x1, y1, x2, y2):
+        return max(abs(x1 - x2), abs(y1 - y2))
+
+    def step_towards(self, sx, sy, tx, ty):
+        dx = 0 if sx == tx else (1 if tx > sx else -1)
+        dy = 0 if sy == ty else (1 if ty > sy else -1)
+
+        if abs(tx - sx) > abs(ty - sy):
+            return dx, 0
+        else:
+            return 0, dy

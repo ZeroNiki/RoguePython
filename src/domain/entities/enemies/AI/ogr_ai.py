@@ -6,7 +6,10 @@ def ogr_take_turn(enemy, game_state):
     dx = player.x - enemy.x
     dy = player.y - enemy.y
 
-    distance = max(abs(dx), abs(dy))
+    distance = level.distance(enemy.x, enemy.y, player.x, player.y)
+
+    if distance > getattr(enemy, "hostility", 5):
+        return
 
     if getattr(enemy, "resting", False):
         enemy.resting = False

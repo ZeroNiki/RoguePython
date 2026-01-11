@@ -11,6 +11,11 @@ def vampire_take_turn(enemy, game_state):
     ex, ey = enemy.get_position()
     px, py = player.get_position()
 
+    distance = level.distance(enemy.x, enemy.y, player.x, player.y)
+
+    if distance > getattr(enemy, "hostility", 5):
+        return
+
 
     if not level.can_see(enemy.x, enemy.y, player.x, player.y):
         return
