@@ -2,8 +2,9 @@ from domain.entities.player import Player
 from domain.entities.enemy import Enemy
 from domain.world.corridor import Corridor
 from domain.world.room import Room
-import random
+from domain.entities.enemies.registry import ENEMY_TYPES
 
+import random
 
 class Level:
     """
@@ -98,7 +99,9 @@ class Level:
             x = random.randint(room.x1 + 1, room.x2 - 2)
             y = random.randint(room.y1 + 1, room.y2 - 2)
 
-            enemy = Enemy(x, y)
+            enemy_type = random.choice(ENEMY_TYPES)
+            enemy = enemy_type.spawn(x, y)
+
             self.enimies.append(enemy)
 
     def place_player(self, player: Player):

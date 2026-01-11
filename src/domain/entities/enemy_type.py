@@ -1,0 +1,40 @@
+from .enemy import Enemy
+from .stats import Stats
+
+class EnemyType:
+    """
+    Шаблон врага
+    Используется генератором уровней.
+    """
+
+    name = "Enemy"
+    char = "?"
+    color = "WHITE"
+
+    hp = 10
+    attack = 3
+    defense = 1
+    strength = 5
+    agility = 5
+
+    @classmethod
+    def spawn(cls, x, y) -> Enemy:
+        stats = Stats(
+            hp=cls.hp,
+            attack=cls.attack,
+            defense=cls.defense
+        )
+
+        enemy = Enemy(
+            x=x,
+            y=y,
+            name=cls.name,
+            color=cls.color,
+            char=cls.char,
+            stats=stats
+        )
+
+        enemy.strength = cls.strength
+        enemy.agility = cls.agility
+
+        return enemy
