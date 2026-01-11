@@ -52,8 +52,12 @@ class GameScreen(BaseScreen):
         #: отрисовка карты и врагов
         for y in range(level.height):
             for x in range(level.width):
-                if not level.visible[y][x]:
+                if not level.explored[y][x]:
                     stdscr.addch(y, x, " ")
+                    continue
+
+                if not level.visible[y][x]:
+                    stdscr.addch(y, x, level.tiles[y][x])
                     continue
 
                 if (x, y) == (player.x, player.y):

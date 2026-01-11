@@ -1,5 +1,4 @@
 from domain.entities.player import Player
-from domain.entities.enemy import Enemy
 from domain.world.corridor import Corridor
 from domain.world.room import Room
 from domain.entities.enemies.registry import ENEMY_TYPES
@@ -42,6 +41,7 @@ class Level:
 
         #: Матрица видимости для тумана войны
         self.visible = [[False for _ in range(width)] for _ in range(height)]
+        self.explored = [[False for _ in range(width)] for _ in range(height)]
 
         #: Информация об сущностях
         self.enimies = []
@@ -186,6 +186,11 @@ class Level:
         for row in self.tiles:
             print("".join(row))
 
+    def clear_visibility(self):
+        for y in range(self.height):
+            for x in range(self.width):
+                self.visible[y][x] = False
+
     def reveal_around(self, x, y, radius=5):
         """
         Открывает клетки вокруг позиции игрока (туман войны).
@@ -194,11 +199,13 @@ class Level:
         :param int y: координата Y игрока
         :param int radius: радиус видимости
         """
+        self.clear_visibility()
         for dy in range(-radius, radius + 1):
             for dx in range(-radius, radius + 1):
                 nx, ny = x + dx, y + dy
                 if 0 <= nx < self.width and 0 <= ny < self.height:
                     self.visible[ny][nx] = True
+                    self.explored[ny][nx] = True
 
     def reset_visability(self):
         self.visability = [
