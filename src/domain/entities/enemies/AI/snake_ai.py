@@ -13,6 +13,9 @@ def snake_mage_take_turn(enemy, game_state):
     dx, dy = getattr(enemy, "diagonal_dir", (1, 1))
     new_x, new_y = enemy.x + dx, enemy.y + dy
 
+    if not level.can_see(enemy.x, enemy.y, player.x, player.y):
+        return
+
     if (
         not (0 <= new_x < level.width and 0 <= new_y < level.height)
         or level.tiles[new_y][new_x] == level.WALL

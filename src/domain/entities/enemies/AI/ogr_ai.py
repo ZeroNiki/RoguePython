@@ -20,6 +20,9 @@ def ogr_take_turn(enemy, game_state):
     step_x = 0
     step_y = 0
 
+    if not level.can_see(enemy.x, enemy.y, player.x, player.y):
+        return
+
     if abs(dx) > abs(dy):
         step_x = 2 if dx > 0 else -2
     else:

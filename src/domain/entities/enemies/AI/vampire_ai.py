@@ -11,6 +11,10 @@ def vampire_take_turn(enemy, game_state):
     ex, ey = enemy.get_position()
     px, py = player.get_position()
 
+
+    if not level.can_see(enemy.x, enemy.y, player.x, player.y):
+        return
+
     dx = dy = 0
     if abs(px - ex) > abs(py - ey):
         dx = 1 if px > ex else -1

@@ -279,3 +279,25 @@ class Level:
             self.tiles[y][x] = self.FLOOR
 
         self.corridors.append(Corridor(corridor_tiles))
+
+    def can_see(self, x1, y1, x2, y2):
+        """
+        Проверяет, видит ли точка (x1, y1) точку (x2, y2)
+        через стены.
+        Использует алгоритм Брезенхема для линии.
+        """
+        dx = x2 - x1
+        dy = y2 - y1
+
+        n = max(abs(dx), abs(dy))
+
+        if n == 0:
+            return True
+
+        for i in range(1, n + 1):
+            xi = x1 + round(dx * i / n) 
+            yi = y1 + round(dy * i / n)
+            if self.tiles[yi][xi] == self.WALL:
+                return False
+
+        return True
