@@ -61,13 +61,10 @@ class GameState:
         return True
 
     def save_attempt_on_exit(self):
-        completed = (
-            self.level_manager.current_floor >= self.level_manager.MAX_FLOOR
-            and self.player.is_alive()
-        )
+        player = self.player
         self.leaderboard.save_attempt(
-            player_name=self.player.name,
+            player_name=player.name,
             max_floor=self.level_manager.current_floor,
-            treasure=self.player.treasure,
-            completed=completed,
+            treasure=player.treasure,
+            completed=getattr(player, "completed", False)
         )

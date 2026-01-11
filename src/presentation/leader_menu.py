@@ -30,7 +30,7 @@ class LeaderboardScreen(BaseScreen):
             name = entry.get("player_name", "Unknown")
             floor = entry.get("max_floor", 0)
             treasure = entry.get("treasure", 0)
-            complete = "Yes" if entry.get("complete", False) else "No"
+            complete = "Yes" if entry.get("completed", False) else "No"
             stdscr.addstr(
                 start_y + i + 1,
                 2,

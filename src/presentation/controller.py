@@ -213,6 +213,7 @@ class PlayerController:
 
         if self.game.level_manager.current_floor >= self.game.level_manager.MAX_FLOOR:
             self.manager.message("You completed the dungeon!")
+            self.game.player.completed = True
             self.game.save_attempt_on_exit()
             self.manager.running = False
 

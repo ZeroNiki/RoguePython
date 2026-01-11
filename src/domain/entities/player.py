@@ -33,6 +33,8 @@ class Player(Actor):
         #: Счётчик золота / сокровищ
         self.treasure = 0
 
+        self.completed = True
+
     def add_item(self, item: Item) -> bool:
         """Добавляет предмет в инвентарь, если есть место.
 
