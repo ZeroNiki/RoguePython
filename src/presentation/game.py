@@ -63,6 +63,8 @@ class GameScreen(BaseScreen):
                 enemy = next((e for e in level.enimies if (x, y) == (e.x, e.y)), None)
 
                 if enemy:
+                    if getattr(enemy, "invisible", False):
+                        continue
                     self.draw_entity(stdscr, enemy)
                     continue
 

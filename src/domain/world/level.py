@@ -104,6 +104,7 @@ class Level:
 
             enemy_type = random.choice(ENEMY_TYPES)
             enemy = enemy_type.spawn(x, y)
+            enemy.current_room = room
 
             self.enimies.append(enemy)
 
