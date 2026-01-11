@@ -140,7 +140,6 @@ class PlayerController:
         elif (player.x, player.y) == level.stairs_up:
             self.game.level_manager.go_up()
 
-
     def fight(self, player, enemy):
         """
         Пошаговый бой игрока с врагом.
@@ -190,11 +189,16 @@ class PlayerController:
         weapon_damage = weapon.damage if weapon else 0
         strength_bonus = weapon.strength_bonus if weapon else 0
 
-        damage = max(0, base_attack + weapon_damage + strength_bonus - getattr(target.stats, "defense", 0))
+        damage = max(
+            0,
+            base_attack
+            + weapon_damage
+            + strength_bonus
+            - getattr(target.stats, "defense", 0),
+        )
 
         target.stats.take_damage(damage)
         return f"{attacker.name} hits {target.name} for {damage} damage!"
-
 
     def move_player_to(self, pos):
         player = self.game.player

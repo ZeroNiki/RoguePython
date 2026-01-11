@@ -309,7 +309,7 @@ class Level:
             return True
 
         for i in range(1, n + 1):
-            xi = x1 + round(dx * i / n) 
+            xi = x1 + round(dx * i / n)
             yi = y1 + round(dy * i / n)
             if self.tiles[yi][xi] == self.WALL:
                 return False
@@ -347,15 +347,14 @@ class Level:
             y = random.randint(room.y1 + 1, room.y2 - 2)
 
             if any(
-                (x, y) == ent.get_position()
-                for ent in self.entities + self.enimies
+                (x, y) == ent.get_position() for ent in self.entities + self.enimies
             ):
                 continue
 
             food = Food(
                 name="Meat",
                 heal_amount=random.randint(3, 7),
-                description="Looks edible."
+                description="Looks edible.",
             )
             food.x = x
             food.y = y
@@ -373,11 +372,13 @@ class Level:
             if any((x, y) == (i.x, i.y) for i in self.items):
                 continue
 
-            elixir = random.choice([
-                Elixir("Elixir of Strength", "strength", 2, 10),
-                Elixir("Elixir of Agility", "agility", 2, 10),
-                Elixir("Elixir of Vitality", "max_hp", 5, 10),
-            ])
+            elixir = random.choice(
+                [
+                    Elixir("Elixir of Strength", "strength", 2, 10),
+                    Elixir("Elixir of Agility", "agility", 2, 10),
+                    Elixir("Elixir of Vitality", "max_hp", 5, 10),
+                ]
+            )
 
             elixir.x = x
             elixir.y = y
@@ -394,11 +395,13 @@ class Level:
             if any((x, y) == (i.x, i.y) for i in self.items):
                 continue
 
-            scroll = random.choice([
-                Scroll("Scroll of Strength", "strength", 2),
-                Scroll("Scroll of Agility", "agility", 2),
-                Scroll("Scroll of Vitality", "max_hp", 5)
-            ])
+            scroll = random.choice(
+                [
+                    Scroll("Scroll of Strength", "strength", 2),
+                    Scroll("Scroll of Agility", "agility", 2),
+                    Scroll("Scroll of Vitality", "max_hp", 5),
+                ]
+            )
 
             scroll.x = x
             scroll.y = y
@@ -419,7 +422,9 @@ class Level:
             y = random.randint(room.y1 + 1, room.y2 - 2)
 
             # Проверка на занятость
-            if any((x, y) == ent.get_position() for ent in self.entities + self.enimies):
+            if any(
+                (x, y) == ent.get_position() for ent in self.entities + self.enimies
+            ):
                 continue
             if any((x, y) == (i.x, i.y) for i in self.items):
                 continue
@@ -428,7 +433,7 @@ class Level:
                 name=random.choice(["Short Sword", "Long Sword", "Axe", "Dagger"]),
                 damage=random.randint(3, 7),
                 description="A weapon to increase your damage.",
-                strength_bonus=random.randint(1, 3)
+                strength_bonus=random.randint(1, 3),
             )
             weapon.x = x
             weapon.y = y

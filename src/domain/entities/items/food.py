@@ -1,12 +1,10 @@
 from domain.entities.item import Item
 
+
 class Food(Item):
     def __init__(self, name, heal_amount, description=""):
         super().__init__(
-            name=name,
-            item_type="food",
-            description=description,
-            hp_bonus=heal_amount
+            name=name, item_type="food", description=description, hp_bonus=heal_amount
         )
         self.heal_amount = heal_amount
         self.char = "%"

@@ -12,4 +12,4 @@ class Zombie(EnemyType):
 
     strength = 6
     agility = 2
-    treasure = 10 
+    treasure = 10

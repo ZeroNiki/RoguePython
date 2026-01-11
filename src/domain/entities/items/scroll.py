@@ -1,13 +1,12 @@
 from domain.entities.item import Item
 
+
 class Scroll(Item):
     def __init__(self, name, stat, amount):
         super().__init__(
-            name=name,
-            item_type="scroll",
-            description=f"Permanent +{amount} {stat}"
+            name=name, item_type="scroll", description=f"Permanent +{amount} {stat}"
         )
-        self.stat = stat #: "strength", "agility" или "max_hp"
+        self.stat = stat  #: "strength", "agility" или "max_hp"
         self.amount = amount
         self.char = "?"
 

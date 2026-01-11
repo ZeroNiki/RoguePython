@@ -1,12 +1,13 @@
 from domain.entities.item import Item
 
+
 class Elixir(Item):
     def __init__(self, name, stat, amount, duration):
         super().__init__(
             name=name,
             item_type="elixir",
             description=f"Temporarily +{amount} {stat} for {duration} turns",
-            **{f"{stat}_bonus": amount}  # strength_bonus, agility_bonus, max_hp_bonus
+            **{f"{stat}_bonus": amount},  # strength_bonus, agility_bonus, max_hp_bonus
         )
         self.stat = stat
         self.amount = amount
@@ -21,6 +22,7 @@ class Elixir(Item):
         player.add_effect(effect)
         player.remove_item(self)
         return f"You drink {self.name}. Effect lasts {self.duration} turns."
+
 
 class TemporaryEffect:
     def __init__(self, stat, amount, duration):

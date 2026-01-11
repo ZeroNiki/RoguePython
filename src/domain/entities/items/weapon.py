@@ -1,16 +1,18 @@
 from domain.entities.item import Item
 
+
 class Weapon(Item):
     """
     Оружие повышает силу игрока при атаке и влияет на урон.
     """
+
     def __init__(self, name, damage, description="", strength_bonus=0):
         super().__init__(
             name=name,
             item_type="weapon",
             description=description,
             damage=damage,
-            strength_bonus=strength_bonus
+            strength_bonus=strength_bonus,
         )
         self.char = "/"  # иконка оружия
         self.color = "RED"  # цвет на карте

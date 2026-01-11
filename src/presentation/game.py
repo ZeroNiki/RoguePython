@@ -72,10 +72,7 @@ class GameScreen(BaseScreen):
                     self.draw_entity(stdscr, enemy)
                     continue
 
-                item = next(
-                    (i for i in level.items if (i.x, i.y) == (x, y)),
-                    None
-                )
+                item = next((i for i in level.items if (i.x, i.y) == (x, y)), None)
 
                 item = next((i for i in level.items if (i.x, i.y) == (x, y)), None)
                 if item:
@@ -84,9 +81,11 @@ class GameScreen(BaseScreen):
                         "elixir": "BLUE",
                         "scroll": "YELLOW",
                         "weapon": "RED",
-                        "treasure": "MAGENTA"
+                        "treasure": "MAGENTA",
                     }
-                    color = self.color_pairs.get(color_map.get(item.item_type, "WHITE"), curses.A_NORMAL)
+                    color = self.color_pairs.get(
+                        color_map.get(item.item_type, "WHITE"), curses.A_NORMAL
+                    )
                     stdscr.addch(y, x, getattr(item, "char", "?"), color)
                     continue
 
@@ -108,8 +107,6 @@ class GameScreen(BaseScreen):
         stdscr.addstr(hud_start_y + 12, hud_start_x, "ESC — back to menu")
         stdscr.addstr(hud_start_y + 14, hud_start_x, "W/A/S/D to move")
 
-        
-
         hud_y = level.height + 1
         hud_text = (
             f"Floor: {self.game.level_manager.current_floor}/21 | "
@@ -124,20 +121,15 @@ class GameScreen(BaseScreen):
             stdscr.addstr(hud_y + i + 1, 0, f"{i+1}. {item.name}")
 
         if player.effects:
-            stdscr.addstr(
-                hud_start_y + 8,
-                hud_start_x,
-                "Effects:"
-            )
+            stdscr.addstr(hud_start_y + 8, hud_start_x, "Effects:")
             for e in player.effects:
-                stdscr.addstr(hud_start_y + 9, hud_start_x, f"{e.stat.capitalize()} +{e.amount} ({e.duration})")
+                stdscr.addstr(
+                    hud_start_y + 9,
+                    hud_start_x,
+                    f"{e.stat.capitalize()} +{e.amount} ({e.duration})",
+                )
 
-
-        stdscr.addstr(
-            hud_start_y + 6,
-            hud_start_x,
-            f"Treasure: {player.treasure}"
-        )
+        stdscr.addstr(hud_start_y + 6, hud_start_x, f"Treasure: {player.treasure}")
 
         stdscr.refresh()
 

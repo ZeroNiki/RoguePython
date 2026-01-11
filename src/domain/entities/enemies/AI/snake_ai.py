@@ -12,7 +12,9 @@ def snake_mage_take_turn(enemy, game_state):
 
     dist = level.distance(enemy.x, enemy.y, player.x, player.y)
 
-    if dist <= getattr(enemy, "hostility", 5) and level.can_see(enemy.x, enemy.y, player.x, player.y):
+    if dist <= getattr(enemy, "hostility", 5) and level.can_see(
+        enemy.x, enemy.y, player.x, player.y
+    ):
         dx, dy = level.step_towards(enemy.x, enemy.y, player.x, player.y)
         new_x, new_y = enemy.x + dx, enemy.y + dy
 

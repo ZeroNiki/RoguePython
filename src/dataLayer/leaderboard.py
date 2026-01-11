@@ -32,7 +32,7 @@ class LeaderboardManager:
         with self.path.open("w", encoding="utf-8") as f:
             json.dump({"leaderboard": leaderboard}, f, indent=2)
 
-    def get_top_attempts(self, n = 10) -> list[dict]:
+    def get_top_attempts(self, n=10) -> list[dict]:
         leaderboard = self.load_leaderboard()
         sorted_board = sorted(
             leaderboard, key=lambda x: (x["max_floor"], x["treasure"]), reverse=True

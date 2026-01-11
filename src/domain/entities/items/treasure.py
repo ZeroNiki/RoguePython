@@ -1,5 +1,6 @@
 from domain.entities.item import Item
 
+
 class Treausre(Item):
     """
     Сокровище.
