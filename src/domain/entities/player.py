@@ -130,3 +130,30 @@ class Player(Actor):
         for e in expired:
             self.effects.remove(e)
 
+    def use_item(self, item: Item):
+        """Использует предмет из инвентаря."""
+        if item not in self.inventory:
+            return False
+
+        from domain.entities.items.elixir import TemporaryEffect
+
+        # Временные эффекты (эликсиры)
+        for stat_name in ["strength", "agility", "max_hp"]:
+            bonus = getattr(item, f"{stat_name}_bonus", 0)
+            if bonus:
+                effect = TemporaryEffect(stat=stat_name, amount=bonus, duration=getattr(item, "duration", 10))
+                self.add_effect(effect)
+
+        # Еда: восстанавливает здоровье сразу
+        if getattr(item, "hp_bonus", 0):
+            self.stats.heal(item.hp_bonus)
+
+        # Свитки: постоянное увеличение характеристик
+        if getattr(item, "permanent_stat", None):
+            setattr(self, item.permanent_stat, getattr(self, item.permanent_stat) + item.permanent_amount)
+            if item.permanent_stat == "max_hp":
+                self.stats.max_hp = self.max_hp
+                self.stats.hp = min(self.stats.hp + item.permanent_amount, self.max_hp)
+
+        self.remove_item(item)
+        return True

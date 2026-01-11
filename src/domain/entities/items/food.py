@@ -12,9 +12,9 @@ class Food(Item):
         self.char = "%"
 
     def on_pickup(self, player, level):
-        healed = min(
-            self.heal_amount,
-            player.stats.max_hp - player.stats.hp
-        )
-        player.stats.hp += healed
-        return f"You eat {self.name} and recover {healed} HP."
+        return super().on_pickup(player, level)
+
+    def use(self, player):
+        player.stats.heal(self.hp_bonus)
+        player.remove_item(self)
+        return f"You eat {self.name} and restore {self.hp_bonus} HP."

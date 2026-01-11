@@ -95,7 +95,7 @@ class GameScreen(BaseScreen):
         #: Информационный интерфейс
         hud_start_y = 0
         hud_start_x = level.width + 2
-        hud_start_x = level.width + 2  # рисуем справа от карты
+        hud_start_x = level.width + 2
         stdscr.addstr(hud_start_y, hud_start_x, "PLAYER INFO", curses.A_BOLD)
         stdscr.addstr(hud_start_y + 2, hud_start_x, f"Name: {player.name}")
         stdscr.addstr(
@@ -108,6 +108,8 @@ class GameScreen(BaseScreen):
         stdscr.addstr(hud_start_y + 12, hud_start_x, "ESC — back to menu")
         stdscr.addstr(hud_start_y + 14, hud_start_x, "W/A/S/D to move")
 
+        
+
         hud_y = level.height + 1
         hud_text = (
             f"Floor: {self.game.level_manager.current_floor}/21 | "
@@ -116,18 +118,19 @@ class GameScreen(BaseScreen):
         )
         stdscr.addstr(hud_y, 0, hud_text)
 
+        hud_y = level.height + 3
+        stdscr.addstr(hud_y, 0, "Inventory:", curses.A_BOLD)
+        for i, item in enumerate(player.inventory):
+            stdscr.addstr(hud_y + i + 1, 0, f"{i+1}. {item.name}")
+
         if player.effects:
             stdscr.addstr(
                 hud_start_y + 8,
                 hud_start_x,
                 "Effects:"
             )
-            for i, e in enumerate(player.effects):
-                stdscr.addstr(
-                    hud_start_y + 9 + i,
-                    hud_start_x,
-                    f"{e.name} ({e.duration})"
-                )
+            for e in player.effects:
+                stdscr.addstr(hud_start_y + 9, hud_start_x, f"{e.stat.capitalize()} +{e.amount} ({e.duration})")
 
 
         stdscr.addstr(

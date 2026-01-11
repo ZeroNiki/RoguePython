@@ -56,6 +56,14 @@ class PlayerController:
             dx = -1
         elif key == curses.KEY_RIGHT or key in (ord("d"), ord("D")):
             dx = 1
+        elif key in (ord("1"), ord("2"), ord("3"), ord("4"), ord("5")):
+            player = self.game.player
+            index = int(chr(key)) - 1
+            if index < len(player.inventory):
+                item = player.inventory[index]
+                msg = item.use(player)
+                player.remove_item(item)
+                self.manager.message(msg)
         elif key in (ord("h"), ord("H")):
             player = self.game.player
             if player.current_weapon:

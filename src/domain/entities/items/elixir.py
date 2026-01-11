@@ -1,12 +1,12 @@
 from domain.entities.item import Item
-from domain.entities.effects import Effect
 
 class Elixir(Item):
     def __init__(self, name, stat, amount, duration):
         super().__init__(
             name=name,
             item_type="elixir",
-            description=f"+{amount} {stat} for {duration} turns"
+            description=f"Temporarily +{amount} {stat} for {duration} turns",
+            **{f"{stat}_bonus": amount}  # strength_bonus, agility_bonus, max_hp_bonus
         )
         self.stat = stat
         self.amount = amount
@@ -14,11 +14,32 @@ class Elixir(Item):
         self.char = "!"
 
     def on_pickup(self, player, level):
-        effect = Effect(
-            stat=self.stat,
-            amount=self.amount,
-            duration=self.duration,
-            name=self.name
-        )
+        return super().on_pickup(player, level)
+
+    def use(self, player):
+        effect = TemporaryEffect(self.stat, self.amount, self.duration)
         player.add_effect(effect)
+        player.remove_item(self)
         return f"You drink {self.name}. Effect lasts {self.duration} turns."
+
+class TemporaryEffect:
+    def __init__(self, stat, amount, duration):
+        self.stat = stat  # "strength", "agility", "max_hp"
+        self.amount = amount
+        self.duration = duration
+
+    def apply(self, player):
+        if self.stat == "max_hp":
+            player.max_hp += self.amount
+            player.stats.max_hp = player.max_hp
+            player.stats.hp += self.amount
+        else:
+            setattr(player, self.stat, getattr(player, self.stat) + self.amount)
+
+    def remove(self, player):
+        if self.stat == "max_hp":
+            player.max_hp -= self.amount
+            player.stats.max_hp = player.max_hp
+            player.stats.hp = min(player.stats.hp, player.max_hp)
+        else:
+            setattr(player, self.stat, getattr(player, self.stat) - self.amount)

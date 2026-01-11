@@ -37,7 +37,16 @@ class Item:
 
     def on_pickup(self, player, level):
         """
-        Что происходит при подборе.
-        Переопределяется в наследниках.
+        Кладет предмет в инвентарь. Эффект не применяется сразу.
         """
-        pass
+        if player.add_item(self):
+            return f"You picked up {self.name}."
+        else:
+            return f"Your inventory is full! Cannot pick up {self.name}."
+
+    def use(self, player):
+        """
+        Применяет предмет на игроке.
+        Возвращает строку с сообщением.
+        """
+        return "Nothing happens..."
