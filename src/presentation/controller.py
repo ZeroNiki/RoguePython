@@ -171,27 +171,22 @@ class PlayerController:
         """
         Атака с проверкой попадания, урона и применения.
         """
-        # 1. Проверка попадания
         hit_chance = 0.5 + 0.05 * (
             getattr(attacker, "agility", 5) - getattr(target, "agility", 5)
         )
         if random.random() > hit_chance:
             return f"{attacker.name} missed {target.name}!"
 
-        # 2. Расчет урона
         base_attack = getattr(attacker, "strength", 5)
-        weapon_damage = (
-            getattr(attacker, "current_weapon", None).damage
-            if getattr(attacker, "current_weapon", None)
-            else 0
-        )
-        damage = max(
-            0, base_attack + weapon_damage - getattr(target.stats, "defense", 0)
-        )
+        weapon = getattr(attacker, "current_weapon", None)
+        weapon_damage = weapon.damage if weapon else 0
+        strength_bonus = weapon.strength_bonus if weapon else 0
 
-        # 3. Применение урона
+        damage = max(0, base_attack + weapon_damage + strength_bonus - getattr(target.stats, "defense", 0))
+
         target.stats.take_damage(damage)
         return f"{attacker.name} hits {target.name} for {damage} damage!"
+
 
     def move_player_to(self, pos):
         player = self.game.player

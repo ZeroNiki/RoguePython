@@ -65,6 +65,7 @@ class Level:
         self.spawn_food(count=5)
         self.spawn_elixirs()
         self.spawn_scrolls()
+        self.spawn_weapons(count=3)
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -402,3 +403,34 @@ class Level:
             scroll.x = x
             scroll.y = y
             self.items.append(scroll)
+
+    def spawn_weapons(self, count=3):
+        """
+        Размещает оружие в случайных комнатах уровня.
+        """
+        from domain.entities.items.weapon import Weapon
+
+        if not self.rooms:
+            return
+
+        for _ in range(count):
+            room = random.choice(self.rooms)
+            x = random.randint(room.x1 + 1, room.x2 - 2)
+            y = random.randint(room.y1 + 1, room.y2 - 2)
+
+            # Проверка на занятость
+            if any((x, y) == ent.get_position() for ent in self.entities + self.enimies):
+                continue
+            if any((x, y) == (i.x, i.y) for i in self.items):
+                continue
+
+            weapon = Weapon(
+                name=random.choice(["Short Sword", "Long Sword", "Axe", "Dagger"]),
+                damage=random.randint(3, 7),
+                description="A weapon to increase your damage.",
+                strength_bonus=random.randint(1, 3)
+            )
+            weapon.x = x
+            weapon.y = y
+
+            self.items.append(weapon)
