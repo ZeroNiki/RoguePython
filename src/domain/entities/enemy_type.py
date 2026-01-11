@@ -1,6 +1,7 @@
 from .enemy import Enemy
 from .stats import Stats
 
+
 class EnemyType:
     """
     Шаблон врага
@@ -21,19 +22,10 @@ class EnemyType:
 
     @classmethod
     def spawn(cls, x, y) -> Enemy:
-        stats = Stats(
-            hp=cls.hp,
-            attack=cls.attack,
-            defense=cls.defense
-        )
+        stats = Stats(hp=cls.hp, attack=cls.attack, defense=cls.defense)
 
         enemy = Enemy(
-            x=x,
-            y=y,
-            name=cls.name,
-            color=cls.color,
-            char=cls.char,
-            stats=stats
+            x=x, y=y, name=cls.name, color=cls.color, char=cls.char, stats=stats
         )
 
         enemy.strength = cls.strength

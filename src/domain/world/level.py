@@ -6,6 +6,7 @@ from domain.entities.enemies.registry import ENEMY_TYPES
 
 import random
 
+
 class Level:
     """
     Один уровень (карта подземелья).
@@ -122,7 +123,6 @@ class Level:
             return False
 
         return True
-
 
     def place_player(self, player: Player):
         self.player = player

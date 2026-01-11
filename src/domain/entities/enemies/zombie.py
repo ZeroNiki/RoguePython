@@ -1,5 +1,6 @@
 from domain.entities.enemy_type import EnemyType
 
+
 class Zombie(EnemyType):
     name = "Zombie"
     char = "z"

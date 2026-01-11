@@ -32,6 +32,8 @@ def vampire_take_turn(enemy, game_state):
         if getattr(enemy, "first_strike_miss", False):
             enemy.first_strike_miss = False
         else:
-            player.stats.max_hp = max(1, player.stats.max_hp - getattr(enemy, "drain_hp", 0))
+            player.stats.max_hp = max(
+                1, player.stats.max_hp - getattr(enemy, "drain_hp", 0)
+            )
             if player.stats.hp > player.stats.max_hp:
                 player.stats.hp = player.stats.max_hp

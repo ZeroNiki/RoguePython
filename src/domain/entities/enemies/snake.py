@@ -1,6 +1,7 @@
 from domain.entities.enemies.AI.snake_ai import snake_mage_take_turn
 from domain.entities.enemy_type import EnemyType
 
+
 class SnakeMage(EnemyType):
     name = "Snake Mage"
     char = "s"

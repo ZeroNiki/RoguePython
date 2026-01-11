@@ -1,6 +1,7 @@
 from domain.entities.enemies.AI.ogr_ai import ogr_take_turn
 from domain.entities.enemy_type import EnemyType
 
+
 class Ogr(EnemyType):
     name = "Ogr"
     char = "O"
