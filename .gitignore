@@ -136,3 +136,4 @@ src/**/*.pyc
 src/**/*.pyo
 src/**/*.pyd
 src/venv
+src/dataLayer/data/*.json
