@@ -19,7 +19,7 @@ class SaveManager:
                 "max_hp": player.stats.max_hp,
                 "strength": player.strength,
                 "agility": player.agility,
-                "gold": player.gold,
+                "treasure": player.treasure,
                 "weapon": player.current_weapon.name if player.current_weapon else None,
                 "inventory": [item.name for item in player.inventory],
             },

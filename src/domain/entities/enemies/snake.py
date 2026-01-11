@@ -16,6 +16,7 @@ class SnakeMage(EnemyType):
     hostility = 9
 
     sleep_chance = 0.3
+    treasure = 35 
 
     @classmethod
     def init_ai(cls, enemy):

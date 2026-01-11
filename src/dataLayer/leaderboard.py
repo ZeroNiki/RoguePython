@@ -4,7 +4,7 @@ from datetime import datetime
 
 
 class LeaderboardManager:
-    def __init__(self, path: str = "dataLayer/data/leaderboard.json"):
+    def __init__(self, path="dataLayer/data/leaderboard.json"):
         self.path = Path(path)
         if not self.path.exists():
             self._init_file()
@@ -18,14 +18,12 @@ class LeaderboardManager:
             data = json.load(f)
         return data.get("leaderboard", [])
 
-    def save_attempt(
-        self, player_name: str, max_floor: int, gold: int, completed: bool
-    ):
+    def save_attempt(self, player_name, max_floor, treasure, completed):
         leaderboard = self.load_leaderboard()
         attempt = {
             "player_name": player_name,
             "max_floor": max_floor,
-            "gold": gold,
+            "treasure": treasure,
             "completed": completed,
             "date": datetime.now().isoformat(),
         }
@@ -34,9 +32,9 @@ class LeaderboardManager:
         with self.path.open("w", encoding="utf-8") as f:
             json.dump({"leaderboard": leaderboard}, f, indent=2)
 
-    def get_top_attempts(self, n: int = 10) -> list[dict]:
+    def get_top_attempts(self, n = 10) -> list[dict]:
         leaderboard = self.load_leaderboard()
         sorted_board = sorted(
-            leaderboard, key=lambda x: (x["max_floor"], x["gold"]), reverse=True
+            leaderboard, key=lambda x: (x["max_floor"], x["treasure"]), reverse=True
         )
         return sorted_board[:n]

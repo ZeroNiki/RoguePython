@@ -320,3 +320,10 @@ class Level:
             return dx, 0
         else:
             return 0, dy
+
+    def kill_enemy(self, enemy):
+        if enemy in self.enimies:
+            self.enimies.remove(enemy)
+
+        if self.player and getattr(enemy, "treasure_value", 0) > 0:
+            self.player.add_treasure(enemy.treasure_value)

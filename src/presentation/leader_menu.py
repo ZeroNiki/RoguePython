@@ -21,7 +21,7 @@ class LeaderboardScreen(BaseScreen):
         stdscr.addstr(
             start_y,
             2,
-            f"{'Rank':<5}{'Name':<15}{'Floor':<6}{'Gold':<6}{'Completed':<10}",
+            f"{'Rank':<5}{'Name':<15}{'Floor':<6}{'Treasure':<6}{'Completed':<10}",
             curses.A_BOLD,
         )
 
@@ -29,12 +29,12 @@ class LeaderboardScreen(BaseScreen):
             rank = i + 1
             name = entry.get("player_name", "Unknown")
             floor = entry.get("max_floor", 0)
-            gold = entry.get("gold", 0)
+            treasure = entry.get("treasure", 0)
             complete = "Yes" if entry.get("complete", False) else "No"
             stdscr.addstr(
                 start_y + i + 1,
                 2,
-                f"{rank:<5}{name:<15}{floor:<6}{gold:<6}{complete:<10}",
+                f"{rank:<5}{name:<15}{floor:<6}{treasure:<6}{complete:<10}",
             )
 
         stdscr.addstr(

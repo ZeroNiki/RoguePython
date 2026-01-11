@@ -16,6 +16,7 @@ class Vampire(EnemyType):
 
     first_strike_miss = True
     drain_hp = 3
+    treasure = 50 
 
     @classmethod
     def init_ai(cls, enemy):

@@ -15,6 +15,7 @@ class Ogr(EnemyType):
     agility = 2
 
     hostility = 5
+    treasure = 25
 
     @classmethod
     def init_ai(cls, enemy):

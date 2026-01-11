@@ -14,4 +14,5 @@ class Enemy(Actor):
         """
         self.strength = 5
         self.agility = 5
+        self.treasure_value = 0
         super().__init__(x, y, char, name, stats, color)

@@ -143,10 +143,10 @@ class PlayerController:
         #: Проверка, умер ли враг
         if not enemy.stats.is_alive():
             level = self.game.level_manager.get_current_level()
-            if enemy in level.enimies:
-                level.enimies.remove(enemy)
-            player.gain_gold(5)
-            messages.append(f"{enemy.name} is defeated! You gained 5 gold.")
+            level.kill_enemy(enemy)
+            messages.append(
+                f"{enemy.name} is defeated! You gained {enemy.treasure_value} treasure."
+            )
 
         #: Проверка, умер ли игрок
         if not player.stats.is_alive():

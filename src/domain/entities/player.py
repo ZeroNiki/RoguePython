@@ -28,7 +28,7 @@ class Player(Actor):
         self.current_weapon: Weapon | None = None
 
         #: Счётчик золота / сокровищ
-        self.gold = 0
+        self.treasure = 0
 
     def add_item(self, item: Item) -> bool:
         """Добавляет предмет в инвентарь, если есть место.
@@ -100,6 +100,9 @@ class Player(Actor):
         :param amount: количество золота
         """
         self.gold += amount
+
+    def add_treasure(self, value):
+        self.treasure += value
 
     def load_from_save(self, data):
         self.stats.hp = data["hp"]

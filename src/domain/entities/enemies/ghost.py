@@ -12,6 +12,7 @@ class Ghost(EnemyType):
     strength = 3
     agility = 10
     hostility = 2
+    treasure = 5
 
     @classmethod
     def init_ai(cls, enemy):

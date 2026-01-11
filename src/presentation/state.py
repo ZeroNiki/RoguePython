@@ -48,7 +48,7 @@ class GameState:
         player.stats.max_hp = pdata["max_hp"]
         player.strength = pdata["strength"]
         player.agility = pdata["agility"]
-        player.gold = pdata["gold"]
+        player.treasure = pdata["treasure"]
 
         if pdata.get("weapon"):
             weapon = Weapon(pdata["weapon"], damage=3)
@@ -68,6 +68,6 @@ class GameState:
         self.leaderboard.save_attempt(
             player_name=self.player.name,
             max_floor=self.level_manager.current_floor,
-            gold=self.player.gold,
+            treasure=self.player.treasure,
             completed=completed,
         )
