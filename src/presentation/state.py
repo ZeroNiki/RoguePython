@@ -49,6 +49,8 @@ class GameState:
         player.strength = pdata["strength"]
         player.agility = pdata["agility"]
         player.treasure = pdata["treasure"]
+        # BUG: не тянется нужно преоброзовать обратно в классы
+        # player.inventory = pdata["inventory"]
 
         if pdata.get("weapon"):
             weapon = Weapon(pdata["weapon"], damage=3)
