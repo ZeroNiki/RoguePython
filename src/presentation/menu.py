@@ -87,6 +87,7 @@ class MenuScreen(BaseScreen):
                 self.manager.screen = GameScreen(self.manager, state)
             elif option == 2:
                 from .leader_menu import LeaderboardScreen
+
                 self.manager.message("Records...")
                 self.manager.screen = LeaderboardScreen(self.manager)
             elif option == 3:

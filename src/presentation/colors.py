@@ -10,4 +10,3 @@ COLOR_MAP = {
     "CYAN": curses.COLOR_CYAN,
     "WHITE": curses.COLOR_WHITE,
 }
-

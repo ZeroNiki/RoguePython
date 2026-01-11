@@ -60,9 +60,7 @@ class GameScreen(BaseScreen):
                     self.draw_entity(stdscr, player)
                     continue
 
-                enemy = next(
-                    (e for e in level.enimies if (x, y) == (e.x, e.y)), None
-                )
+                enemy = next((e for e in level.enimies if (x, y) == (e.x, e.y)), None)
 
                 if enemy:
                     self.draw_entity(stdscr, enemy)
