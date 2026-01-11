@@ -105,6 +105,8 @@ class PlayerController:
                 target_enemy = enemy
                 break
 
+        player.tick_effects()
+
         if target_enemy:
             msgs = self.fight(player, target_enemy)
             for msg in msgs:

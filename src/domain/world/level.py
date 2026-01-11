@@ -63,6 +63,7 @@ class Level:
         self.place_stairs()
         self.spawn_enemies(count=enemy_count)
         self.spawn_food(count=5)
+        self.spawn_elixirs()
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -358,3 +359,25 @@ class Level:
             food.y = y
 
             self.items.append(food)
+
+    def spawn_elixirs(self, count=3):
+        from domain.entities.items.elixir import Elixir
+
+        for _ in range(count):
+            room = random.choice(self.rooms)
+            x = random.randint(room.x1 + 1, room.x2 - 2)
+            y = random.randint(room.y1 + 1, room.y2 - 2)
+
+            if any((x, y) == (i.x, i.y) for i in self.items):
+                continue
+
+            elixir = random.choice([
+                Elixir("Elixir of Strength", "strength", 2, 10),
+                Elixir("Elixir of Agility", "agility", 2, 10),
+                Elixir("Elixir of Vitality", "max_hp", 5, 10),
+            ])
+
+            elixir.x = x
+            elixir.y = y
+            self.items.append(elixir)
+

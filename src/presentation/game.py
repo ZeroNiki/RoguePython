@@ -107,6 +107,20 @@ class GameScreen(BaseScreen):
         )
         stdscr.addstr(hud_y, 0, hud_text)
 
+        if player.effects:
+            stdscr.addstr(
+                hud_start_y + 8,
+                hud_start_x,
+                "Effects:"
+            )
+            for i, e in enumerate(player.effects):
+                stdscr.addstr(
+                    hud_start_y + 9 + i,
+                    hud_start_x,
+                    f"{e.name} ({e.duration})"
+                )
+
+
         stdscr.addstr(
             hud_start_y + 6,
             hud_start_x,

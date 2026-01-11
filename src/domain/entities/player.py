@@ -27,6 +27,9 @@ class Player(Actor):
         self.inventory_limit = 10
         self.current_weapon: Weapon | None = None
 
+        #: Эффекты. От элексира
+        self.effects = []
+
         #: Счётчик золота / сокровищ
         self.treasure = 0
 
@@ -111,3 +114,19 @@ class Player(Actor):
         self.strength = data["strength"]
         self.agility = data["agility"]
         self.gold = data["gold"]
+
+    def add_effect(self, effect):
+        effect.apply(self)
+        self.effects.append(effect)
+
+    def tick_effects(self):
+        expired = []
+        for effect in self.effects:
+            effect.duration -= 1
+            if effect.duration <= 0:
+                effect.remove(self)
+                expired.append(effect)
+
+        for e in expired:
+            self.effects.remove(e)
+
