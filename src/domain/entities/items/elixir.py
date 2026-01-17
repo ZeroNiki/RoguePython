@@ -17,7 +17,7 @@ class Elixir(Item):
     def on_pickup(self, player, level):
         return super().on_pickup(player, level)
 
-    def use(self, player):
+    def use(self, player, level=None):
         effect = TemporaryEffect(self.stat, self.amount, self.duration)
         player.add_effect(effect)
         player.remove_item(self)

@@ -64,7 +64,7 @@ ITEM_TYPES = [
             description="Simple blade.",
             strength_bonus=1,
         ),
-        "cost": 4,
+        "cost": 1,
         "spawn_weight": 2,
         "min_floor": 1,
         "max_floor": 7,

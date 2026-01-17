@@ -13,7 +13,7 @@ class Scroll(Item):
     def on_pickup(self, player, level):
         return super().on_pickup(player, level)
 
-    def use(self, player):
+    def use(self, player, level=None):
         if self.stat == "max_hp":
             player.stats.max_hp += self.amount
             player.stats.hp += self.amount

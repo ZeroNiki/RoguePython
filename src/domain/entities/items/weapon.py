@@ -1,6 +1,5 @@
 from domain.entities.item import Item
 
-
 class Weapon(Item):
     """
     Оружие повышает силу игрока при атаке и влияет на урон.
@@ -19,7 +18,18 @@ class Weapon(Item):
 
     def on_pickup(self, player, level):
         """
-        Игрок автоматически экипирует оружие при подборе.
+        Кладется в инвентарь
         """
+        return super().on_pickup(player, level)
+
+    def use(self, player, level=None):
+        old_weapon = player.current_weapon
+
         player.current_weapon = self
-        return f"You picked up {self.name}! Damage: {self.damage}, Strength bonus: {self.strength_bonus}"
+
+        player.inventory.remove(self)
+
+        if old_weapon:
+            level.drop_item_near_player(old_weapon, player)
+
+        return f"You equipped {self.name}."

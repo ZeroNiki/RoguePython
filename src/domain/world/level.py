@@ -65,10 +65,6 @@ class Level:
         self.place_stairs()
         self.spawn_enemies()
         self.spawn_items()
-        # self.spawn_food(count=5)
-        # self.spawn_elixirs()
-        # self.spawn_scrolls()
-        # self.spawn_weapons(count=3)
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -425,107 +421,38 @@ class Level:
         if self.player and getattr(enemy, "treasure_value", 0) > 0:
             self.player.add_treasure(enemy.treasure_value)
 
-    def spawn_food(self, count=5):
-        from domain.entities.items.food import Food
+    def drop_item_near_player(self, item, player):
+        px, py = player.get_position()
 
-        if not self.rooms:
+        directions = [
+            (-1, 0), (1, 0),
+            (0, -1), (0, 1),
+            (-1, -1), (-1, 1),
+            (1, -1), (1, 1),
+        ]
+
+        random.shuffle(directions)
+
+        for dx, dy in directions:
+            x, y = px + dx, py + dy
+
+            if not (0 <= x < self.width and 0 <= y < self.height):
+                continue
+
+            if self.tiles[y][x] == self.WALL:
+                continue
+
+            if any((x, y) == (i.x, i.y) for i in self.items):
+                continue
+
+            if any(ent.get_position() == (x, y) for ent in self.entities + self.enimies):
+                continue
+
+            item.x = x
+            item.y = y
+            self.items.append(item)
             return
 
-        for _ in range(count):
-            room = random.choice(self.rooms)
-            x = random.randint(room.x1 + 1, room.x2 - 2)
-            y = random.randint(room.y1 + 1, room.y2 - 2)
-
-            if any(
-                (x, y) == ent.get_position() for ent in self.entities + self.enimies
-            ):
-                continue
-
-            food = Food(
-                name="Meat",
-                heal_amount=random.randint(3, 7),
-                description="Looks edible.",
-            )
-            food.x = x
-            food.y = y
-
-            self.items.append(food)
-
-    def spawn_elixirs(self, count=3):
-        from domain.entities.items.elixir import Elixir
-
-        for _ in range(count):
-            room = random.choice(self.rooms)
-            x = random.randint(room.x1 + 1, room.x2 - 2)
-            y = random.randint(room.y1 + 1, room.y2 - 2)
-
-            if any((x, y) == (i.x, i.y) for i in self.items):
-                continue
-
-            elixir = random.choice(
-                [
-                    Elixir("Elixir of Strength", "strength", 2, 10),
-                    Elixir("Elixir of Agility", "agility", 2, 10),
-                    Elixir("Elixir of Vitality", "max_hp", 5, 10),
-                ]
-            )
-
-            elixir.x = x
-            elixir.y = y
-            self.items.append(elixir)
-
-    def spawn_scrolls(self, count=2):
-        from domain.entities.items.scroll import Scroll
-
-        for _ in range(count):
-            room = random.choice(self.rooms)
-            x = random.randint(room.x1 + 1, room.x2 - 2)
-            y = random.randint(room.y1 + 1, room.y2 - 2)
-
-            if any((x, y) == (i.x, i.y) for i in self.items):
-                continue
-
-            scroll = random.choice(
-                [
-                    Scroll("Scroll of Strength", "strength", 2),
-                    Scroll("Scroll of Agility", "agility", 2),
-                    Scroll("Scroll of Vitality", "max_hp", 5),
-                ]
-            )
-
-            scroll.x = x
-            scroll.y = y
-            self.items.append(scroll)
-
-    def spawn_weapons(self, count=3):
-        """
-        Размещает оружие в случайных комнатах уровня.
-        """
-        from domain.entities.items.weapon import Weapon
-
-        if not self.rooms:
-            return
-
-        for _ in range(count):
-            room = random.choice(self.rooms)
-            x = random.randint(room.x1 + 1, room.x2 - 2)
-            y = random.randint(room.y1 + 1, room.y2 - 2)
-
-            # Проверка на занятость
-            if any(
-                (x, y) == ent.get_position() for ent in self.entities + self.enimies
-            ):
-                continue
-            if any((x, y) == (i.x, i.y) for i in self.items):
-                continue
-
-            weapon = Weapon(
-                name=random.choice(["Short Sword", "Long Sword", "Axe", "Dagger"]),
-                damage=random.randint(3, 7),
-                description="A weapon to increase your damage.",
-                strength_bonus=random.randint(1, 3),
-            )
-            weapon.x = x
-            weapon.y = y
-
-            self.items.append(weapon)
+        #: если места нет — роняем под ноги (fallback)
+        item.x, item.y = px, py
+        self.items.append(item)
