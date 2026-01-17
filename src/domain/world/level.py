@@ -28,10 +28,12 @@ class Level:
     FLOOR = "."
 
     def __init__(
-        self, width, height, max_rooms=9, min_size=4, max_size=8, enemy_count=7
+        self, width, height, max_rooms=9, min_size=4, max_size=8, floor_index=1
     ) -> None:
         self.width = width
         self.height = height
+
+        self.floor_index = floor_index
 
         #: Двумерный массив тайлов карты
         self.tiles = [[self.WALL for _ in range(width)] for _ in range(height)]
@@ -61,7 +63,7 @@ class Level:
 
         self.generate(max_rooms, min_size, max_size)
         self.place_stairs()
-        self.spawn_enemies(count=enemy_count)
+        self.spawn_enemies()
         self.spawn_food(count=5)
         self.spawn_elixirs()
         self.spawn_scrolls()
@@ -96,25 +98,68 @@ class Level:
 
             self.rooms.append(new_room)
 
-    def spawn_enemies(self, count=7):
-        if len(self.rooms) <= 1:
+    def spawn_enemies(self):
+        """
+        Спавн врагов на уровне с учетом сложности этажа.
+
+        Логика:
+        - Каждый этаж имеет budget = 3 + floor_index * 2
+        - Враги имеют danger_cost и spawn_weight
+        - Пока есть бюджет, добавляем случайного врага, который подходит по этажу
+        """
+
+        from domain.entities.enemies.registry import ENEMY_TYPES
+
+        if not self.rooms or len(self.rooms) <= 1:
             return
+
+        floor_index = getattr(self, "floor_index", 1)
+        danger_budget = 3 + floor_index * 2
+
+        available_enemies = [
+            e for e in ENEMY_TYPES
+            if getattr(e, "min_floor", 1) <= floor_index <= getattr(e, "max_floor", 21)
+        ]
 
         safe_rooms = self.rooms[1:]
 
-        for _ in range(count):
+        enemies_spawned = 0
+        attempts = 0
+
+        while danger_budget > 0 and attempts < 1000:
+            attempts += 1
+            if not available_enemies:
+                break
+
+
+            #: Выбираем врага по весу
+            weights = [getattr(e, "spawn_weight", 1) for e in available_enemies]
+            enemy_type = random.choices(available_enemies, weights=weights, k=1)[0]
+
+            #: Если стоимость врага больше оставшегося бюджета — пропускаем
+            cost = getattr(enemy_type, "danger_cost", 1)
+            if cost > danger_budget:
+                continue
+
+            #: Выбираем случайную комнату
             room = random.choice(safe_rooms)
             x = random.randint(room.x1 + 1, room.x2 - 2)
             y = random.randint(room.y1 + 1, room.y2 - 2)
 
+            #: Проверка на занятость
             if any(e.x == x and e.y == y for e in self.enimies):
                 continue
 
-            enemy_type = random.choice(ENEMY_TYPES)
+            #: Спавним врага
             enemy = enemy_type.spawn(x, y)
             enemy.current_room = room
-
             self.enimies.append(enemy)
+
+            #: Уменьшаем бюджет
+            danger_budget -= cost
+            enemies_spawned += 1
+
+        return enemies_spawned
 
     def is_walkable(self, x, y):
         """

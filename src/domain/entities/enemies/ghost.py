@@ -14,6 +14,11 @@ class Ghost(EnemyType):
     hostility = 2
     treasure = 5
 
+    min_floor = 3
+    max_floor = 10 
+    spawn_weight = 3
+    danger_const = 2
+
     @classmethod
     def init_ai(cls, enemy):
         from domain.entities.enemies.AI.ghost_ai import ghost_take_turn

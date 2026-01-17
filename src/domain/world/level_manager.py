@@ -75,8 +75,7 @@ class LevelManager:
 
         random.seed(seed)
 
-        level = self.generator.generate_level()
-        level.place_stairs()
+        level = self.generator.generate_level(floor)
 
         self.levels[floor] = level
 
@@ -167,7 +166,7 @@ class LevelGenerator:
         self.min_size = min_size
         self.max_size = max_size
 
-    def generate_level(self) -> Level:
+    def generate_level(self, floor_index) -> Level:
         """
         Генерирует новый уровень.
 
@@ -182,7 +181,7 @@ class LevelGenerator:
             max_rooms=self.max_rooms,
             min_size=self.min_size,
             max_size=self.max_size,
-            enemy_count=7,
+            floor_index=floor_index
         )
 
         return level

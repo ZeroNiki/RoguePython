@@ -17,6 +17,11 @@ class Ogr(EnemyType):
     hostility = 5
     treasure = 25
 
+    min_floor = 4
+    max_floor = 12 
+    spawn_weight = 3 
+    danger_const = 4 
+
     @classmethod
     def init_ai(cls, enemy):
         enemy.ai = ogr_take_turn

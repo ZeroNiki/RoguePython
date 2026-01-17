@@ -18,6 +18,11 @@ class SnakeMage(EnemyType):
     sleep_chance = 0.3
     treasure = 35
 
+    min_floor = 10 
+    max_floor = 21 
+    spawn_weight = 1 
+    danger_const = 6 
+
     @classmethod
     def init_ai(cls, enemy):
         enemy.ai = snake_mage_take_turn
