@@ -62,40 +62,56 @@ class PlayerController:
         elif key in (ord("e"), ord("E")):
             self.choose_item_from_inventory(player, "scroll")
 
+        elif key in (ord("f"), ord("F")):
+            player = self.game.player
+            self.choose_item_from_inventory(player, "food")
+
         self.move_player(dx, dy)
 
     def choose_item_from_inventory(self, player, item_type, allow_none=False):
         """
-        Показывает игроку список предметов заданного типа и спрашивает номер.
+        Показывает игроку список предметов определенного типа из инвентаря
+        и ждет, пока он выберет один из них.
+
+        item_type: str - "weapon", "food", "elixir", "scroll"
+        allow_none: bool - разрешить отмену выбора (0)
         """
+        #: Фильтруем предметы по типу
         items = [i for i in player.inventory if i.item_type == item_type]
+
         if not items:
-            self.manager.message(f"No {item_type} in inventory.")
+            self.manager.message(f"No {item_type}s in your inventory.")
             return
 
-        #: Выводим список
-        message_lines = [f"Choose {item_type}:"]
+        #: Если allow_none — показываем 0 как вариант "ничего не использовать"
+        options_text = []
         if allow_none:
-            message_lines.append("0: Unequip current weapon")
-        for idx, item in enumerate(items):
-            message_lines.append(f"{idx+1}: {item.name}")
-        self.manager.message("\n".join(message_lines))
+            options_text.append("0: (none)")
 
-        #: Ждем ввода пользователя
+        for idx, item in enumerate(items, start=1):
+            options_text.append(f"{idx}: {item.name}")
+
+        stdscr = self.manager.stdscr
+        stdscr.clear()
+        stdscr.addstr(0, 0, f"Choose {item_type}:")
+        for i, line in enumerate(options_text, start=1):
+            stdscr.addstr(i, 2, line)
+        stdscr.addstr(len(options_text) + 2, 0, "Press number to choose, ESC to cancel")
+        stdscr.refresh()
+
         while True:
-            key = self.manager.stdscr.getch()
-            if key in range(ord("0"), ord("9")+1):
-                index = int(chr(key))
-                if allow_none and index == 0:
-                    if player.current_weapon:
-                        player.inventory.append(player.current_weapon)
-                        player.current_weapon = None
-                        self.manager.message("Weapon unequipped.")
+            key = stdscr.getch()
+            if key in [27]:  # ESC
+                return
+
+            if ord("0") <= key <= ord("9"):
+                choice = key - ord("0")
+                if allow_none and choice == 0:
                     return
-                index -= 1
-                if 0 <= index < len(items):
-                    item = items[index]
-                    msg = item.use(player, self.game.level_manager.get_current_level())
+                if 1 <= choice <= len(items):
+                    item = items[choice - 1]
+                    level = self.game.level_manager.get_current_level()
+                    msg = item.use(player, level)
                     self.manager.message(msg)
                     return
 
