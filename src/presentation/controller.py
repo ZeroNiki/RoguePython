@@ -23,56 +23,81 @@ class PlayerController:
         self.player_dead = False
 
     def handle_input(self, key):
-        """Обрабатывает нажатие клавиши и двигает игрока.
+        player = self.game.player
+        level = self.game.level_manager.get_current_level()
 
-        Args:
-            key (int): код клавиши, полученный от curses.
-        """
+        dx = dy = 0
 
-        if getattr(self, "player_dead", False):
-            return
-
-        if not self.DEBUG:
-            return
-
-        dx, dy = 0, 0
-
-        #: Обработка для читов
         if key == ord("i"):
             self.game.god_mode = not getattr(self.game, "god_mode", False)
             self.manager.message(f"God mode: {self.game.god_mode}")
-        elif key == ord("k"):
-            level = self.game.level_manager.get_current_level()
+            return
+        elif key == ord("b") and self.DEBUG:
             level.enimies.clear()
             self.manager.message("All enemies killed")
-        elif key == ord("n"):
+            return
+        elif key == ord("n") and self.DEBUG:
             self.game.level_manager.go_down()
-
-        if key == curses.KEY_UP or key in (ord("w"), ord("W")):
-            dy = -1
-        elif key == curses.KEY_DOWN or key in (ord("s"), ord("S")):
-            dy = 1
-        elif key == curses.KEY_LEFT or key in (ord("a"), ord("A")):
-            dx = -1
-        elif key == curses.KEY_RIGHT or key in (ord("d"), ord("D")):
-            dx = 1
-        elif key in (ord("1"), ord("2"), ord("3"), ord("4"), ord("5")):
-            player = self.game.player
-            index = int(chr(key)) - 1
-            if index < len(player.inventory):
-                item = player.inventory[index]
-                level = self.game.level_manager.get_current_level()
-                msg = item.use(player, level)
-                self.manager.message(msg)
-        elif key in (ord("h"), ord("H")):
-            player = self.game.player
-            if player.current_weapon:
-                self.manager.message(f"You swing {player.current_weapon.name}!")
-            else:
-                self.manager.message("You have no weapon equipped.")
+            self.manager.message("Cheat: moved down a floor")
             return
 
+        if key in (ord("w"), ord("W"), curses.KEY_UP):
+            dy = -1
+        elif key in (ord("s"), ord("S"), curses.KEY_DOWN):
+            dy = 1
+        elif key in (ord("a"), ord("A"), curses.KEY_LEFT):
+            dx = -1
+        elif key in (ord("d"), ord("D"), curses.KEY_RIGHT):
+            dx = 1
+
+        elif key in (ord("h"), ord("H")):
+            self.choose_item_from_inventory(player, "weapon", allow_none=True)
+
+        elif key in (ord("j"), ord("J")):
+            self.choose_item_from_inventory(player, "food")
+
+        elif key in (ord("k"), ord("K")):
+            self.choose_item_from_inventory(player, "elixir")
+
+        elif key in (ord("e"), ord("E")):
+            self.choose_item_from_inventory(player, "scroll")
+
         self.move_player(dx, dy)
+
+    def choose_item_from_inventory(self, player, item_type, allow_none=False):
+        """
+        Показывает игроку список предметов заданного типа и спрашивает номер.
+        """
+        items = [i for i in player.inventory if i.item_type == item_type]
+        if not items:
+            self.manager.message(f"No {item_type} in inventory.")
+            return
+
+        #: Выводим список
+        message_lines = [f"Choose {item_type}:"]
+        if allow_none:
+            message_lines.append("0: Unequip current weapon")
+        for idx, item in enumerate(items):
+            message_lines.append(f"{idx+1}: {item.name}")
+        self.manager.message("\n".join(message_lines))
+
+        #: Ждем ввода пользователя
+        while True:
+            key = self.manager.stdscr.getch()
+            if key in range(ord("0"), ord("9")+1):
+                index = int(chr(key))
+                if allow_none and index == 0:
+                    if player.current_weapon:
+                        player.inventory.append(player.current_weapon)
+                        player.current_weapon = None
+                        self.manager.message("Weapon unequipped.")
+                    return
+                index -= 1
+                if 0 <= index < len(items):
+                    item = items[index]
+                    msg = item.use(player, self.game.level_manager.get_current_level())
+                    self.manager.message(msg)
+                    return
 
     def move_player(self, dx, dy):
         """Двигает игрока, проверяя стены и границы.

@@ -24,6 +24,7 @@ class ScreenManager:
             Пока running = True окно будет держатся в включенном состоянии
             также к ниму при определенный действиях будет добовлятся текст и ключь нажимаемой клавиши
         """
+        self.stdscr = stdscr
         while self.running:
             self.screen.draw(stdscr)
 
