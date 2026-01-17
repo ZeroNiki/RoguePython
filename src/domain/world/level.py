@@ -114,7 +114,8 @@ class Level:
         danger_budget = 3 + floor_index * 2
 
         available_enemies = [
-            e for e in ENEMY_TYPES
+            e
+            for e in ENEMY_TYPES
             if getattr(e, "min_floor", 1) <= floor_index <= getattr(e, "max_floor", 21)
         ]
 
@@ -127,7 +128,6 @@ class Level:
             attempts += 1
             if not available_enemies:
                 break
-
 
             #: Выбираем врага по весу
             weights = [getattr(e, "spawn_weight", 1) for e in available_enemies]
@@ -171,8 +171,7 @@ class Level:
         item_budget = 4 + floor
 
         available_items = [
-            i for i in ITEM_TYPES
-            if i["min_floor"] <= floor <= i["max_floor"]
+            i for i in ITEM_TYPES if i["min_floor"] <= floor <= i["max_floor"]
         ]
 
         attempts = 0
@@ -425,10 +424,14 @@ class Level:
         px, py = player.get_position()
 
         directions = [
-            (-1, 0), (1, 0),
-            (0, -1), (0, 1),
-            (-1, -1), (-1, 1),
-            (1, -1), (1, 1),
+            (-1, 0),
+            (1, 0),
+            (0, -1),
+            (0, 1),
+            (-1, -1),
+            (-1, 1),
+            (1, -1),
+            (1, 1),
         ]
 
         random.shuffle(directions)
@@ -445,7 +448,9 @@ class Level:
             if any((x, y) == (i.x, i.y) for i in self.items):
                 continue
 
-            if any(ent.get_position() == (x, y) for ent in self.entities + self.enimies):
+            if any(
+                ent.get_position() == (x, y) for ent in self.entities + self.enimies
+            ):
                 continue
 
             item.x = x

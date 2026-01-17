@@ -7,16 +7,13 @@ ITEM_TYPES = [
     #: FOOD
     {
         "factory": lambda: Food(
-            name="Meat",
-            heal_amount=5,
-            description="Looks edible."
+            name="Meat", heal_amount=5, description="Looks edible."
         ),
         "cost": 1,
         "spawn_weight": 6,
         "min_floor": 1,
         "max_floor": 21,
     },
-
     #: ELIXIRS
     {
         "factory": lambda: Elixir("Elixir of Strength", "strength", 2, 10),
@@ -39,7 +36,6 @@ ITEM_TYPES = [
         "min_floor": 3,
         "max_floor": 21,
     },
-
     #: SCROLLS
     {
         "factory": lambda: Scroll("Scroll of Strength", "strength", 2),
@@ -55,7 +51,6 @@ ITEM_TYPES = [
         "min_floor": 4,
         "max_floor": 21,
     },
-
     #: WEAPONS
     {
         "factory": lambda: Weapon(
@@ -70,4 +65,3 @@ ITEM_TYPES = [
         "max_floor": 7,
     },
 ]
-

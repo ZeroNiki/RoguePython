@@ -14,7 +14,7 @@ class Zombie(EnemyType):
     agility = 2
     treasure = 10
 
-    min_floor = 1 
-    max_floor = 6 
-    spawn_weight = 5 
-    danger_const = 1 
+    min_floor = 1
+    max_floor = 6
+    spawn_weight = 5
+    danger_const = 1

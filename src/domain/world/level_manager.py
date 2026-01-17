@@ -181,7 +181,7 @@ class LevelGenerator:
             max_rooms=self.max_rooms,
             min_size=self.min_size,
             max_size=self.max_size,
-            floor_index=floor_index
+            floor_index=floor_index,
         )
 
         return level

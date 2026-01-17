@@ -18,10 +18,10 @@ class Vampire(EnemyType):
     drain_hp = 3
     treasure = 50
 
-    min_floor = 7 
-    max_floor = 20 
-    spawn_weight = 2 
-    danger_const = 5 
+    min_floor = 7
+    max_floor = 20
+    spawn_weight = 2
+    danger_const = 5
 
     @classmethod
     def init_ai(cls, enemy):

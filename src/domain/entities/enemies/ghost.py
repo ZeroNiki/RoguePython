@@ -15,7 +15,7 @@ class Ghost(EnemyType):
     treasure = 5
 
     min_floor = 3
-    max_floor = 10 
+    max_floor = 10
     spawn_weight = 3
     danger_const = 2
 

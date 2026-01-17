@@ -1,5 +1,6 @@
 from domain.entities.item import Item
 
+
 class Weapon(Item):
     """
     Оружие повышает силу игрока при атаке и влияет на урон.
