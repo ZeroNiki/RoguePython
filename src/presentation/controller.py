@@ -61,8 +61,8 @@ class PlayerController:
             index = int(chr(key)) - 1
             if index < len(player.inventory):
                 item = player.inventory[index]
-                msg = item.use(player)
-                player.remove_item(item)
+                level = self.game.level_manager.get_current_level()
+                msg = item.use(player, level)
                 self.manager.message(msg)
         elif key in (ord("h"), ord("H")):
             player = self.game.player
