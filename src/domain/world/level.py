@@ -64,10 +64,11 @@ class Level:
         self.generate(max_rooms, min_size, max_size)
         self.place_stairs()
         self.spawn_enemies()
-        self.spawn_food(count=5)
-        self.spawn_elixirs()
-        self.spawn_scrolls()
-        self.spawn_weapons(count=3)
+        self.spawn_items()
+        # self.spawn_food(count=5)
+        # self.spawn_elixirs()
+        # self.spawn_scrolls()
+        # self.spawn_weapons(count=3)
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -160,6 +161,50 @@ class Level:
             enemies_spawned += 1
 
         return enemies_spawned
+
+    def spawn_items(self):
+        """
+        Спавн предметов по бюджету и этажу (аналог enemies).
+        """
+        from domain.entities.items.registry import ITEM_TYPES
+
+        if not self.rooms:
+            return
+
+        floor = self.floor_index
+        item_budget = 4 + floor
+
+        available_items = [
+            i for i in ITEM_TYPES
+            if i["min_floor"] <= floor <= i["max_floor"]
+        ]
+
+        attempts = 0
+
+        while item_budget > 0 and attempts < 500:
+            attempts += 1
+            if not available_items:
+                break
+
+            weights = [i["spawn_weight"] for i in available_items]
+            item_def = random.choices(available_items, weights=weights, k=1)[0]
+
+            if item_def["cost"] > item_budget:
+                continue
+
+            room = random.choice(self.rooms)
+            x = random.randint(room.x1 + 1, room.x2 - 2)
+            y = random.randint(room.y1 + 1, room.y2 - 2)
+
+            if any((x, y) == (i.x, i.y) for i in self.items):
+                continue
+
+            item = item_def["factory"]()
+            item.x = x
+            item.y = y
+
+            self.items.append(item)
+            item_budget -= item_def["cost"]
 
     def is_walkable(self, x, y):
         """
