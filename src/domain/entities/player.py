@@ -22,6 +22,11 @@ class Player(Actor):
         self.agility = 5
         self.max_hp = stats.hp
 
+        #: Сохранение харектеристик на уровне для баланса
+        self.hp_lost_on_level = 0
+        self.enemies_killed_on_level = 0
+        self.turn_on_level = 0
+
         #: Инвентарь
         self.inventory: list[Item] = []
         self.inventory_limit = 10

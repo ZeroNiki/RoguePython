@@ -89,6 +89,11 @@ class LevelManager:
         Returns:
             Level: объект нового уровня, на который переместился игрок.
         """
+
+        self.player.hp_lost_on_level = 0
+        self.player.enemies_killed_on_level = 0
+        self.player.turns_on_level = 0
+
         if self.current_floor >= self.MAX_FLOOR:
             return self.get_current_level()
 

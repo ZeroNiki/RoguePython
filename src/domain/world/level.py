@@ -1,10 +1,8 @@
 from domain.entities.player import Player
 from domain.world.corridor import Corridor
 from domain.world.room import Room
-from domain.entities.enemies.registry import ENEMY_TYPES
 
 import random
-
 
 class Level:
     """
@@ -48,7 +46,7 @@ class Level:
         #: Информация об сущностях
         self.enimies = []
         self.entities = []
-        self.player = None
+        self.player = Player() 
 
         #: Информации об комнатах и корридорах
         self.rooms = []
@@ -63,8 +61,8 @@ class Level:
 
         self.generate(max_rooms, min_size, max_size)
         self.place_stairs()
-        self.spawn_enemies()
-        self.spawn_items()
+        self.spawn_enemies(self.player)
+        self.spawn_items(self.player)
 
     def generate(self, max_rooms, min_size, max_size):
         """
@@ -95,7 +93,7 @@ class Level:
 
             self.rooms.append(new_room)
 
-    def spawn_enemies(self):
+    def spawn_enemies(self, player=None):
         """
         Спавн врагов на уровне с учетом сложности этажа.
 
@@ -107,11 +105,21 @@ class Level:
 
         from domain.entities.enemies.registry import ENEMY_TYPES
 
+        difficulty_modifier = 1.0
+
+        #: Если игрок теряет мало HP - увеличиваем сложность
+        if player.hp_lost_on_level < player.stats.max_hp * 0.2:
+            difficulty_modifier = 1.5
+
+        #: Если игрок сильно страдает - уменьшаем сложность
+        elif player.hp_lost_on_level > player.stats.max_hp * 0.7:
+            difficulty_modifier = 0.7
+
         if not self.rooms or len(self.rooms) <= 1:
             return
 
         floor_index = getattr(self, "floor_index", 1)
-        danger_budget = 3 + floor_index * 2
+        danger_budget = int((3 + floor_index * 2) * difficulty_modifier)
 
         available_enemies = [
             e
@@ -158,7 +166,7 @@ class Level:
 
         return enemies_spawned
 
-    def spawn_items(self):
+    def spawn_items(self, player=None):
         """
         Спавн предметов по бюджету и этажу (аналог enemies).
         """
@@ -169,6 +177,14 @@ class Level:
 
         floor = self.floor_index
         item_budget = 4 + floor
+
+        #: Если игрок часто теряет hp увеличиваем придметы
+        hp_ratio = player.hp_lost_on_level / max(1, player.max_hp)
+        if hp_ratio > 0.5:
+            item_budget += 2 
+            available_items = [
+                i for i in ITEM_TYPES if i["item_type"] in ("food", "elexir")
+            ]
 
         available_items = [
             i for i in ITEM_TYPES if i["min_floor"] <= floor <= i["max_floor"]
