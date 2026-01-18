@@ -47,7 +47,7 @@ class GameScreen(BaseScreen):
         curses.curs_set(0)
         level = self.game.level_manager.get_current_level()
         player = self.game.player
-        level.reveal_around(player.x, player.y, radius=5)
+        level.compute_fov(player.x, player.y, radius=5)
 
         #: отрисовка карты и врагов
         for y in range(level.height):
@@ -57,8 +57,11 @@ class GameScreen(BaseScreen):
                     continue
 
                 if not level.visible[y][x]:
-                    stdscr.addch(y, x, level.tiles[y][x])
+                    stdscr.addch(y, x, ' ')
                     continue
+
+
+                stdscr.addch(y, x, level.tiles[y][x])
 
                 if (x, y) == (player.x, player.y):
                     self.draw_entity(stdscr, player)
@@ -71,8 +74,6 @@ class GameScreen(BaseScreen):
                         continue
                     self.draw_entity(stdscr, enemy)
                     continue
-
-                item = next((i for i in level.items if (i.x, i.y) == (x, y)), None)
 
                 item = next((i for i in level.items if (i.x, i.y) == (x, y)), None)
                 if item:
@@ -88,8 +89,6 @@ class GameScreen(BaseScreen):
                     )
                     stdscr.addch(y, x, getattr(item, "char", "?"), color)
                     continue
-
-                stdscr.addch(y, x, level.tiles[y][x])
 
         #: Информационный интерфейс
         hud_start_y = 0

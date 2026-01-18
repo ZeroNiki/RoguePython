@@ -228,7 +228,16 @@ class Level:
         """
         for y in range(room.y1, room.y2):
             for x in range(room.x1, room.x2):
-                self.tiles[y][x] = self.FLOOR
+                if (
+                    x == room.x1
+                    or x == room.x2 - 1
+                    or y == room.y1
+                    or y == room.y2 - 1
+                ):
+                    self.tiles[y][x] = self.WALL
+                else:
+                    self.tiles[y][x] = self.FLOOR
+
 
     def carve_h(self, x1, x2, y):
         """
@@ -360,14 +369,14 @@ class Level:
         corridor_tiles = []
 
         if random.random() < 0.5:
-            #: горизонт → вертикаль
+            #: горизонт - вертикаль
             for x in range(min(x1, x2), max(x1, x2) + 1):
                 corridor_tiles.append((x, y1))
 
             for y in range(min(y1, y2), max(y1, y2) + 1):
                 corridor_tiles.append((x2, y))
         else:
-            #: вертикаль → горизонт
+            #: вертикаль - горизонт
             for y in range(min(y1, y2), max(y1, y2) + 1):
                 corridor_tiles.append((x1, y))
 
@@ -397,7 +406,7 @@ class Level:
             xi = x1 + round(dx * i / n)
             yi = y1 + round(dy * i / n)
             if self.tiles[yi][xi] == self.WALL:
-                return False
+                return i == n
 
         return True
 
@@ -461,3 +470,23 @@ class Level:
         #: если места нет — роняем под ноги (fallback)
         item.x, item.y = px, py
         self.items.append(item)
+
+    def compute_fov(self, px, py, radius=5):
+        for y in range(self.height):
+            for x in range(self.width):
+                self.visible[y][x] = False
+
+        for dy in range(-radius, radius + 1):
+            for dx in range(-radius, radius + 1):
+                x = px + dx
+                y = py + dy
+
+                if not (0 <= x < self.width and 0 <= y < self.height):
+                    continue
+
+                if dx * dx + dy * dy > radius * radius:
+                    continue
+
+                if self.can_see(px, py, x, y):
+                    self.visible[y][x] = True
+                    self.explored[y][x] = True
