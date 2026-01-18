@@ -258,15 +258,7 @@ class Level:
         """
         for y in range(room.y1, room.y2):
             for x in range(room.x1, room.x2):
-                if (
-                    x == room.x1
-                    or x == room.x2 - 1
-                    or y == room.y1
-                    or y == room.y2 - 1
-                ):
-                    self.tiles[y][x] = self.WALL
-                else:
-                    self.tiles[y][x] = self.FLOOR
+                self.tiles[y][x] = self.FLOOR
 
 
     def carve_h(self, x1, x2, y):
