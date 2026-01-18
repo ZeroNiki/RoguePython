@@ -1,4 +1,3 @@
-from domain.entities.items.key import Key
 from domain.entities.player import Player
 from domain.world.corridor import Corridor
 from domain.world.room import Room
@@ -38,8 +37,6 @@ class Level:
 
     WALL = "#"
     FLOOR = "."
-    DOOR = "+"
-    KEY_COLORS = ["RED", "BLUE", "GREEN"]
 
     def __init__(
         self, width, height, max_rooms=9, min_size=4, max_size=8, floor_index=1
@@ -77,7 +74,6 @@ class Level:
 
         self.generate(max_rooms, min_size, max_size)
         self.place_stairs()
-        self.place_doors_and_keys()
         self.spawn_enemies(self.player)
         self.spawn_items(self.player)
 
@@ -109,88 +105,6 @@ class Level:
                 self.connect_rooms(self.rooms[-1], new_room)
 
             self.rooms.append(new_room)
-
-    def place_doors_and_keys(self):
-        """Ставим двери и ключи правильно, чтобы не было линий и дверей в центре комнаты."""
-        self.doors = []
-        self.keys = []
-
-        for corridor in self.corridors:
-            possible_tiles = []
-
-            for x, y in corridor.tiles:
-                adjacent_rooms = []
-                for nx, ny in [(x-1,y),(x+1,y),(x,y-1),(x,y+1)]:
-                    for room in self.rooms:
-                        if room.contains(nx, ny) and room not in adjacent_rooms:
-                            adjacent_rooms.append(room)
-
-                #: дверь ставим только если клетка граничит с **ровно двумя разными комнатами**
-                if len(adjacent_rooms) == 2:
-                    possible_tiles.append((x, y, adjacent_rooms))
-
-            if not possible_tiles:
-                continue
-
-            #: выбираем случайную клетку для двери
-            dx, dy, connected_rooms = random.choice(possible_tiles)
-            color = random.choice(self.KEY_COLORS)
-            self.tiles[dy][dx] = self.DOOR
-            self.doors.append({"x": dx, "y": dy, "color": color})
-
-            #: ставим ключ в комнату, не связанную с дверью (чтобы нельзя было открыть сразу)
-            available_rooms = [r for r in self.rooms if r not in connected_rooms]
-            if not available_rooms:
-                available_rooms = self.rooms  # на случай маленького уровня
-
-            key_room = random.choice(available_rooms)
-            kx = random.randint(key_room.x1+1, key_room.x2-2)
-            ky = random.randint(key_room.y1+1, key_room.y2-2)
-
-            key_item = Key(color=color)
-            key_item.x = kx
-            key_item.y = ky
-            self.items.append(key_item)
-            self.keys.append(key_item)
-
-    def validate_accessibility(self):
-        """Проверка, что каждый ключ может открыть соответствующую дверь без софтлока."""
-        from collections import deque
-
-        start_x, start_y = self.center(self.rooms[0])
-        visited = [[False for _ in range(self.width)] for _ in range(self.height)]
-        queue = deque([(start_x, start_y)])
-        obtained_keys = set()
-
-        while queue:
-            x, y = queue.popleft()
-            if visited[y][x]:
-                continue
-            visited[y][x] = True
-
-            #: собираем ключ, если он здесь
-            for key in self.keys:
-                if (key.x, key.y) == (x, y):
-                    obtained_keys.add(key.color)
-
-            #: проверяем соседей
-            for dx, dy in [(-1,0),(1,0),(0,-1),(0,1)]:
-                nx, ny = x + dx, y + dy
-                if 0 <= nx < self.width and 0 <= ny < self.height:
-                    tile = self.tiles[ny][nx]
-                    if tile == self.FLOOR or (self.stairs_up and (x, y) == self.stairs_up) or (self.stairs_down and (x, y) == self.stairs_down):
-                        queue.append((nx, ny))
-                    elif tile == Level.DOOR:
-                        #: дверь доступна только если есть ключ
-                        door_color = next((d["color"] for d in self.doors if d["x"] == nx and d["y"] == ny), None)
-                        if door_color in obtained_keys:
-                            queue.append((nx, ny))
-
-        for door in self.doors:
-            if not visited[door["y"]][door["x"]]:
-                return False
-        return True
-
 
     def spawn_enemies(self, player=None):
         """
