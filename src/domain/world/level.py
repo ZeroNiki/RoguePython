@@ -4,6 +4,19 @@ from domain.world.room import Room
 
 import random
 
+import logging
+import os
+
+os.makedirs("logs", exist_ok=True)
+
+logging.basicConfig(
+    filename="logs/level_debug.log",
+    filemode="w",
+    level=logging.DEBUG,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+)
+logger = logging.getLogger(__name__)
+
 class Level:
     """
     Один уровень (карта подземелья).
@@ -96,39 +109,36 @@ class Level:
     def spawn_enemies(self, player=None):
         """
         Спавн врагов на уровне с учетом сложности этажа.
-
-        Логика:
-        - Каждый этаж имеет budget = 3 + floor_index * 2
-        - Враги имеют danger_cost и spawn_weight
-        - Пока есть бюджет, добавляем случайного врага, который подходит по этажу
+        Логирует процесс в level_debug.log
         """
-
         from domain.entities.enemies.registry import ENEMY_TYPES
 
-        difficulty_modifier = 1.0
-
-        #: Если игрок теряет мало HP - увеличиваем сложность
-        if player.hp_lost_on_level < player.stats.max_hp * 0.2:
-            difficulty_modifier = 1.5
-
-        #: Если игрок сильно страдает - уменьшаем сложность
-        elif player.hp_lost_on_level > player.stats.max_hp * 0.7:
-            difficulty_modifier = 0.7
-
         if not self.rooms or len(self.rooms) <= 1:
-            return
+            logger.debug("No rooms available, enemies not spawned")
+            return 0
 
         floor_index = getattr(self, "floor_index", 1)
-        danger_budget = int((3 + floor_index * 2) * difficulty_modifier)
+        danger_budget = 3 + floor_index * 2
+        difficulty_modifier = 1.0
+
+        # Проверка игрока, если передан
+        if player:
+            hp_ratio = player.hp_lost_on_level / max(1, player.stats.max_hp)
+            if hp_ratio < 0.2:
+                difficulty_modifier = 1.5
+            elif hp_ratio > 0.7:
+                difficulty_modifier = 0.7
+            logger.debug(f"Player hp ratio: {hp_ratio:.2f}, difficulty_modifier={difficulty_modifier}")
+        else:
+            logger.debug("Player not provided, using default difficulty_modifier=1.0")
+
+        danger_budget = int(danger_budget * difficulty_modifier)
+        logger.debug(f"Spawning enemies on floor {floor_index} with budget {danger_budget}")
 
         available_enemies = [
-            e
-            for e in ENEMY_TYPES
-            if getattr(e, "min_floor", 1) <= floor_index <= getattr(e, "max_floor", 21)
+            e for e in ENEMY_TYPES if getattr(e, "min_floor", 1) <= floor_index <= getattr(e, "max_floor", 21)
         ]
-
         safe_rooms = self.rooms[1:]
-
         enemies_spawned = 0
         attempts = 0
 
@@ -137,60 +147,59 @@ class Level:
             if not available_enemies:
                 break
 
-            #: Выбираем врага по весу
             weights = [getattr(e, "spawn_weight", 1) for e in available_enemies]
             enemy_type = random.choices(available_enemies, weights=weights, k=1)[0]
-
-            #: Если стоимость врага больше оставшегося бюджета — пропускаем
             cost = getattr(enemy_type, "danger_cost", 1)
             if cost > danger_budget:
                 continue
 
-            #: Выбираем случайную комнату
             room = random.choice(safe_rooms)
             x = random.randint(room.x1 + 1, room.x2 - 2)
             y = random.randint(room.y1 + 1, room.y2 - 2)
 
-            #: Проверка на занятость
             if any(e.x == x and e.y == y for e in self.enimies):
                 continue
 
-            #: Спавним врага
             enemy = enemy_type.spawn(x, y)
             enemy.current_room = room
             self.enimies.append(enemy)
 
-            #: Уменьшаем бюджет
             danger_budget -= cost
             enemies_spawned += 1
+            logger.debug(f"Spawned {enemy.name} at ({x},{y}), remaining budget: {danger_budget}")
 
+        logger.debug(f"Total enemies spawned: {enemies_spawned}")
         return enemies_spawned
+
 
     def spawn_items(self, player=None):
         """
         Спавн предметов по бюджету и этажу (аналог enemies).
+        Логирует процесс в level_debug.log
         """
         from domain.entities.items.registry import ITEM_TYPES
 
         if not self.rooms:
-            return
+            logger.debug("No rooms available, items not spawned")
+            return 0
 
         floor = self.floor_index
         item_budget = 4 + floor
+        logger.debug(f"Spawning items on floor {floor} with budget {item_budget}")
 
-        #: Если игрок часто теряет hp увеличиваем придметы
-        hp_ratio = player.hp_lost_on_level / max(1, player.max_hp)
-        if hp_ratio > 0.5:
-            item_budget += 2 
-            available_items = [
-                i for i in ITEM_TYPES if i["item_type"] in ("food", "elexir")
-            ]
+        # Если игрок есть и теряет много HP, добавляем аптечки и эликсиры
+        if player:
+            hp_ratio = player.hp_lost_on_level / max(1, player.stats.max_hp)
+            if hp_ratio > 0.5:
+                item_budget += 2
+                logger.debug(f"Player hp ratio {hp_ratio:.2f} > 0.5, increased item budget to {item_budget}")
 
         available_items = [
             i for i in ITEM_TYPES if i["min_floor"] <= floor <= i["max_floor"]
         ]
 
         attempts = 0
+        items_spawned = 0
 
         while item_budget > 0 and attempts < 500:
             attempts += 1
@@ -213,9 +222,14 @@ class Level:
             item = item_def["factory"]()
             item.x = x
             item.y = y
-
             self.items.append(item)
             item_budget -= item_def["cost"]
+            items_spawned += 1
+
+            logger.debug(f"Spawned {item.name} at ({x},{y}), remaining budget: {item_budget}")
+
+        logger.debug(f"Total items spawned: {items_spawned}")
+        return items_spawned
 
     def is_walkable(self, x, y):
         """
