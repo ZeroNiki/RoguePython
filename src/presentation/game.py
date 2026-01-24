@@ -49,17 +49,16 @@ class GameScreen(BaseScreen):
         player = self.game.player
         level.compute_fov(player.x, player.y, radius=5)
 
-        #: отрисовка карты и врагов
+        map_w = level.width
+        hud_start_x = map_w + 2
+
+        #: Карта и прочее дерьмо
         for y in range(level.height):
             for x in range(level.width):
-                if not level.explored[y][x]:
+                #: Игрок видит только то, что видно сейчас
+                if not level.visible[y][x]:
                     stdscr.addch(y, x, " ")
                     continue
-
-                if not level.visible[y][x]:
-                    stdscr.addch(y, x, ' ')
-                    continue
-
 
                 stdscr.addch(y, x, level.tiles[y][x])
 
@@ -68,13 +67,11 @@ class GameScreen(BaseScreen):
                     continue
 
                 enemy = next((e for e in level.enimies if (x, y) == (e.x, e.y)), None)
-
-                if enemy:
-                    if getattr(enemy, "invisible", False):
-                        continue
+                if enemy and not getattr(enemy, "invisible", False):
                     self.draw_entity(stdscr, enemy)
                     continue
 
+                # Предметы
                 item = next((i for i in level.items if (i.x, i.y) == (x, y)), None)
                 if item:
                     color_map = {
@@ -84,53 +81,38 @@ class GameScreen(BaseScreen):
                         "weapon": "RED",
                         "treasure": "MAGENTA",
                     }
-                    color = self.color_pairs.get(
-                        color_map.get(item.item_type, "WHITE"), curses.A_NORMAL
-                    )
+                    color = self.color_pairs.get(color_map.get(item.item_type, "WHITE"), curses.A_NORMAL)
                     stdscr.addch(y, x, getattr(item, "char", "?"), color)
-                    continue
 
-        #: Информационный интерфейс
-        hud_start_y = 0
-        hud_start_x = level.width + 2
-        hud_start_x = level.width + 2
-        stdscr.addstr(hud_start_y, hud_start_x, "PLAYER INFO", curses.A_BOLD)
-        stdscr.addstr(hud_start_y + 2, hud_start_x, f"Name: {player.name}")
-        stdscr.addstr(
-            hud_start_y + 3, hud_start_x, f"HP: {player.stats.hp}/{player.stats.max_hp}"
-        )
-        stdscr.addstr(hud_start_y + 4, hud_start_x, f"Attack: {player.stats.attack}")
-        stdscr.addstr(hud_start_y + 5, hud_start_x, f"Defense: {player.stats.defense}")
-
-        stdscr.addstr(hud_start_y + 10, hud_start_x, "HELP", curses.A_BOLD)
-        stdscr.addstr(hud_start_y + 12, hud_start_x, "ESC — back to menu")
-        stdscr.addstr(hud_start_y + 14, hud_start_x, "W/A/S/D to move")
-
-        hud_y = level.height + 1
-        hud_text = (
-            f"Floor: {self.game.level_manager.current_floor}/21 | "
-            f"Weapon: {player.current_weapon.name if player.current_weapon else 'None'} | "
-            f"STR: {player.strength} | AGI: {player.agility}"
-        )
-        stdscr.addstr(hud_y, 0, hud_text)
-
-        hud_y = level.height + 3
-        stdscr.addstr(hud_y, 0, "Inventory:", curses.A_BOLD)
-        for i, item in enumerate(player.inventory):
-            stdscr.addstr(hud_y + i + 1, 0, f"{i+1}. {item.name}")
+        #: HUI (HUD) 
+        stdscr.addstr(0, hud_start_x, "PLAYER INFO", curses.A_BOLD)
+        stdscr.addstr(2, hud_start_x, f"Name: {player.name}")
+        stdscr.addstr(3, hud_start_x, f"HP: {player.stats.hp}/{player.stats.max_hp}")
+        stdscr.addstr(4, hud_start_x, f"ATK: {player.stats.attack}")
+        stdscr.addstr(5, hud_start_x, f"DEF: {player.stats.defense}")
+        stdscr.addstr(6, hud_start_x, f"Treasure: {player.treasure}")
+        stdscr.addstr(7, hud_start_x, f"Floor: {self.game.level_manager.current_floor}/21")
+        stdscr.addstr(8, hud_start_x, f"Weapon: {player.current_weapon.name if player.current_weapon else 'None'}")
+        stdscr.addstr(9, hud_start_x, f"STR: {player.strength} | AGI: {player.agility}")
 
         if player.effects:
-            stdscr.addstr(hud_start_y + 8, hud_start_x, "Effects:")
-            for e in player.effects:
-                stdscr.addstr(
-                    hud_start_y + 9,
-                    hud_start_x,
-                    f"{e.stat.capitalize()} +{e.amount} ({e.duration})",
-                )
+            stdscr.addstr(11, hud_start_x, "Effects:", curses.A_BOLD)
+            for i, e in enumerate(player.effects):
+                stdscr.addstr(12 + i, hud_start_x, f"{e.stat.capitalize()} +{e.amount} ({e.duration})")
 
-        stdscr.addstr(hud_start_y + 6, hud_start_x, f"Treasure: {player.treasure}")
+        inv_y = 12 + len(player.effects) + 1
+        stdscr.addstr(inv_y, hud_start_x, "Inventory:", curses.A_BOLD)
+        for i, item in enumerate(player.inventory):
+            stdscr.addstr(inv_y + i + 1, hud_start_x, f"{i+1}. {item.name}")
+
+        legend_y = level.height + 1
+        stdscr.addstr(legend_y, 0, "Legend: @=Player, E=Exit, <=Up, >=Down, #:Wall, .=Floor, Colors=Enemies/Items")
+
+        if self.game.level_manager.current_floor == 21:
+            stdscr.addstr(legend_y + 2, 0, "Reach 'E' to finish the dungeon!", curses.A_BOLD)
 
         stdscr.refresh()
+
 
     def handle_input(self, key):
         """Обрабатывает ввод клавиш.
