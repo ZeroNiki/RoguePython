@@ -2,6 +2,8 @@ from domain.entities.item import Item
 
 
 class Food(Item):
+    item_type = "food"
+
     def __init__(self, name, heal_amount, description=""):
         super().__init__(
             name=name, item_type="food", description=description, hp_bonus=heal_amount
@@ -16,3 +18,17 @@ class Food(Item):
         player.stats.heal(self.hp_bonus)
         player.remove_item(self)
         return f"You eat {self.name} and restore {self.hp_bonus} HP."
+
+    def to_dict(self):
+        return {
+            "type": "food",
+            "name": self.name,
+            "heal_amount": self.heal_amount
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            name=data["name"],
+            heal_amount=data["heal_amount"]
+        )

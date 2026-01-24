@@ -6,6 +6,7 @@ class SaveManager:
     """
     Отвечает за сохранение и загрузку прогресса игры.
     """
+    item_type = "generic"
 
     def __init__(self) -> None:
         self.path = Path(__file__).parent / "data" / "save.json"
@@ -20,8 +21,8 @@ class SaveManager:
                 "strength": player.strength,
                 "agility": player.agility,
                 "treasure": player.treasure,
-                "weapon": player.current_weapon.name if player.current_weapon else None,
-                "inventory": [item.name for item in player.inventory],
+                "weapon": player.current_weapon.to_dict() if player.current_weapon else None,
+                "inventory": [item.to_dict() for item in player.inventory],
             },
         }
 
@@ -37,3 +38,14 @@ class SaveManager:
 
         with self.path.open("r", encoding="utf-8") as f:
             return json.load(f)
+
+    def to_dict(self):
+        return {
+            "type": self.item_type,
+            "class": self.__class__.__name__,
+            "data": self.__dict__,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict):
+        raise NotImplementedError

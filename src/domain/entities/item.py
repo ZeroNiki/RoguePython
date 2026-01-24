@@ -50,3 +50,21 @@ class Item:
         Возвращает строку с сообщением.
         """
         return "Nothing happens..."
+
+    def to_dict(self):
+        """
+        BASE (goida) сериализация (работает для 80% предметов)
+        """
+        data = {
+            "type": self.item_type,
+            "class": self.__class__.__name__,
+            "name": self.name,
+        }
+
+        for k, v in self.__dict__.items():
+            if k in ("char", "color"):
+                continue
+            if isinstance(v, (int, float, str, bool)):
+                data[k] = v
+
+        return data

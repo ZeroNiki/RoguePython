@@ -5,6 +5,7 @@ class Weapon(Item):
     """
     Оружие повышает силу игрока при атаке и влияет на урон.
     """
+    item_type = "weapon"
 
     def __init__(self, name, damage, description="", strength_bonus=0):
         super().__init__(
@@ -34,3 +35,19 @@ class Weapon(Item):
             level.drop_item_near_player(old_weapon, player)
 
         return f"You equipped {self.name}."
+
+    def to_dict(self):
+        return {
+            "type": "weapon",
+            "name": self.name,
+            "damage": self.damage,
+            "strength_bonus": self.strength_bonus
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            name=data["name"],
+            damage=data["damage"],
+            strength_bonus=data.get("strength_bonus", 0)
+        )

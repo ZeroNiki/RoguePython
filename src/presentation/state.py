@@ -3,6 +3,7 @@ from dataLayer.save_manager import SaveManager
 from domain.entities.items.weapon import Weapon
 from domain.world.level_manager import LevelManager
 from domain.world.level_manager import LevelGenerator
+from domain.entities.items.item_factory import ItemFactory
 
 
 class GameState:
@@ -28,6 +29,7 @@ class GameState:
 
     def resume_game(self):
         save = self.save_manager.load_progress()
+
         if not save:
             return False
 
@@ -49,12 +51,15 @@ class GameState:
         player.strength = pdata["strength"]
         player.agility = pdata["agility"]
         player.treasure = pdata["treasure"]
-        # BUG: не тянется нужно преоброзовать обратно в классы
-        # player.inventory = pdata["inventory"]
+
+        player.current_weapon = None
+
+        for item_data in pdata.get("inventory", []):
+            item = ItemFactory.from_dict(item_data)
+            player.add_item(item)
 
         if pdata.get("weapon"):
-            weapon = Weapon(pdata["weapon"], damage=3)
-            player.add_item(weapon)
+            weapon = ItemFactory.from_dict(pdata["weapon"])
             player.equip_weapon(weapon)
 
         self.level_manager.get_current_level().place_player(player)

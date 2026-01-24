@@ -2,6 +2,8 @@ from domain.entities.item import Item
 
 
 class Elixir(Item):
+    item_type = "elixir"
+
     def __init__(self, name, stat, amount, duration):
         super().__init__(
             name=name,
@@ -23,6 +25,23 @@ class Elixir(Item):
         player.remove_item(self)
         return f"You drink {self.name}. Effect lasts {self.duration} turns."
 
+    def to_dict(self):
+        return {
+            "type": "elixir",
+            "name": self.name,
+            "stat": self.stat,
+            "amount": self.amount,
+            "duration": self.duration
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            data["name"],
+            data["stat"],
+            data["amount"],
+            data["duration"]
+        )
 
 class TemporaryEffect:
     def __init__(self, stat, amount, duration):

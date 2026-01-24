@@ -22,3 +22,19 @@ class Scroll(Item):
 
         player.remove_item(self)
         return f"You read {self.name}. {self.stat.capitalize()} permanently increased by {self.amount}!"
+
+    def to_dict(self):
+        return {
+            "type": "scroll",
+            "name": self.name,
+            "stat": self.stat,
+            "amount": self.amount
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            data["name"],
+            data["stat"],
+            data["amount"]
+        )
