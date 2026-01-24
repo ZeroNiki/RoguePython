@@ -22,11 +22,10 @@ class GameState:
         self.save_manager = SaveManager()
         self.leaderboard = LeaderboardManager()
 
-        starter_sword = Weapon("Rusty sword", damage=3)
+        starte_sword = Weapon("Rusty sword", damage=2, description="Rusty", strength_bonus=1)
 
         self.player = self.level_manager.player
-        self.player.add_item(starter_sword)
-        self.player.equip_weapon(starter_sword)
+        self.player.add_item(starte_sword)
 
     def resume_game(self):
         save = self.save_manager.load_progress()
