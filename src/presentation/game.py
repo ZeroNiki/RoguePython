@@ -1,3 +1,4 @@
+import math
 import curses
 from .base import BaseScreen
 from .controller import PlayerController
@@ -19,6 +20,8 @@ class GameScreen(BaseScreen):
 
         self._init_colors()
 
+        self.mode_3d = False
+
     def _init_colors(self):
         curses.start_color()
         curses.use_default_colors()
@@ -38,6 +41,18 @@ class GameScreen(BaseScreen):
         stdscr.addch(entity.y, entity.x, entity.char, color | curses.A_BOLD)
 
     def draw(self, stdscr):
+        stdscr.clear()
+        curses.curs_set(0)
+
+        if self.mode_3d:
+            self.draw_3d_view(stdscr)
+            self.draw_minimap(stdscr)
+        else:
+            self.draw_2d(stdscr)
+
+        stdscr.refresh()
+
+    def draw_2d(self, stdscr):
         """Рисует карту и игрока на экране.
 
         Args:
@@ -120,10 +135,73 @@ class GameScreen(BaseScreen):
         Args:
             key (int): код клавиши.
         """
+        if key in [ord("v"), ord("V")]:
+            self.mode_3d = not self.mode_3d
+            return
+
         if key in [27, ord("p"), ord("P")]:
             from .menu import PauseMenuScreen
 
             self.manager.screen = PauseMenuScreen(self.manager, game=self)
             return
 
-        self.controller.handle_input(key)
+        self.controller.handle_input(key, mode_3d=self.mode_3d)
+
+
+    def draw_3d_view(self, stdscr):
+        level = self.game.level_manager.get_current_level()
+        angle = self.controller.player_angle
+        px, py = self.game.player.x + 0.5, self.game.player.y + 0.5
+        width, height = stdscr.getmaxyx()
+        fov = math.pi / 3
+
+        height, width = stdscr.getmaxyx()
+        for col in range(width):
+            ray_angle = angle - fov/2 + (col / width) * fov
+            distance_to_wall = 0
+            hit_wall = False
+
+            eye_x = math.cos(ray_angle)
+            eye_y = math.sin(ray_angle)
+
+            while not hit_wall and distance_to_wall < 20:
+                distance_to_wall += 0.1
+                test_x = int(px + eye_x * distance_to_wall)
+                test_y = int(py + eye_y * distance_to_wall)
+
+                if test_x < 0 or test_x >= level.width or test_y < 0 or test_y >= level.height:
+                    hit_wall = True
+                    distance_to_wall = 20
+                elif level.tiles[test_y][test_x] == level.WALL:
+                    hit_wall = True
+
+            ceiling = int((height / 2.0) - height / distance_to_wall)
+            floor = height - ceiling
+
+            ceiling = max(0, min(height-1, ceiling))
+            floor = max(0, min(height-1, floor))
+
+            shade = "█" if distance_to_wall <= 5 else "▓" if distance_to_wall <= 10 else "▒" if distance_to_wall <= 15 else "░"
+
+            for y in range(height):
+                if y < ceiling:
+                    char = " "
+                elif y <= floor:
+                    char = shade
+                else:
+                    char = "."
+                try:
+                    stdscr.addch(y, col, char)
+                except curses.error:
+                    pass
+
+    def draw_minimap(self, stdscr):
+        level = self.game.level_manager.get_current_level()
+        start_x = 2
+        start_y = 2
+        for y in range(level.height):
+            for x in range(level.width):
+                char = level.tiles[y][x]
+                if (x, y) == (self.game.player.x, self.game.player.y):
+                    char = "@"
+                stdscr.addch(start_y + y, start_x + x, char)
