@@ -70,6 +70,20 @@ class PlayerController:
                 player = self.game.player
                 self.choose_item_from_inventory(player, "food")
         else:
+            #: WARNING: REPEAT CODE
+            if key == ord("i"):
+                self.game.god_mode = not getattr(self.game, "god_mode", False)
+                self.manager.message(f"God mode: {self.game.god_mode}")
+                return
+            elif key == ord("b") and self.DEBUG:
+                level.enimies.clear()
+                self.manager.message("All enemies killed")
+                return
+            elif key == ord("n") and self.DEBUG:
+                self.game.level_manager.go_down()
+                self.manager.message("Cheat: moved down a floor")
+                return
+
             if key in [ord("w"), ord("W")]:
                 self.move_forward()
             elif key in [ord("s"), ord("S")]:
@@ -78,6 +92,23 @@ class PlayerController:
                 self.player_angle -= 0.2
             elif key in [ord("d"), ord("D")]:
                 self.player_angle += 0.2
+
+            #: WARNING: REPEAT CODE
+            elif key in (ord("h"), ord("H")):
+                self.choose_item_from_inventory(player, "weapon", allow_none=True)
+
+            elif key in (ord("j"), ord("J")):
+                self.choose_item_from_inventory(player, "food")
+
+            elif key in (ord("k"), ord("K")):
+                self.choose_item_from_inventory(player, "elixir")
+
+            elif key in (ord("e"), ord("E")):
+                self.choose_item_from_inventory(player, "scroll")
+
+            elif key in (ord("f"), ord("F")):
+                player = self.game.player
+                self.choose_item_from_inventory(player, "food")
 
         self.move_player(dx, dy)
 

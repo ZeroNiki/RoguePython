@@ -43,25 +43,23 @@ class GameScreen(BaseScreen):
     def draw(self, stdscr):
         stdscr.clear()
         curses.curs_set(0)
+        level = self.game.level_manager.get_current_level()
+        player = self.game.player
 
         if self.mode_3d:
             self.draw_3d_view(stdscr)
-            self.draw_minimap(stdscr)
+            self.draw_2d(stdscr, level, player)
         else:
-            self.draw_2d(stdscr)
+            self.draw_2d(stdscr, level, player)
 
         stdscr.refresh()
 
-    def draw_2d(self, stdscr):
+    def draw_2d(self, stdscr, level, player):
         """Рисует карту и игрока на экране.
 
         Args:
             stdscr (curses.window): основное окно curses.
         """
-        stdscr.clear()
-        curses.curs_set(0)
-        level = self.game.level_manager.get_current_level()
-        player = self.game.player
         level.compute_fov(player.x, player.y, radius=5)
 
         map_w = level.width
@@ -121,8 +119,6 @@ class GameScreen(BaseScreen):
             stdscr.addstr(inv_y + i + 1, hud_start_x, f"{i+1}. {item.name}")
 
         legend_y = level.height + 1
-        stdscr.addstr(legend_y, 0, "Legend: @=Player, E=Exit, <=Up, >=Down, #:Wall, .=Floor, Colors=Enemies/Items")
-
         if self.game.level_manager.current_floor == 21:
             stdscr.addstr(legend_y + 2, 0, "Reach 'E' to finish the dungeon!", curses.A_BOLD)
 
