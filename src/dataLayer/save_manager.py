@@ -11,20 +11,22 @@ class SaveManager:
     def __init__(self) -> None:
         self.path = Path(__file__).parent / "data" / "save.json"
 
-    def save_progress(self, floor, player, level_seeds):
+    def save_progress(self, game_state):
+        lm = game_state.level_manager
         data = {
-            "floor": floor,
-            "seed": level_seeds,
-            "player": {
-                "hp": player.stats.hp,
-                "max_hp": player.stats.max_hp,
-                "strength": player.strength,
-                "agility": player.agility,
-                "treasure": player.treasure,
-                "weapon": player.current_weapon.to_dict() if player.current_weapon else None,
-                "inventory": [item.to_dict() for item in player.inventory],
-            },
+            "floor": lm.current_floor,
+            "seed": lm.level_seeds,
+            "player": game_state.player.to_dict(),
+            "levels": {}
         }
+
+        for floor, level in lm.levels.items():
+            data["levels"][str(floor)] = {
+                "items": [i.to_dict() for i in level.items],
+                "enemies": [e.to_dict() for e in level.enimies],
+                "stairs_up": list(level.stairs_up),
+                "stairs_down": list(level.stairs_down),
+            }
 
         with self.path.open("w", encoding="utf-8") as f:
             json.dump(data, f, indent=4, ensure_ascii=False)

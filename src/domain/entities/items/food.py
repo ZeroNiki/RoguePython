@@ -23,12 +23,14 @@ class Food(Item):
         return {
             "type": "food",
             "name": self.name,
-            "heal_amount": self.heal_amount
+            "heal_amount": self.heal_amount,
+            "x": getattr(self, "x", None),
+            "y": getattr(self, "y", None),
         }
 
     @classmethod
     def from_dict(cls, data):
-        return cls(
-            name=data["name"],
-            heal_amount=data["heal_amount"]
-        )
+        item = cls(data["name"], data["heal_amount"])
+        item.x = data.get("x")
+        item.y = data.get("y")
+        return item

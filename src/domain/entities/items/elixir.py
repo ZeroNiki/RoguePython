@@ -31,17 +31,22 @@ class Elixir(Item):
             "name": self.name,
             "stat": self.stat,
             "amount": self.amount,
-            "duration": self.duration
+            "duration": self.duration,
+            "x": getattr(self, "x", None),
+            "y": getattr(self, "y", None),
         }
 
     @classmethod
     def from_dict(cls, data):
-        return cls(
+        item = cls(
             data["name"],
             data["stat"],
             data["amount"],
             data["duration"]
         )
+        item.x = data.get("x")
+        item.y = data.get("y")
+        return item
 
 class TemporaryEffect:
     def __init__(self, stat, amount, duration):

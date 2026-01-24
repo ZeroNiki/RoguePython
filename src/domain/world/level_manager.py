@@ -92,14 +92,10 @@ class LevelManager:
 
         self.player.hp_lost_on_level = 0
         self.player.enemies_killed_on_level = 0
-        self.player.turns_on_level = 0
+        self.player.turn_on_level = 0
 
         if self.current_floor >= self.MAX_FLOOR:
             return self.get_current_level()
-
-        self.save_manager.save_progress(
-            floor=self.current_floor, player=self.player, level_seeds=self.level_seeds
-        )
 
         self.current_floor += 1
         self.generate_if_not_exists(self.current_floor)
@@ -142,7 +138,6 @@ class LevelManager:
             level.entities.append(self.player)
 
         return level
-
 
 class LevelGenerator:
     """

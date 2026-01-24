@@ -59,6 +59,8 @@ class Item:
             "type": self.item_type,
             "class": self.__class__.__name__,
             "name": self.name,
+            "x": getattr(self, "x", None),
+            "y": getattr(self, "y", None),
         }
 
         for k, v in self.__dict__.items():

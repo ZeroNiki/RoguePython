@@ -16,3 +16,11 @@ class Enemy(Actor):
         self.agility = 5
         self.treasure_value = 0
         super().__init__(x, y, char, name, stats, color)
+
+    def to_dict(self):
+        return {
+            "type": self.type.name,
+            "x": self.x,
+            "y": self.y,
+            "hp": self.stats.hp,
+        }

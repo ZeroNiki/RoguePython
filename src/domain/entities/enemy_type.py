@@ -28,6 +28,7 @@ class EnemyType:
             x=x, y=y, name=cls.name, color=cls.color, char=cls.char, stats=stats
         )
 
+        enemy.type = cls
         enemy.treasure_value = getattr(cls, "treasure", 0)
         enemy.strength = cls.strength
         enemy.agility = cls.agility

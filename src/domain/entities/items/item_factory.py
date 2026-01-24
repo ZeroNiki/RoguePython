@@ -12,11 +12,24 @@ ITEM_CLASSES = {
 
 class ItemFactory:
     @staticmethod
-    def from_dict(data: dict):
-        item_type = data["type"]
-        cls = ITEM_CLASSES.get(item_type)
+    def from_dict(data):
+        t = data["type"]
+        x = data.get("x")
+        y = data.get("y")
 
-        if not cls:
-            raise ValueError(f"Unknown item type: {item_type}")
+        if t == "food":
+            item = Food(data["name"], data["heal_amount"])
+        elif t == "elixir":
+            item = Elixir(data["name"], data["stat"], data["amount"], data["duration"])
+        elif t == "weapon":
+            item = Weapon(data["name"], data["damage"], strength_bonus=data.get("strength_bonus", 0))
+        elif t == "scroll":
+            item = Scroll(data["name"], data["stat"], data["amount"])
+        else:
+            raise ValueError(f"Unknown item type: {t}")
 
-        return cls.from_dict(data)
+        if x is not None and y is not None:
+            item.x = x
+            item.y = y
+
+        return item

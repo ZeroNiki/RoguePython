@@ -175,7 +175,7 @@ class PlayerController:
 
         #: переход вниз
         if (player.x, player.y) == level.stairs_down:
-            self.game.level_manager.go_down()
+            self.game.go_down_and_save()
 
         #: переход вверх
         elif (player.x, player.y) == level.stairs_up:

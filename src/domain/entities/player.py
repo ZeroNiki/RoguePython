@@ -170,3 +170,51 @@ class Player(Actor):
 
         self.remove_item(item)
         return True
+
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "hp": self.stats.hp,
+            "max_hp": self.stats.max_hp,
+            "strength": self.strength,
+            "agility": self.agility,
+            "treasure": self.treasure,
+            "weapon": self.current_weapon.to_dict() if self.current_weapon else None,
+            "inventory": [item.to_dict() for item in self.inventory],
+            "effects": [
+                {
+                    "stat": e.stat,
+                    "amount": e.amount,
+                    "duration": e.duration,
+                }
+                for e in getattr(self, "effects", [])
+            ],
+        }
+
+    def from_dict(self, data):
+        self.name = data.get("name", self.name)
+        self.stats.hp = data["hp"]
+        self.stats.max_hp = data["max_hp"]
+        self.strength = data["strength"]
+        self.agility = data["agility"]
+        self.treasure = data["treasure"]
+
+        self.inventory.clear()
+
+        from domain.entities.items.item_factory import ItemFactory
+
+        for item_data in data.get("inventory", []):
+            self.inventory.append(ItemFactory.from_dict(item_data))
+
+        if data.get("weapon"):
+            weapon = ItemFactory.from_dict(data["weapon"])
+            self.current_weapon = weapon
+
+        # эффекты
+        self.effects = []
+        from domain.entities.items.elixir import TemporaryEffect
+
+        for e in data.get("effects", []):
+            self.effects.append(
+                TemporaryEffect(e["stat"], e["amount"], e["duration"])
+            )

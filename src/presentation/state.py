@@ -4,6 +4,7 @@ from domain.entities.items.weapon import Weapon
 from domain.world.level_manager import LevelManager
 from domain.world.level_manager import LevelGenerator
 from domain.entities.items.item_factory import ItemFactory
+from domain.entities.enemies.enemy_factory import EnemyFactory
 
 
 class GameState:
@@ -29,19 +30,33 @@ class GameState:
 
     def resume_game(self):
         save = self.save_manager.load_progress()
-
         if not save:
             return False
 
+        floor = save["floor"]
+
         self.level_manager = LevelManager(
-            generator=LevelGenerator(), start_floor=save["floor"]
+            generator=LevelGenerator(),
+            start_floor=floor
         )
 
-        self.level_manager.level_seeds = {int(k): v for k, v in save["seed"].items()}
+        self.level_manager.level_seeds = {
+            int(k): v for k, v in save["seed"].items()
+        }
 
-        self.level_manager.current_floor = save["floor"]
+        self.level_manager.current_floor = floor
+        self.level_manager.generate_if_not_exists(floor)
 
-        self.level_manager.generate_if_not_exists(save["floor"])
+        level = self.level_manager.get_current_level()
+        level_data = save["levels"][str(floor)]
+
+        for item_data in level_data["items"]:
+            level.items.append(ItemFactory.from_dict(item_data))
+
+        for enemy_data in level_data["enemies"]:
+            level.enimies.append(
+                EnemyFactory.from_dict(enemy_data)
+            )
 
         player = self.level_manager.player
         pdata = save["player"]
@@ -52,17 +67,17 @@ class GameState:
         player.agility = pdata["agility"]
         player.treasure = pdata["treasure"]
 
+        player.inventory.clear()
         player.current_weapon = None
 
         for item_data in pdata.get("inventory", []):
-            item = ItemFactory.from_dict(item_data)
-            player.add_item(item)
+            player.add_item(ItemFactory.from_dict(item_data))
 
         if pdata.get("weapon"):
             weapon = ItemFactory.from_dict(pdata["weapon"])
             player.equip_weapon(weapon)
 
-        self.level_manager.get_current_level().place_player(player)
+        level.place_player(player)
 
         self.player = player
         return True
@@ -75,3 +90,7 @@ class GameState:
             treasure=player.treasure,
             completed=getattr(player, "completed", False),
         )
+
+    def go_down_and_save(self):
+        self.level_manager.go_down()
+        self.save_manager.save_progress(self)

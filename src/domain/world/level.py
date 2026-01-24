@@ -512,3 +512,11 @@ class Level:
                 if self.can_see(px, py, x, y):
                     self.visible[y][x] = True
                     self.explored[y][x] = True
+
+    def to_dict(self):
+        return {
+            "floor": self.floor_index,
+            "tiles": self.tiles,
+            "enemies": [e.to_dict() for e in self.enimies],
+            "items": [i.to_dict() for i in self.items],
+        }

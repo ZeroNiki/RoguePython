@@ -41,13 +41,18 @@ class Weapon(Item):
             "type": "weapon",
             "name": self.name,
             "damage": self.damage,
-            "strength_bonus": self.strength_bonus
+            "strength_bonus": self.strength_bonus,
+            "x": getattr(self, "x", None),
+            "y": getattr(self, "y", None),
         }
 
     @classmethod
     def from_dict(cls, data):
-        return cls(
+        item = cls(
             name=data["name"],
             damage=data["damage"],
             strength_bonus=data.get("strength_bonus", 0)
         )
+        item.x = data.get("x")
+        item.y = data.get("y")
+        return item

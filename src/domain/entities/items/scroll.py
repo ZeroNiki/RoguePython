@@ -28,13 +28,14 @@ class Scroll(Item):
             "type": "scroll",
             "name": self.name,
             "stat": self.stat,
-            "amount": self.amount
+            "amount": self.amount,
+            "x": getattr(self, "x", None),
+            "y": getattr(self, "y", None),
         }
 
     @classmethod
     def from_dict(cls, data):
-        return cls(
-            data["name"],
-            data["stat"],
-            data["amount"]
-        )
+        item = cls(data["name"], data["stat"], data["amount"])
+        item.x = data.get("x")
+        item.y = data.get("y")
+        return item
