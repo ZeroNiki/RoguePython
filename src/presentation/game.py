@@ -190,14 +190,3 @@ class GameScreen(BaseScreen):
                     stdscr.addch(y, col, char)
                 except curses.error:
                     pass
-
-    def draw_minimap(self, stdscr):
-        level = self.game.level_manager.get_current_level()
-        start_x = 2
-        start_y = 2
-        for y in range(level.height):
-            for x in range(level.width):
-                char = level.tiles[y][x]
-                if (x, y) == (self.game.player.x, self.game.player.y):
-                    char = "@"
-                stdscr.addch(start_y + y, start_x + x, char)
