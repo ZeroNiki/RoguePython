@@ -174,8 +174,15 @@ class PlayerController:
         player.y = new_y
 
         #: переход вниз
-        if (player.x, player.y) == level.stairs_down:
-            self.game.go_down_and_save()
+        if level.stairs_down and (player.x, player.y) == level.stairs_down:
+            self.try_go_down()
+        elif level.tiles[player.y][player.x] == "E":
+            self.manager.message("You completed the dungeon! Congratulations!")
+            self.game.player.completed = True
+            self.game.save_attempt_on_exit()
+            from .menu import MenuScreen
+            self.manager.screen = MenuScreen(self.manager)
+
 
         #: переход вверх
         elif (player.x, player.y) == level.stairs_up:
@@ -202,16 +209,20 @@ class PlayerController:
         if not enemy.stats.is_alive():
             level = self.game.level_manager.get_current_level()
             level.kill_enemy(enemy)
-            messages.append(
-                f"{enemy.name} is defeated! You gained {enemy.treasure_value} treasure."
-            )
+            messages.append(f"{enemy.name} is defeated! You gained {enemy.treasure_value} treasure.")
 
         #: Проверка, умер ли игрок
         if not player.stats.is_alive():
             self.manager.message("You have died! Game over.")
-            self.game.save_attempt_on_exit()
+
+            if self.game.player:
+                self.game.save_attempt_on_exit()
+
             self.player_dead = True
-            setattr(self, "player_dead", True)
+
+            # Завершаем игру и возвращаем в меню
+            from .menu import MenuScreen
+            self.manager.screen = MenuScreen(self.manager)
 
         return messages
 
@@ -250,7 +261,7 @@ class PlayerController:
         if (self.game.player.x, self.game.player.y) == level.stairs_down:
             new_level = self.game.level_manager.go_down()
             self.move_player_to(new_level.stairs_up)
-            new_level.reset_visibility()
+            new_level.reset_visability()
 
         if self.game.level_manager.current_floor >= self.game.level_manager.MAX_FLOOR:
             self.manager.message("You completed the dungeon!")

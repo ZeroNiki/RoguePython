@@ -335,18 +335,28 @@ class Level:
             [False for _ in range(self.width)] for _ in range(self.height)
         ]
 
-    def place_stairs(self):
+    def place_stairs(self, max_floor=21):
+        if not self.rooms:
+            return
+
         first_room = self.rooms[0]
         last_room = self.rooms[-1]
 
         self.stairs_up = self.center(first_room)
-        self.stairs_down = self.center(last_room)
-
         ux, uy = self.stairs_up
-        dx, dy = self.stairs_down
-
         self.tiles[uy][ux] = "<"
-        self.tiles[dy][dx] = ">"
+
+        if getattr(self, "floor_index", 1) < max_floor:
+            self.stairs_down = self.center(last_room)
+            dx, dy = self.stairs_down
+            if (dx, dy) == (ux, uy):
+                dy = min(dy + 1, self.height - 1)
+            self.stairs_down = (dx, dy)
+            self.tiles[dy][dx] = ">"
+        else:
+            self.stairs_down = None
+            ex, ey = self.center(last_room)
+            self.tiles[ey][ex] = "E"
 
     def update_enemies(self, game_state=None):
         """
