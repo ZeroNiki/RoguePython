@@ -2,6 +2,11 @@ from domain.entities.item import Item
 
 
 class Food(Item):
+    """
+    Класс элексира
+
+    :param string item_type: тип для дольнейшего сохранения
+    """
     item_type = "food"
 
     def __init__(self, name, heal_amount, description=""):

@@ -15,6 +15,8 @@
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="dataLayer package" href="dataLayer.html" />
+    <link rel="prev" title="dataLayer" href="modules.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -116,17 +118,29 @@ allow_none: bool - разрешить отмену выбора (0)</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_3d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Основной метод упровление.</p>
+<p>:param : param char key: Нажимаемая клавиша берется из GameScreen класса
+:param : param bool mode_3d: Для переключения инпута из 2д в 3д</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.move_backward">
 <span class="sig-name descname"><span class="pre">move_backward</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.move_backward" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Перемещает игрока назад относительно текущего угла обзора.</p>
+<p>Вектор движения является противоположным вектору движения вперёд.
+Это достигается инвертированием знаков вычисленных смещений.</p>
+<p>Используется при нажатии клавиши движения назад.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.move_forward">
 <span class="sig-name descname"><span class="pre">move_forward</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.move_forward" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Перемещает игрока вперёд относительно текущего угла обзора.</p>
+<p>Направление движения вычисляется на основе угла поворота игрока
+с использованием тригонометрических функций. Смещение округляется
+до целых значений, так как перемещение происходит по клеточной карте.</p>
+<p>Используется при нажатии клавиши движения вперёд.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.move_player">
@@ -160,15 +174,7 @@ allow_none: bool - разрешить отмену выбора (0)</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.game.GameScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Отрисовка экрана
-:type stdscr: 
-:param stdscr: Основной экран</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="presentation.game.GameScreen.draw_2d">
-<span class="sig-name descname"><span class="pre">draw_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.draw_2d" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Рисует карту и игрока на экране.</p>
+<dd><p>Основной метод отрисовки из BaseScreen</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>stdscr</strong> (<em>curses.window</em>) – основное окно curses.</p>
@@ -177,14 +183,55 @@ allow_none: bool - разрешить отмену выбора (0)</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="presentation.game.GameScreen.draw_2d">
+<span class="sig-name descname"><span class="pre">draw_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.draw_2d" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует карту и игрока на экране.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stdscr</strong> (<em>curses.window</em>) – основное окно curses.</p></li>
+<li><p><strong>level</strong> – текущий уровень из LevelManager</p></li>
+<li><p><strong>player</strong> – игрок</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="presentation.game.GameScreen.draw_3d_view">
 <span class="sig-name descname"><span class="pre">draw_3d_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.draw_3d_view" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Отрисовывает псевдо-3D вид уровня с помощью raycasting.</p>
+<p>Метод реализует простой алгоритм трассировки лучей:
+для каждого столбца экрана испускается луч в пределах поля зрения (FOV),
+который движется вперёд до столкновения со стеной или достижения
+максимальной дистанции.</p>
+<p>Расстояние до стены используется для вычисления высоты вертикального
+среза стены и выбора символа затенения, создающего эффект глубины.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stdscr</strong> (<em>curses.window</em>) – Окно curses, в которое выполняется отрисовка.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Примечание</p>
+<p>Алгоритм работает в клеточном пространстве, поэтому позиция игрока
+смещается на 0.5 для попадания в центр тайла.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Предупреждение</p>
+<p>Метод является вычислительно затратным и не оптимизирован для
+больших разрешений терминала.</p>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.game.GameScreen.draw_entity">
 <span class="sig-name descname"><span class="pre">draw_entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.draw_entity" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Отрисовка игрока или врага</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.game.GameScreen.handle_input">
@@ -293,6 +340,7 @@ running: Состояния запуска окна</p>
 <dt class="sig sig-object py" id="presentation.menu.PauseMenuScreen">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.menu.</span></span><span class="sig-name descname"><span class="pre">PauseMenuScreen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manager</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">game</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.PauseMenuScreen" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="#presentation.base.BaseScreen" title="presentation.base.BaseScreen"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseScreen</span></code></a></p>
+<p>То же самое что и MenuScreen но для самой игры</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.PauseMenuScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.PauseMenuScreen.draw" title="Ссылка на это определение">¶</a></dt>
@@ -317,7 +365,8 @@ running: Состояния запуска окна</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="presentation.present.main">
 <span class="sig-prename descclassname"><span class="pre">presentation.present.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.present.main" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Тут идет запуск и первая иницилизация. Это начало твоего конца. Готов ли ты рескнуть воин погружаясь в этот говнокод?</p>
+</dd></dl>
 
 </section>
 <section id="module-presentation.state">
@@ -327,11 +376,6 @@ running: Состояния запуска окна</p>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.state.</span></span><span class="sig-name descname"><span class="pre">GameState</span></span><a class="headerlink" href="#presentation.state.GameState" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Класс состояния игры.</p>
-<dl class="simple">
-<dt>Атрибуты:</dt><dd><p>dungeon (Dungeon): подземелье с уровнями.
-player (Player): игрок.</p>
-</dd>
-</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.state.GameState.go_down_and_save">
 <span class="sig-name descname"><span class="pre">go_down_and_save</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#presentation.state.GameState.go_down_and_save" title="Ссылка на это определение">¶</a></dt>
@@ -381,11 +425,28 @@ player (Player): игрок.</p>
     </div>
 </search>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">dataLayer</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dataLayer.html">dataLayer package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="items.html">items package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entities.html">entities package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enemies.html">enemies package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI.html">AI package</a></li>
+</ul>
+</li>
+</ul>
 
 <div class="relations">
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">dataLayer</a><ul>
+      <li>Previous: <a href="modules.html" title="предыдущая глава">dataLayer</a></li>
+      <li>Next: <a href="dataLayer.html" title="следующая глава">dataLayer package</a></li>
+  </ul></li>
   </ul></li>
 </ul>
 </div>

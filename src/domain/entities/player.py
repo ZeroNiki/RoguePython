@@ -13,6 +13,14 @@ class Player(Actor):
 
         :param int x: стартовая координата X
         :param int y: стартовая координата Y
+        :param Stats stats: базовая стата для игрока hp attack defense и тд
+        :param int strength: сила
+        :param int agility: ловкость
+        :param int max_hp: максимальное hp (в зависимости от эффекта будет увеличиватся)
+        :param int hp_lost_on_level: ДЛЯ БАЛАНСА, сколько потерял hp на уровне
+        :param int enemies_killed_on_level: ДЛЯ БАЛАНСА, сколько убил на уровне
+        :param list effects: Список эффектов от элексира
+        :param bool completed: Прошел или нет
         """
         stats = Stats(hp=50, attack=5, defense=2)
         super().__init__(x, y, "@", "Player", stats, "WHITE")

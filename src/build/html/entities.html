@@ -15,6 +15,8 @@
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="entities.enemies package" href="entities.enemies.html" />
+    <link rel="prev" title="items package" href="items.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -199,13 +201,17 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.item_factory">entities.items.item_factory module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.item_factory.ITEM_CLASSES"><code class="docutils literal notranslate"><span class="pre">ITEM_CLASSES</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.item_factory.ItemFactory"><code class="docutils literal notranslate"><span class="pre">ItemFactory</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.item_factory.ItemFactory.from_dict"><code class="docutils literal notranslate"><span class="pre">ItemFactory.from_dict()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.registry">entities.items.registry module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.registry">entities.items.registry module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.registry.ITEM_TYPES"><code class="docutils literal notranslate"><span class="pre">ITEM_TYPES</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.scroll">entities.items.scroll module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.scroll.Scroll"><code class="docutils literal notranslate"><span class="pre">Scroll</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.scroll.Scroll.from_dict"><code class="docutils literal notranslate"><span class="pre">Scroll.from_dict()</span></code></a></li>
@@ -276,7 +282,7 @@
 <dt class="sig sig-object py" id="entities.enemy.Enemy">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemy.</span></span><span class="sig-name descname"><span class="pre">Enemy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stats</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'YELLOW'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemy.Enemy" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="#entities.actor.Actor" title="entities.actor.Actor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Actor</span></code></a></p>
-<p>Класс врага.</p>
+<p>Класс врага наследуемый от Actor. Прописывается базовое поведения для врагов.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.enemy.Enemy.to_dict">
 <span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemy.Enemy.to_dict" title="Ссылка на это определение">¶</a></dt>
@@ -291,8 +297,7 @@
 <dt class="sig sig-object py" id="entities.enemy_type.EnemyType">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemy_type.</span></span><span class="sig-name descname"><span class="pre">EnemyType</span></span><a class="headerlink" href="#entities.enemy_type.EnemyType" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Шаблон врага
-Используется генератором уровней.</p>
+<p>Шаблон врага. Используется генератором уровней. Прописываются базовые характеристики и используется при spawn</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="entities.enemy_type.EnemyType.agility">
 <span class="sig-name descname"><span class="pre">agility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.agility" title="Ссылка на это определение">¶</a></dt>
@@ -712,11 +717,28 @@ name (str): имя сущности.</p>
     </div>
 </search>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">dataLayer</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dataLayer.html">dataLayer package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presentation.html">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="items.html">items package</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">entities package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enemies.html">enemies package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI.html">AI package</a></li>
+</ul>
+</li>
+</ul>
 
 <div class="relations">
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">dataLayer</a><ul>
+      <li>Previous: <a href="items.html" title="предыдущая глава">items package</a></li>
+      <li>Next: <a href="entities.enemies.html" title="следующая глава">entities.enemies package</a></li>
+  </ul></li>
   </ul></li>
 </ul>
 </div>

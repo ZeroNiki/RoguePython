@@ -26,6 +26,13 @@ class PlayerController:
         self.player_angle = 0.0
 
     def handle_input(self, key, mode_3d=False):
+        """
+        Основной метод упровление.
+
+        Args:
+            :param char key: Нажимаемая клавиша берется из GameScreen класса
+            :param bool mode_3d: Для переключения инпута из 2д в 3д
+        """
         player = self.game.player
         level = self.game.level_manager.get_current_level()
 
@@ -294,11 +301,28 @@ class PlayerController:
         player.x, player.y = pos
 
     def move_forward(self):
+        """
+        Перемещает игрока вперёд относительно текущего угла обзора.
+
+        Направление движения вычисляется на основе угла поворота игрока
+        с использованием тригонометрических функций. Смещение округляется
+        до целых значений, так как перемещение происходит по клеточной карте.
+
+        Используется при нажатии клавиши движения вперёд.
+        """
         dx = round(math.cos(self.player_angle))
         dy = round(math.sin(self.player_angle))
         self.move_player(dx, dy)
 
     def move_backward(self):
+        """
+        Перемещает игрока назад относительно текущего угла обзора.
+
+        Вектор движения является противоположным вектору движения вперёд.
+        Это достигается инвертированием знаков вычисленных смещений.
+
+        Используется при нажатии клавиши движения назад.
+        """
         dx = -round(math.cos(self.player_angle))
         dy = -round(math.sin(self.player_angle))
         self.move_player(dx, dy)

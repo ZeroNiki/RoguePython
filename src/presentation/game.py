@@ -35,12 +35,19 @@ class GameScreen(BaseScreen):
             pair_id += 1
 
     def draw_entity(self, stdscr, entity):
+        """Отрисовка игрока или врага"""
         color_name = getattr(entity, "color", "WHITE")
         color = self.color_pairs.get(color_name, curses.A_NORMAL)
 
         stdscr.addch(entity.y, entity.x, entity.char, color | curses.A_BOLD)
 
     def draw(self, stdscr):
+        """
+        Основной метод отрисовки из BaseScreen
+
+        Args:
+            stdscr (curses.window): основное окно curses.
+        """
         stdscr.clear()
         curses.curs_set(0)
         level = self.game.level_manager.get_current_level()
@@ -59,6 +66,8 @@ class GameScreen(BaseScreen):
 
         Args:
             stdscr (curses.window): основное окно curses.
+            level: текущий уровень из LevelManager
+            player: игрок
         """
         level.compute_fov(player.x, player.y, radius=5)
 
@@ -145,41 +154,81 @@ class GameScreen(BaseScreen):
         self.controller.handle_input(key, mode_3d=self.mode_3d)
 
 
-    def draw_3d_view(self, stdscr):
+    def draw_3d_view(self, stdscr) -> None:
+        """
+        Отрисовывает псевдо-3D вид уровня с помощью raycasting.
+
+        Метод реализует простой алгоритм трассировки лучей:
+        для каждого столбца экрана испускается луч в пределах поля зрения (FOV),
+        который движется вперёд до столкновения со стеной или достижения
+        максимальной дистанции.
+
+        Расстояние до стены используется для вычисления высоты вертикального
+        среза стены и выбора символа затенения, создающего эффект глубины.
+
+        Args:
+            stdscr (curses.window): Окно curses, в которое выполняется отрисовка.
+
+        .. note::
+           Алгоритм работает в клеточном пространстве, поэтому позиция игрока
+           смещается на 0.5 для попадания в центр тайла.
+
+        .. warning::
+           Метод является вычислительно затратным и не оптимизирован для
+           больших разрешений терминала.
+        """
         level = self.game.level_manager.get_current_level()
         angle = self.controller.player_angle
+
+        #: Позиция игрока в центре клетки
         px, py = self.game.player.x + 0.5, self.game.player.y + 0.5
-        width, height = stdscr.getmaxyx()
-        fov = math.pi / 3
 
         height, width = stdscr.getmaxyx()
+        fov = math.pi / 3
+
         for col in range(width):
-            ray_angle = angle - fov/2 + (col / width) * fov
-            distance_to_wall = 0
+            #: Угол текущего луча в пределах поля зрения
+            ray_angle = angle - fov / 2 + (col / width) * fov
+
+            distance_to_wall = 0.0
             hit_wall = False
 
+            #: Направление луча
             eye_x = math.cos(ray_angle)
             eye_y = math.sin(ray_angle)
 
+            #: Движение луча вперёд до столкновения
             while not hit_wall and distance_to_wall < 20:
                 distance_to_wall += 0.1
                 test_x = int(px + eye_x * distance_to_wall)
                 test_y = int(py + eye_y * distance_to_wall)
 
-                if test_x < 0 or test_x >= level.width or test_y < 0 or test_y >= level.height:
+                #: Проверка выхода за границы уровня
+                if (
+                    test_x < 0 or test_x >= level.width
+                    or test_y < 0 or test_y >= level.height
+                ):
                     hit_wall = True
                     distance_to_wall = 20
                 elif level.tiles[test_y][test_x] == level.WALL:
                     hit_wall = True
 
+            #: Вычисление границ стены на экране
             ceiling = int((height / 2.0) - height / distance_to_wall)
             floor = height - ceiling
 
-            ceiling = max(0, min(height-1, ceiling))
-            floor = max(0, min(height-1, floor))
+            ceiling = max(0, min(height - 1, ceiling))
+            floor = max(0, min(height - 1, floor))
 
-            shade = "█" if distance_to_wall <= 5 else "▓" if distance_to_wall <= 10 else "▒" if distance_to_wall <= 15 else "░"
+            #: Затенение в зависимости от расстояния
+            shade = (
+                "█" if distance_to_wall <= 5 else
+                "▓" if distance_to_wall <= 10 else
+                "▒" if distance_to_wall <= 15 else
+                "░"
+            )
 
+            #: Вертикальная отрисовка столбца
             for y in range(height):
                 if y < ceiling:
                     char = " "

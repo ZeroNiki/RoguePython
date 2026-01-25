@@ -15,6 +15,8 @@
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="presentation package" href="presentation.html" />
+    <link rel="prev" title="dataLayer" href="modules.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -43,6 +45,13 @@
 <dt class="sig sig-object py" id="dataLayer.leaderboard.LeaderboardManager">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">dataLayer.leaderboard.</span></span><span class="sig-name descname"><span class="pre">LeaderboardManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dataLayer/data/leaderboard.json'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dataLayer.leaderboard.LeaderboardManager" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Работа с лидербордам</p>
+<dl class="simple">
+<dt>Поведение:</dt><dd><ul class="simple">
+<li><p>Если достигнут 21 уровень или после смерти сохраняет в leaderboard.json</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="dataLayer.leaderboard.LeaderboardManager.get_top_attempts">
 <span class="sig-name descname"><span class="pre">get_top_attempts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dataLayer.leaderboard.LeaderboardManager.get_top_attempts" title="Ссылка на это определение">¶</a></dt>
@@ -78,6 +87,13 @@
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">dataLayer.save_manager.</span></span><span class="sig-name descname"><span class="pre">SaveManager</span></span><a class="headerlink" href="#dataLayer.save_manager.SaveManager" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Отвечает за сохранение и загрузку прогресса игры.</p>
+<dl class="simple">
+<dt>Поведение:</dt><dd><ul class="simple">
+<li><p>Проверяет существует ли сохранение</p></li>
+<li><p>Сохраняет игру</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="dataLayer.save_manager.SaveManager.from_dict">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dataLayer.save_manager.SaveManager.from_dict" title="Ссылка на это определение">¶</a></dt>
@@ -86,9 +102,13 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="dataLayer.save_manager.SaveManager.has_save">
 <span class="sig-name descname"><span class="pre">has_save</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dataLayer.save_manager.SaveManager.has_save" title="Ссылка на это определение">¶</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+<dd><p>Проверка существует ли сохранение</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True, сохранение есть</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
 </dd>
 </dl>
 </dd></dl>
@@ -101,9 +121,13 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="dataLayer.save_manager.SaveManager.load_progress">
 <span class="sig-name descname"><span class="pre">load_progress</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dataLayer.save_manager.SaveManager.load_progress" title="Ссылка на это определение">¶</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code> | <code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+<dd><p>Если есть сохранение будет подгружается</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>json сохранение из save.json</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>save</p>
 </dd>
 </dl>
 </dd></dl>
@@ -111,7 +135,13 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="dataLayer.save_manager.SaveManager.save_progress">
 <span class="sig-name descname"><span class="pre">save_progress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">game_state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dataLayer.save_manager.SaveManager.save_progress" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Основной метод которы сохраняет текущий стейт (Игрок и тд) в save.json</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>game_state</strong> – State игры из GameState</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="dataLayer.save_manager.SaveManager.to_dict">
@@ -152,11 +182,28 @@
     </div>
 </search>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">dataLayer</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">dataLayer package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presentation.html">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="items.html">items package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entities.html">entities package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enemies.html">enemies package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI.html">AI package</a></li>
+</ul>
+</li>
+</ul>
 
 <div class="relations">
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">dataLayer</a><ul>
+      <li>Previous: <a href="modules.html" title="предыдущая глава">dataLayer</a></li>
+      <li>Next: <a href="presentation.html" title="следующая глава">presentation package</a></li>
+  </ul></li>
   </ul></li>
 </ul>
 </div>

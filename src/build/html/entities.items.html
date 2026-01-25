@@ -15,6 +15,8 @@
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="enemies package" href="enemies.html" />
+    <link rel="prev" title="entities.enemies.AI package" href="entities.enemies.AI.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -43,6 +45,12 @@
 <dt class="sig sig-object py" id="entities.items.elixir.Elixir">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.items.elixir.</span></span><span class="sig-name descname"><span class="pre">Elixir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.items.elixir.Elixir" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></p>
+<p>Класс элексира</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item_type</strong> (<em>string</em>) – тип для дольнейшего сохранения</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.items.elixir.Elixir.from_dict">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.items.elixir.Elixir.from_dict" title="Ссылка на это определение">¶</a></dt>
@@ -78,6 +86,14 @@
 <dt class="sig sig-object py" id="entities.items.elixir.TemporaryEffect">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.items.elixir.</span></span><span class="sig-name descname"><span class="pre">TemporaryEffect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.items.elixir.TemporaryEffect" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Класс для работы с эффектами</p>
+<dl class="simple">
+<dt>Поведение:</dt><dd><ul class="simple">
+<li><p>Применяет эффект</p></li>
+<li><p>Удаляет эффект</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.items.elixir.TemporaryEffect.apply">
 <span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.items.elixir.TemporaryEffect.apply" title="Ссылка на это определение">¶</a></dt>
@@ -97,6 +113,12 @@
 <dt class="sig sig-object py" id="entities.items.food.Food">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.items.food.</span></span><span class="sig-name descname"><span class="pre">Food</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">heal_amount</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.items.food.Food" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></p>
+<p>Класс элексира</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item_type</strong> (<em>string</em>) – тип для дольнейшего сохранения</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.items.food.Food.from_dict">
 <em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.items.food.Food.from_dict" title="Ссылка на это определение">¶</a></dt>
@@ -131,10 +153,17 @@
 </section>
 <section id="module-entities.items.item_factory">
 <span id="entities-items-item-factory-module"></span><h2>entities.items.item_factory module<a class="headerlink" href="#module-entities.items.item_factory" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="entities.items.item_factory.ITEM_CLASSES">
+<span class="sig-prename descclassname"><span class="pre">entities.items.item_factory.</span></span><span class="sig-name descname"><span class="pre">ITEM_CLASSES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'elixir':</span> <span class="pre">&lt;class</span> <span class="pre">'domain.entities.items.elixir.Elixir'&gt;,</span> <span class="pre">'food':</span> <span class="pre">&lt;class</span> <span class="pre">'domain.entities.items.food.Food'&gt;,</span> <span class="pre">'scroll':</span> <span class="pre">&lt;class</span> <span class="pre">'domain.entities.items.scroll.Scroll'&gt;,</span> <span class="pre">'weapon':</span> <span class="pre">&lt;class</span> <span class="pre">'domain.entities.items.weapon.Weapon'&gt;}</span></em><a class="headerlink" href="#entities.items.item_factory.ITEM_CLASSES" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Классы и их типы для экспорта из json</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="entities.items.item_factory.ItemFactory">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.items.item_factory.</span></span><span class="sig-name descname"><span class="pre">ItemFactory</span></span><a class="headerlink" href="#entities.items.item_factory.ItemFactory" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Класс для работы с экспортом из json</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.items.item_factory.ItemFactory.from_dict">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.items.item_factory.ItemFactory.from_dict" title="Ссылка на это определение">¶</a></dt>
@@ -145,6 +174,12 @@
 </section>
 <section id="module-entities.items.registry">
 <span id="entities-items-registry-module"></span><h2>entities.items.registry module<a class="headerlink" href="#module-entities.items.registry" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="entities.items.registry.ITEM_TYPES">
+<span class="sig-prename descclassname"><span class="pre">entities.items.registry.</span></span><span class="sig-name descname"><span class="pre">ITEM_TYPES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[{'cost':</span> <span class="pre">1,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">6},</span> <span class="pre">{'cost':</span> <span class="pre">2,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">3},</span> <span class="pre">{'cost':</span> <span class="pre">2,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">3},</span> <span class="pre">{'cost':</span> <span class="pre">3,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">3,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2},</span> <span class="pre">{'cost':</span> <span class="pre">3,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">2,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2},</span> <span class="pre">{'cost':</span> <span class="pre">4,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">4,</span> <span class="pre">'spawn_weight':</span> <span class="pre">1},</span> <span class="pre">{'cost':</span> <span class="pre">1,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">7,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2},</span> <span class="pre">{'cost':</span> <span class="pre">2,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">12,</span> <span class="pre">'min_floor':</span> <span class="pre">3,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2},</span> <span class="pre">{'cost':</span> <span class="pre">3,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">15,</span> <span class="pre">'min_floor':</span> <span class="pre">5,</span> <span class="pre">'spawn_weight':</span> <span class="pre">1},</span> <span class="pre">{'cost':</span> <span class="pre">1,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">10,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">3},</span> <span class="pre">{'cost':</span> <span class="pre">4,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">7,</span> <span class="pre">'spawn_weight':</span> <span class="pre">1},</span> <span class="pre">{'cost':</span> <span class="pre">2,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">14,</span> <span class="pre">'min_floor':</span> <span class="pre">2,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2}]</span></em><a class="headerlink" href="#entities.items.registry.ITEM_TYPES" title="Ссылка на это определение">¶</a></dt>
+<dd><p>здесь добавляем все предметы и используем в игре</p>
+</dd></dl>
+
 </section>
 <section id="module-entities.items.scroll">
 <span id="entities-items-scroll-module"></span><h2>entities.items.scroll module<a class="headerlink" href="#module-entities.items.scroll" title="Ссылка на этот заголовок">¶</a></h2>
@@ -282,11 +317,30 @@
     </div>
 </search>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">dataLayer</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dataLayer.html">dataLayer package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presentation.html">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="items.html">items package</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="entities.html">entities package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enemies.html">enemies package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI.html">AI package</a></li>
+</ul>
+</li>
+</ul>
 
 <div class="relations">
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">dataLayer</a><ul>
+  <li><a href="entities.html">entities package</a><ul>
+      <li>Previous: <a href="entities.enemies.AI.html" title="предыдущая глава">entities.enemies.AI package</a></li>
+      <li>Next: <a href="enemies.html" title="следующая глава">enemies package</a></li>
+  </ul></li>
+  </ul></li>
   </ul></li>
 </ul>
 </div>

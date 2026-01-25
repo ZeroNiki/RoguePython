@@ -4,8 +4,8 @@ dataLayer
 .. toctree::
    :maxdepth: 4
 
-   dataLayer
    presentation
+   dataLayer
    world
    items
    entities

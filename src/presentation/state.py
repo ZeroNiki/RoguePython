@@ -8,15 +8,17 @@ from domain.entities.enemies.enemy_factory import EnemyFactory
 
 
 class GameState:
-    """Класс состояния игры.
-
-    Атрибуты:
-        dungeon (Dungeon): подземелье с уровнями.
-        player (Player): игрок.
-    """
+    """Класс состояния игры."""
 
     def __init__(self):
-        """Инициализация нового состояния игры."""
+        """
+        Инициализация нового состояния игры.
+
+        :param LevelManager level_manager:
+        :param level_manager.player player:
+        :param SaveManager save_manager:
+        :param LeaderboardManager leaderboard:
+        """
         self.level_manager = LevelManager(generator=LevelGenerator(), start_floor=1)
         self.player = self.level_manager.player
         self.save_manager = SaveManager()
@@ -27,7 +29,6 @@ class GameState:
         #: INFO: for testing
         #starte_sword = Weapon("God sword", damage=100, description="Sword for god", strength_bonus=100, agility_bonus=100)
 
-        self.player = self.level_manager.player
         self.player.add_item(starte_sword)
 
     def resume_game(self):

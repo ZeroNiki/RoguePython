@@ -4,6 +4,13 @@ from datetime import datetime
 
 
 class LeaderboardManager:
+    """
+    Работа с лидербордам
+
+    Поведение:
+        - Если достигнут 21 уровень или после смерти сохраняет в leaderboard.json 
+    """
+
     def __init__(self, path="dataLayer/data/leaderboard.json"):
         self.path = Path(path)
         if not self.path.exists():

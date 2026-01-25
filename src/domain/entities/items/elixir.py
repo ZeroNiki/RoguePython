@@ -2,6 +2,11 @@ from domain.entities.item import Item
 
 
 class Elixir(Item):
+    """
+    Класс элексира
+
+    :param string item_type: тип для дольнейшего сохранения
+    """
     item_type = "elixir"
 
     def __init__(self, name, stat, amount, duration):
@@ -49,6 +54,14 @@ class Elixir(Item):
         return item
 
 class TemporaryEffect:
+    """
+    Класс для работы с эффектами
+
+    Поведение:
+        - Применяет эффект
+        - Удаляет эффект
+    """
+
     def __init__(self, stat, amount, duration):
         self.stat = stat  # "strength", "agility", "max_hp"
         self.amount = amount

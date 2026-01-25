@@ -3,6 +3,7 @@ from domain.entities.items.scroll import Scroll
 from domain.entities.items.food import Food
 from domain.entities.items.weapon import Weapon
 
+#: здесь добавляем все предметы и используем в игре
 ITEM_TYPES = [
     #: FOOD
     {

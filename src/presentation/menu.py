@@ -24,24 +24,20 @@ class MenuScreen(BaseScreen):
         stdscr.clear()
         curses.curs_set(0)
 
-        """Берем максимум"""
         h, w = stdscr.getmaxyx()
 
-        """Задаем текст для окна"""
         title = "ROGUE 1980 - Python edition"
-        """Для корректного отображения без смещения мы должны: 
-        max_width отнять от длины текста и поделить на два без остатка
-        """
+
+        #: Для корректного отображения без смещения мы должны: max_width отнять от длины текста и поделить на два без остатка
         stdscr.addstr(2, (w - len(title)) // 2, title, curses.A_BOLD)
 
         help_text = "W/S or ↑/↓ — choise, Enter — apply, Q — exit"
         stdscr.addstr(4, (w - len(title)) // 2, help_text)
 
-        """Цикл выбора окон: текущее выбранное окно будет выделятся
-        Выделение это x и y взятый из деления длины текста и его высоты + i
-        i - индекс
-        item - текст
-        """
+        #: Цикл выбора окон: текущее выбранное окно будет выделятся
+        #: Выделение это x и y взятый из деления длины текста и его высоты + i
+        #: i - индекс
+        #: item - текст
         for i, item in enumerate(self.items):
             x = h // 2 - len(self.items) // 2 + i
             y = (w - len(item)) // 2
@@ -61,11 +57,11 @@ class MenuScreen(BaseScreen):
             self.manager.running = False
 
         elif key in (curses.KEY_DOWN, ord("s"), ord("S")):
-            """Идем вниз"""
+            #: Идем вниз
             self.current = (self.current + 1) % len(self.items)
 
         elif key in (curses.KEY_UP, ord("w"), ord("W")):
-            """Идем вверх"""
+            #: Идем вверх
             self.current = (self.current - 1) % len(self.items)
 
         elif key in (curses.KEY_ENTER, 10, 13):
@@ -95,6 +91,9 @@ class MenuScreen(BaseScreen):
 
 
 class PauseMenuScreen(BaseScreen):
+    """
+    То же самое что и MenuScreen но для самой игры
+    """
     def __init__(self, manager, game):
         super().__init__(manager)
         self.game = game
