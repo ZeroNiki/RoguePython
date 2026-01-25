@@ -6,13 +6,24 @@ from .colors import COLOR_MAP
 
 
 class GameScreen(BaseScreen):
-    """Экран игры для curses: рисует карту и игрока."""
+    """
+    Экран игры для curses. Отвечает за отрисовку карты, игрока, врагов и HUD.
+
+    Атрибуты:
+        game (GameState): текущее состояние игры.
+        controller (PlayerController): контроллер игрока.
+        mode_3d (bool): флаг режима 3D отрисовки.
+        color_pairs (dict[str, int]): словарь цветов для curses.
+    """
 
     def __init__(self, manager, game_state) -> None:
         """
-        Args:
-            manager (ScreenManager): менеджер экранов.
-            game_state (GameState): текущее состояние игры.
+        Инициализация игрового экрана.
+
+        :param manager: Менеджер экранов.
+        :type manager: ScreenManager
+        :param game_state: Текущее состояние игры.
+        :type game_state: GameState
         """
         super().__init__(manager)
         self.game = game_state
@@ -23,6 +34,9 @@ class GameScreen(BaseScreen):
         self.mode_3d = False
 
     def _init_colors(self):
+        """
+        Инициализация цветовых пар для curses на основе COLOR_MAP.
+        """
         curses.start_color()
         curses.use_default_colors()
 
@@ -35,7 +49,14 @@ class GameScreen(BaseScreen):
             pair_id += 1
 
     def draw_entity(self, stdscr, entity):
-        """Отрисовка игрока или врага"""
+        """
+        Отрисовывает сущность (игрока или врага) на экране.
+
+        :param stdscr: окно curses
+        :type stdscr: curses.window
+        :param entity: объект сущности с атрибутами x, y, char и color
+        :type entity: Actor | Enemy | Player
+        """
         color_name = getattr(entity, "color", "WHITE")
         color = self.color_pairs.get(color_name, curses.A_NORMAL)
 
@@ -43,10 +64,10 @@ class GameScreen(BaseScreen):
 
     def draw(self, stdscr):
         """
-        Основной метод отрисовки из BaseScreen
+        Основной метод отрисовки экрана.
 
-        Args:
-            stdscr (curses.window): основное окно curses.
+        :param stdscr: окно curses
+        :type stdscr: curses.window
         """
         stdscr.clear()
         curses.curs_set(0)
@@ -62,12 +83,15 @@ class GameScreen(BaseScreen):
         stdscr.refresh()
 
     def draw_2d(self, stdscr, level, player):
-        """Рисует карту и игрока на экране.
+        """
+        Рисует карту, игрока, врагов, предметы и HUD.
 
-        Args:
-            stdscr (curses.window): основное окно curses.
-            level: текущий уровень из LevelManager
-            player: игрок
+        :param stdscr: окно curses
+        :type stdscr: curses.window
+        :param level: текущий уровень
+        :type level: Level
+        :param player: игрок
+        :type player: Player
         """
         level.compute_fov(player.x, player.y, radius=5)
 
@@ -136,10 +160,11 @@ class GameScreen(BaseScreen):
 
 
     def handle_input(self, key):
-        """Обрабатывает ввод клавиш.
+        """
+        Обрабатывает нажатия клавиш.
 
-        Args:
-            key (int): код клавиши.
+        :param key: код клавиши
+        :type key: int
         """
         if key in [ord("v"), ord("V")]:
             self.mode_3d = not self.mode_3d

@@ -4,20 +4,28 @@ import curses
 
 
 class PlayerController:
-    """Контроллер игрока: обрабатывает ввод и перемещение.
+    """
+    Контроллер игрока: обрабатывает ввод и перемещение.
 
     Атрибуты:
-        game (GameState): объект состояния игры
+        game (GameState): Объект состояния игры.
+        manager (ScreenManager): Менеджер экранов для отображения сообщений и смены экранов.
+        player_angle (float): Текущий угол взгляда игрока.
+        player_dead (bool): Флаг, указывающий, мертв ли игрок.
+        DEBUG (bool): Флаг режима отладки, включает дополнительные возможности.
     """
 
     #: Аххх ты наглый читер. Ты шо gaUU?
     DEBUG = True
 
     def __init__(self, game_state, manager) -> None:
-        """Инициализация контроллера.
+        """
+        Инициализация контроллера.
 
-        Args:
-            game_state (GameState): состояние игры.
+        :param game_state: Текущее состояние игры.
+        :type game_state: GameState
+        :param manager: Менеджер экранов.
+        :type manager: ScreenManager
         """
         self.game = game_state
         self.manager = manager
@@ -27,12 +35,13 @@ class PlayerController:
 
     def handle_input(self, key, mode_3d=False):
         """
-        Основной метод упровление.
+        Обрабатывает нажатие клавиш игрока и управляет его действиями.
 
-        Args:
-            :param char key: Нажимаемая клавиша берется из GameScreen класса
-            :param bool mode_3d: Для переключения инпута из 2д в 3д
-        """
+        :param key: Нажатая клавиша.
+        :type key: int
+        :param mode_3d: Использовать ли управление для 3D режима.
+        :type mode_3d: bool
+        """        
         player = self.game.player
         level = self.game.level_manager.get_current_level()
 
@@ -114,12 +123,18 @@ class PlayerController:
 
     def choose_item_from_inventory(self, player, item_type, allow_none=False):
         """
-        Показывает игроку список предметов определенного типа из инвентаря
-        и ждет, пока он выберет один из них.
+        Отображает список предметов указанного типа и ожидает выбор игрока.
 
-        item_type: str - "weapon", "food", "elixir", "scroll"
-        allow_none: bool - разрешить отмену выбора (0)
+        :param player: Игрок, чей инвентарь используется.
+        :type player: Player
+        :param item_type: Тип предмета ("weapon", "food", "elixir", "scroll").
+        :type item_type: str
+        :param allow_none: Разрешить выбор "ничего".
+        :type allow_none: bool
+        :return: Выбранный предмет или None.
+        :rtype: Item | None
         """
+
         #: Фильтруем предметы по типу
         items = [i for i in player.inventory if i.item_type == item_type]
 
@@ -160,11 +175,13 @@ class PlayerController:
                     return
 
     def move_player(self, dx, dy):
-        """Двигает игрока, проверяя стены и границы.
+        """
+        Перемещает игрока по карте, учитывая стены, границы и врагов.
 
-        Args:
-            dx (int): смещение по X.
-            dy (int): смещение по Y.
+        :param dx: Смещение по X.
+        :type dx: int
+        :param dy: Смещение по Y.
+        :type dy: int
         """
 
         if self.player_dead:
@@ -234,9 +251,12 @@ class PlayerController:
 
     def fight(self, player, enemy):
         """
-        Пошаговый бой игрока с врагом.
+        Перемещает игрока по карте, учитывая стены, границы и врагов.
 
-        Возвращает список сообщений для отображения в интерфейсе.
+        :param dx: Смещение по X.
+        :type dx: int
+        :param dy: Смещение по Y.
+        :type dy: int
         """
         messages = []
 
@@ -272,7 +292,14 @@ class PlayerController:
 
     def attack_actor(self, attacker, target):
         """
-        Атака с проверкой попадания, урона и применения.
+        Выполняет атаку между двумя участниками боя.
+
+        :param attacker: Атакующий.
+        :type attacker: Actor
+        :param target: Цель атаки.
+        :type target: Actor
+        :return: Сообщение о результате атаки.
+        :rtype: str
         """
         hit_chance = 0.5 + 0.05 * (
             getattr(attacker, "agility", 5) - getattr(target, "agility", 5)
@@ -297,18 +324,21 @@ class PlayerController:
         return f"{attacker.name} hits {target.name} for {damage} damage!"
 
     def move_player_to(self, pos):
+        """
+        Перемещает игрока в указанную позицию без проверки столкновений.
+
+        :param pos: Новая позиция игрока (x, y).
+        :type pos: tuple[int, int]
+        """
         player = self.game.player
         player.x, player.y = pos
 
     def move_forward(self):
         """
-        Перемещает игрока вперёд относительно текущего угла обзора.
+        Перемещает игрока вперёд относительно текущего угла взгляда.
 
-        Направление движения вычисляется на основе угла поворота игрока
-        с использованием тригонометрических функций. Смещение округляется
-        до целых значений, так как перемещение происходит по клеточной карте.
-
-        Используется при нажатии клавиши движения вперёд.
+        Смещения по X и Y вычисляются через тригонометрические функции и округляются до целых.
+        Используется в 3D режиме при нажатии клавиши движения вперёд.
         """
         dx = round(math.cos(self.player_angle))
         dy = round(math.sin(self.player_angle))
@@ -316,12 +346,10 @@ class PlayerController:
 
     def move_backward(self):
         """
-        Перемещает игрока назад относительно текущего угла обзора.
+        Перемещает игрока назад относительно текущего угла взгляда.
 
-        Вектор движения является противоположным вектору движения вперёд.
-        Это достигается инвертированием знаков вычисленных смещений.
-
-        Используется при нажатии клавиши движения назад.
+        Смещение векторно противоположно движению вперёд.
+        Используется в 3D режиме при нажатии клавиши движения назад.
         """
         dx = -round(math.cos(self.player_angle))
         dy = -round(math.sin(self.player_angle))

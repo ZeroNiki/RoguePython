@@ -45,29 +45,45 @@
 <dt class="sig sig-object py" id="presentation.base.BaseScreen">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.base.</span></span><span class="sig-name descname"><span class="pre">BaseScreen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manager</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.base.BaseScreen" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Базовое окно. От него должны наследоваться другие. Такие как Menu PauseMenu GameScreen и тд</p>
+<p>Базовый класс экрана. От него наследуются все остальные экраны,
+например: MenuScreen, PauseMenu, GameScreen и т.д.</p>
 <dl class="simple">
-<dt>Аттрибуты:</dt><dd><p>manager: Это ScreenManager, передаётся каждому экрану.</p>
+<dt>Атрибуты:</dt><dd><dl class="simple">
+<dt>manager (ScreenManager): Менеджер экранов, через который экран может:</dt><dd><ul class="simple">
+<li><p>сменить текущий экран: <code class="docutils literal notranslate"><span class="pre">self.manager.screen</span> <span class="pre">=</span> <span class="pre">NewScreen(self.manager)</span></code></p></li>
+<li><p>послать сообщение в статус-бар: <code class="docutils literal notranslate"><span class="pre">self.manager.message(&quot;text&quot;)</span></code></p></li>
+<li><p>завершить игру: <code class="docutils literal notranslate"><span class="pre">self.manager.running</span> <span class="pre">=</span> <span class="pre">False</span></code></p></li>
+</ul>
 </dd>
-<dt>Через него экран может:</dt><dd><p>сменить текущий экран: self.manager.screen = NewScreen(self.manager)
-послать сообщение в статус-бар: self.manager.message(«text»)
-завершить игру: self.manager.running = False</p>
+</dl>
 </dd>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.base.BaseScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.base.BaseScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Отрисовка экрана
-:type stdscr: 
-:param stdscr: Основной экран</p>
+<dd><p>Отрисовка экрана.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stdscr</strong> (<em>curses.window</em>) – Основной экран curses.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – Метод должен быть реализован в наследнике.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.base.BaseScreen.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.base.BaseScreen.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Обработка нажатия клавиш
-:type key: 
-:param key: Клавиша</p>
+<dd><p>Обработка нажатий клавиш.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>int</em>) – Нажатая клавиша.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – Метод должен быть реализован в наследнике.</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -84,7 +100,11 @@
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Контроллер игрока: обрабатывает ввод и перемещение.</p>
 <dl class="simple">
-<dt>Атрибуты:</dt><dd><p>game (GameState): объект состояния игры</p>
+<dt>Атрибуты:</dt><dd><p>game (GameState): Объект состояния игры.
+manager (ScreenManager): Менеджер экранов для отображения сообщений и смены экранов.
+player_angle (float): Текущий угол взгляда игрока.
+player_dead (bool): Флаг, указывающий, мертв ли игрок.
+DEBUG (bool): Флаг режима отладки, включает дополнительные возможности.</p>
 </dd>
 </dl>
 <dl class="py attribute">
@@ -96,61 +116,97 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.attack_actor">
 <span class="sig-name descname"><span class="pre">attack_actor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attacker</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.attack_actor" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Атака с проверкой попадания, урона и применения.</p>
+<dd><p>Выполняет атаку между двумя участниками боя.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>attacker</strong> (<a class="reference internal" href="entities.html#entities.actor.Actor" title="entities.actor.Actor"><em>Actor</em></a>) – Атакующий.</p></li>
+<li><p><strong>target</strong> (<a class="reference internal" href="entities.html#entities.actor.Actor" title="entities.actor.Actor"><em>Actor</em></a>) – Цель атаки.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Сообщение о результате атаки.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.choose_item_from_inventory">
 <span class="sig-name descname"><span class="pre">choose_item_from_inventory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_none</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.choose_item_from_inventory" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Показывает игроку список предметов определенного типа из инвентаря
-и ждет, пока он выберет один из них.</p>
-<p>item_type: str - «weapon», «food», «elixir», «scroll»
-allow_none: bool - разрешить отмену выбора (0)</p>
+<dd><p>Отображает список предметов указанного типа и ожидает выбор игрока.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>player</strong> (<a class="reference internal" href="entities.html#entities.player.Player" title="entities.player.Player"><em>Player</em></a>) – Игрок, чей инвентарь используется.</p></li>
+<li><p><strong>item_type</strong> (<em>str</em>) – Тип предмета («weapon», «food», «elixir», «scroll»).</p></li>
+<li><p><strong>allow_none</strong> (<em>bool</em>) – Разрешить выбор «ничего».</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Выбранный предмет или None.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="entities.html#entities.item.Item" title="entities.item.Item">Item</a> | None</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.fight">
 <span class="sig-name descname"><span class="pre">fight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enemy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.fight" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Пошаговый бой игрока с врагом.</p>
-<p>Возвращает список сообщений для отображения в интерфейсе.</p>
+<dd><p>Перемещает игрока по карте, учитывая стены, границы и врагов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dx</strong> (<em>int</em>) – Смещение по X.</p></li>
+<li><p><strong>dy</strong> (<em>int</em>) – Смещение по Y.</p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode_3d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Основной метод упровление.</p>
-<p>:param : param char key: Нажимаемая клавиша берется из GameScreen класса
-:param : param bool mode_3d: Для переключения инпута из 2д в 3д</p>
+<dd><p>Обрабатывает нажатие клавиш игрока и управляет его действиями.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> (<em>int</em>) – Нажатая клавиша.</p></li>
+<li><p><strong>mode_3d</strong> (<em>bool</em>) – Использовать ли управление для 3D режима.</p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.move_backward">
 <span class="sig-name descname"><span class="pre">move_backward</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.move_backward" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Перемещает игрока назад относительно текущего угла обзора.</p>
-<p>Вектор движения является противоположным вектору движения вперёд.
-Это достигается инвертированием знаков вычисленных смещений.</p>
-<p>Используется при нажатии клавиши движения назад.</p>
+<dd><p>Перемещает игрока назад относительно текущего угла взгляда.</p>
+<p>Смещение векторно противоположно движению вперёд.
+Используется в 3D режиме при нажатии клавиши движения назад.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.move_forward">
 <span class="sig-name descname"><span class="pre">move_forward</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.move_forward" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Перемещает игрока вперёд относительно текущего угла обзора.</p>
-<p>Направление движения вычисляется на основе угла поворота игрока
-с использованием тригонометрических функций. Смещение округляется
-до целых значений, так как перемещение происходит по клеточной карте.</p>
-<p>Используется при нажатии клавиши движения вперёд.</p>
+<dd><p>Перемещает игрока вперёд относительно текущего угла взгляда.</p>
+<p>Смещения по X и Y вычисляются через тригонометрические функции и округляются до целых.
+Используется в 3D режиме при нажатии клавиши движения вперёд.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.move_player">
 <span class="sig-name descname"><span class="pre">move_player</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.move_player" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Двигает игрока, проверяя стены и границы.</p>
+<dd><p>Перемещает игрока по карте, учитывая стены, границы и врагов.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>dx</strong> (<em>int</em>) – смещение по X.</p></li>
-<li><p><strong>dy</strong> (<em>int</em>) – смещение по Y.</p></li>
+<li><p><strong>dx</strong> (<em>int</em>) – Смещение по X.</p></li>
+<li><p><strong>dy</strong> (<em>int</em>) – Смещение по Y.</p></li>
 </ul>
 </dd>
 </dl>
@@ -159,7 +215,13 @@ allow_none: bool - разрешить отмену выбора (0)</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.controller.PlayerController.move_player_to">
 <span class="sig-name descname"><span class="pre">move_player_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.controller.PlayerController.move_player_to" title="Ссылка на это определение">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Перемещает игрока в указанную позицию без проверки столкновений.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Новая позиция игрока (x, y).</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -170,14 +232,21 @@ allow_none: bool - разрешить отмену выбора (0)</p>
 <dt class="sig sig-object py" id="presentation.game.GameScreen">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">presentation.game.</span></span><span class="sig-name descname"><span class="pre">GameScreen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manager</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">game_state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="#presentation.base.BaseScreen" title="presentation.base.BaseScreen"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseScreen</span></code></a></p>
-<p>Экран игры для curses: рисует карту и игрока.</p>
+<p>Экран игры для curses. Отвечает за отрисовку карты, игрока, врагов и HUD.</p>
+<dl class="simple">
+<dt>Атрибуты:</dt><dd><p>game (GameState): текущее состояние игры.
+controller (PlayerController): контроллер игрока.
+mode_3d (bool): флаг режима 3D отрисовки.
+color_pairs (dict[str, int]): словарь цветов для curses.</p>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.game.GameScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Основной метод отрисовки из BaseScreen</p>
+<dd><p>Основной метод отрисовки экрана.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>stdscr</strong> (<em>curses.window</em>) – основное окно curses.</p>
+<dd class="field-odd"><p><strong>stdscr</strong> (<em>curses.window</em>) – окно curses</p>
 </dd>
 </dl>
 </dd></dl>
@@ -185,13 +254,13 @@ allow_none: bool - разрешить отмену выбора (0)</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.game.GameScreen.draw_2d">
 <span class="sig-name descname"><span class="pre">draw_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.draw_2d" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Рисует карту и игрока на экране.</p>
+<dd><p>Рисует карту, игрока, врагов, предметы и HUD.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>stdscr</strong> (<em>curses.window</em>) – основное окно curses.</p></li>
-<li><p><strong>level</strong> – текущий уровень из LevelManager</p></li>
-<li><p><strong>player</strong> – игрок</p></li>
+<li><p><strong>stdscr</strong> (<em>curses.window</em>) – окно curses</p></li>
+<li><p><strong>level</strong> (<a class="reference internal" href="world.html#world.level.Level" title="world.level.Level"><em>Level</em></a>) – текущий уровень</p></li>
+<li><p><strong>player</strong> (<a class="reference internal" href="entities.html#entities.player.Player" title="entities.player.Player"><em>Player</em></a>) – игрок</p></li>
 </ul>
 </dd>
 </dl>
@@ -230,16 +299,24 @@ allow_none: bool - разрешить отмену выбора (0)</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.game.GameScreen.draw_entity">
 <span class="sig-name descname"><span class="pre">draw_entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entity</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.draw_entity" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Отрисовка игрока или врага</p>
+<dd><p>Отрисовывает сущность (игрока или врага) на экране.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>stdscr</strong> (<em>curses.window</em>) – окно curses</p></li>
+<li><p><strong>entity</strong> (<a class="reference internal" href="entities.html#entities.actor.Actor" title="entities.actor.Actor"><em>Actor</em></a><em> | </em><a class="reference internal" href="entities.html#entities.enemy.Enemy" title="entities.enemy.Enemy"><em>Enemy</em></a><em> | </em><a class="reference internal" href="entities.html#entities.player.Player" title="entities.player.Player"><em>Player</em></a>) – объект сущности с атрибутами x, y, char и color</p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.game.GameScreen.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.game.GameScreen.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Обрабатывает ввод клавиш.</p>
+<dd><p>Обрабатывает нажатия клавиш.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Параметры<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>key</strong> (<em>int</em>) – код клавиши.</p>
+<dd class="field-odd"><p><strong>key</strong> (<em>int</em>) – код клавиши</p>
 </dd>
 </dl>
 </dd></dl>
@@ -257,17 +334,29 @@ allow_none: bool - разрешить отмену выбора (0)</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.leader_menu.LeaderboardScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.leader_menu.LeaderboardScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Отрисовка экрана
-:type stdscr: 
-:param stdscr: Основной экран</p>
+<dd><p>Отрисовка экрана.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stdscr</strong> (<em>curses.window</em>) – Основной экран curses.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – Метод должен быть реализован в наследнике.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.leader_menu.LeaderboardScreen.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.leader_menu.LeaderboardScreen.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Обработка нажатия клавиш
-:type key: 
-:param key: Клавиша</p>
+<dd><p>Обработка нажатий клавиш.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>int</em>) – Нажатая клавиша.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – Метод должен быть реализован в наследнике.</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -344,17 +433,29 @@ running: Состояния запуска окна</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.PauseMenuScreen.draw">
 <span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stdscr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.PauseMenuScreen.draw" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Отрисовка экрана
-:type stdscr: 
-:param stdscr: Основной экран</p>
+<dd><p>Отрисовка экрана.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>stdscr</strong> (<em>curses.window</em>) – Основной экран curses.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – Метод должен быть реализован в наследнике.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="presentation.menu.PauseMenuScreen.handle_input">
 <span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#presentation.menu.PauseMenuScreen.handle_input" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Обработка нажатия клавиш
-:type key: 
-:param key: Клавиша</p>
+<dd><p>Обработка нажатий клавиш.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>key</strong> (<em>int</em>) – Нажатая клавиша.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – Метод должен быть реализован в наследнике.</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
