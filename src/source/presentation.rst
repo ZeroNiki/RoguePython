@@ -12,6 +12,14 @@ presentation.base module
    :show-inheritance:
    :undoc-members:
 
+presentation.colors module
+--------------------------
+
+.. automodule:: presentation.colors
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 presentation.controller module
 ------------------------------
 
@@ -24,6 +32,14 @@ presentation.game module
 ------------------------
 
 .. automodule:: presentation.game
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+presentation.leader\_menu module
+--------------------------------
+
+.. automodule:: presentation.leader_menu
    :members:
    :show-inheritance:
    :undoc-members:

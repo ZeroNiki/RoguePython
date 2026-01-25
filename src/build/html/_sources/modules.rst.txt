@@ -1,9 +1,13 @@
-entities
-========
+dataLayer
+=========
 
 .. toctree::
    :maxdepth: 4
 
-   entities
-   world
+   dataLayer
    presentation
+   world
+   items
+   entities
+   enemies
+   AI

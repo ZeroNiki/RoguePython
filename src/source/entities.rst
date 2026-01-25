@@ -1,6 +1,15 @@
 entities package
 ================
 
+Subpackages
+-----------
+
+.. toctree::
+   :maxdepth: 4
+
+   entities.enemies
+   entities.items
+
 Submodules
 ----------
 
@@ -20,10 +29,26 @@ entities.enemy module
    :show-inheritance:
    :undoc-members:
 
+entities.enemy\_type module
+---------------------------
+
+.. automodule:: entities.enemy_type
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 entities.entity module
 ----------------------
 
 .. automodule:: entities.entity
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
+entities.item module
+--------------------
+
+.. automodule:: entities.item
    :members:
    :show-inheritance:
    :undoc-members:
