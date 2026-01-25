@@ -354,7 +354,7 @@ class Level:
             self.stairs_down = (dx, dy)
             self.tiles[dy][dx] = ">"
         else:
-            self.stairs_down = None
+            self.stairs_down = [] 
             ex, ey = self.center(last_room)
             self.tiles[ey][ex] = "E"
 

@@ -107,6 +107,7 @@ class GameScreen(BaseScreen):
         stdscr.addstr(7, hud_start_x, f"Floor: {self.game.level_manager.current_floor}/21")
         stdscr.addstr(8, hud_start_x, f"Weapon: {player.current_weapon.name if player.current_weapon else 'None'}")
         stdscr.addstr(9, hud_start_x, f"STR: {player.strength} | AGI: {player.agility}")
+        stdscr.addstr(10, hud_start_x, f"H - weapon | J - food | K - Elexir | E - scroll")
 
         if player.effects:
             stdscr.addstr(11, hud_start_x, "Effects:", curses.A_BOLD)

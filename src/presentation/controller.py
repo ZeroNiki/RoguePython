@@ -41,7 +41,7 @@ class PlayerController:
                 self.manager.message("All enemies killed")
                 return
             elif key == ord("n") and self.DEBUG:
-                self.game.level_manager.go_down()
+                self.game.go_down_and_save()
                 self.manager.message("Cheat: moved down a floor")
                 return
 
@@ -66,9 +66,6 @@ class PlayerController:
             elif key in (ord("e"), ord("E")):
                 self.choose_item_from_inventory(player, "scroll")
 
-            elif key in (ord("f"), ord("F")):
-                player = self.game.player
-                self.choose_item_from_inventory(player, "food")
         else:
             #: WARNING: REPEAT CODE
             if key == ord("i"):
@@ -80,7 +77,7 @@ class PlayerController:
                 self.manager.message("All enemies killed")
                 return
             elif key == ord("n") and self.DEBUG:
-                self.game.level_manager.go_down()
+                self.game.go_down_and_save()
                 self.manager.message("Cheat: moved down a floor")
                 return
 
@@ -105,10 +102,6 @@ class PlayerController:
 
             elif key in (ord("e"), ord("E")):
                 self.choose_item_from_inventory(player, "scroll")
-
-            elif key in (ord("f"), ord("F")):
-                player = self.game.player
-                self.choose_item_from_inventory(player, "food")
 
         self.move_player(dx, dy)
 
@@ -219,7 +212,7 @@ class PlayerController:
 
         #: переход вниз
         if level.stairs_down and (player.x, player.y) == level.stairs_down:
-            self.try_go_down()
+            self.game.go_down_and_save()
         elif level.tiles[player.y][player.x] == "E":
             self.manager.message("You completed the dungeon! Congratulations!")
             self.game.player.completed = True
@@ -299,26 +292,6 @@ class PlayerController:
     def move_player_to(self, pos):
         player = self.game.player
         player.x, player.y = pos
-
-    def try_go_down(self):
-        level = self.game.level_manager.get_current_level()
-        if (self.game.player.x, self.game.player.y) == level.stairs_down:
-            new_level = self.game.level_manager.go_down()
-            self.move_player_to(new_level.stairs_up)
-            new_level.reset_visability()
-
-        if self.game.level_manager.current_floor >= self.game.level_manager.MAX_FLOOR:
-            self.manager.message("You completed the dungeon!")
-            self.game.player.completed = True
-            self.game.save_attempt_on_exit()
-            self.manager.running = False
-
-    def try_go_up(self):
-        level = self.game.level_manager.get_current_level()
-        if (self.game.player.x, self.game.player.y) == level.stairs_up:
-            new_level = self.game.level_manager.go_up()
-            self.move_player_to(new_level.stairs_down)
-            new_level.reset_visibility()
 
     def move_forward(self):
         dx = round(math.cos(self.player_angle))

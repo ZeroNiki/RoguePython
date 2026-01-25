@@ -34,9 +34,11 @@ class Weapon(Item):
 
         player.strength += self.strength_bonus
         player.agility += self.agility_bonus
+        player.stats.attack += self.damage
 
         if old_weapon:
             level.drop_item_near_player(old_weapon, player)
+            player.stats.attack -= old_weapon.damage
             player.strength -= old_weapon.strength_bonus
             player.agility -= old_weapon.agility_bonus
 

@@ -22,7 +22,10 @@ class GameState:
         self.save_manager = SaveManager()
         self.leaderboard = LeaderboardManager()
 
-        starte_sword = Weapon("Rusty sword", damage=2, description="Rusty", strength_bonus=1)
+        #starte_sword = Weapon("Rusty sword", damage=2, description="Rusty", strength_bonus=1)
+
+        #: INFO: for testing
+        starte_sword = Weapon("God sword", damage=100, description="Sword for god", strength_bonus=100, agility_bonus=100)
 
         self.player = self.level_manager.player
         self.player.add_item(starte_sword)
