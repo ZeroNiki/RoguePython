@@ -330,6 +330,7 @@ class Level:
                     self.visible[ny][nx] = True
                     self.explored[ny][nx] = True
 
+    #: WARNING: старая реализация fogOfWar'a
     def reset_visability(self):
         self.visability = [
             [False for _ in range(self.width)] for _ in range(self.height)
