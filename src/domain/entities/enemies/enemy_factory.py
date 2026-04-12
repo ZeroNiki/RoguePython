@@ -2,6 +2,9 @@ from domain.entities.enemies.registry import ENEMY_TYPES
 
 
 class EnemyFactory:
+    """
+    Экспорт из json
+    """
     _type_map = {cls.name: cls for cls in ENEMY_TYPES}
 
     @classmethod

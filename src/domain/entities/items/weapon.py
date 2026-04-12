@@ -7,13 +7,14 @@ class Weapon(Item):
     """
     item_type = "weapon"
 
-    def __init__(self, name, damage, description="", strength_bonus=0):
+    def __init__(self, name, damage, description="", strength_bonus=0, agility_bonus=0):
         super().__init__(
             name=name,
             item_type="weapon",
             description=description,
             damage=damage,
             strength_bonus=strength_bonus,
+            agility_bonus=agility_bonus
         )
         self.char = "/"  # иконка оружия
         self.color = "RED"  # цвет на карте
@@ -31,8 +32,15 @@ class Weapon(Item):
 
         player.inventory.remove(self)
 
+        player.strength += self.strength_bonus
+        player.agility += self.agility_bonus
+        player.stats.attack += self.damage
+
         if old_weapon:
             level.drop_item_near_player(old_weapon, player)
+            player.stats.attack -= old_weapon.damage
+            player.strength -= old_weapon.strength_bonus
+            player.agility -= old_weapon.agility_bonus
 
         return f"You equipped {self.name}."
 

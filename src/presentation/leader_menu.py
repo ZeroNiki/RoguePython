@@ -21,7 +21,7 @@ class LeaderboardScreen(BaseScreen):
         stdscr.addstr(
             start_y,
             2,
-            f"{'Rank':<5}{'Name':<15}{'Floor':<6}{'Treasure':<6}{'Completed':<10}",
+            f"{'Rank':<5}{'Name':<15}{'Floor':<10}{'Treasure':<10}{'Completed':<10}",
             curses.A_BOLD,
         )
 
@@ -34,7 +34,7 @@ class LeaderboardScreen(BaseScreen):
             stdscr.addstr(
                 start_y + i + 1,
                 2,
-                f"{rank:<5}{name:<15}{floor:<6}{treasure:<6}{complete:<10}",
+                f"{rank:<5}{name:<15}{floor:<10}{treasure:<10}{complete:<10}",
             )
 
         stdscr.addstr(

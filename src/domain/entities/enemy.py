@@ -2,7 +2,9 @@ from .actor import Actor
 
 
 class Enemy(Actor):
-    """Класс врага."""
+    """
+    Класс врага наследуемый от Actor. Прописывается базовое поведения для врагов.
+    """
 
     def __init__(self, x, y, name, char, stats, color="YELLOW") -> None:
         """

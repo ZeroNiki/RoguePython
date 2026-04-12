@@ -6,13 +6,24 @@ from .colors import COLOR_MAP
 
 
 class GameScreen(BaseScreen):
-    """Экран игры для curses: рисует карту и игрока."""
+    """
+    Экран игры для curses. Отвечает за отрисовку карты, игрока, врагов и HUD.
+
+    Атрибуты:
+        game (GameState): текущее состояние игры.
+        controller (PlayerController): контроллер игрока.
+        mode_3d (bool): флаг режима 3D отрисовки.
+        color_pairs (dict[str, int]): словарь цветов для curses.
+    """
 
     def __init__(self, manager, game_state) -> None:
         """
-        Args:
-            manager (ScreenManager): менеджер экранов.
-            game_state (GameState): текущее состояние игры.
+        Инициализация игрового экрана.
+
+        :param manager: Менеджер экранов.
+        :type manager: ScreenManager
+        :param game_state: Текущее состояние игры.
+        :type game_state: GameState
         """
         super().__init__(manager)
         self.game = game_state
@@ -23,6 +34,9 @@ class GameScreen(BaseScreen):
         self.mode_3d = False
 
     def _init_colors(self):
+        """
+        Инициализация цветовых пар для curses на основе COLOR_MAP.
+        """
         curses.start_color()
         curses.use_default_colors()
 
@@ -35,12 +49,26 @@ class GameScreen(BaseScreen):
             pair_id += 1
 
     def draw_entity(self, stdscr, entity):
+        """
+        Отрисовывает сущность (игрока или врага) на экране.
+
+        :param stdscr: окно curses
+        :type stdscr: curses.window
+        :param entity: объект сущности с атрибутами x, y, char и color
+        :type entity: Actor | Enemy | Player
+        """
         color_name = getattr(entity, "color", "WHITE")
         color = self.color_pairs.get(color_name, curses.A_NORMAL)
 
         stdscr.addch(entity.y, entity.x, entity.char, color | curses.A_BOLD)
 
     def draw(self, stdscr):
+        """
+        Основной метод отрисовки экрана.
+
+        :param stdscr: окно curses
+        :type stdscr: curses.window
+        """
         stdscr.clear()
         curses.curs_set(0)
         level = self.game.level_manager.get_current_level()
@@ -55,10 +83,15 @@ class GameScreen(BaseScreen):
         stdscr.refresh()
 
     def draw_2d(self, stdscr, level, player):
-        """Рисует карту и игрока на экране.
+        """
+        Рисует карту, игрока, врагов, предметы и HUD.
 
-        Args:
-            stdscr (curses.window): основное окно curses.
+        :param stdscr: окно curses
+        :type stdscr: curses.window
+        :param level: текущий уровень
+        :type level: Level
+        :param player: игрок
+        :type player: Player
         """
         level.compute_fov(player.x, player.y, radius=5)
 
@@ -107,6 +140,7 @@ class GameScreen(BaseScreen):
         stdscr.addstr(7, hud_start_x, f"Floor: {self.game.level_manager.current_floor}/21")
         stdscr.addstr(8, hud_start_x, f"Weapon: {player.current_weapon.name if player.current_weapon else 'None'}")
         stdscr.addstr(9, hud_start_x, f"STR: {player.strength} | AGI: {player.agility}")
+        stdscr.addstr(10, hud_start_x, f"H - weapon | J - food | K - Elexir | E - scroll")
 
         if player.effects:
             stdscr.addstr(11, hud_start_x, "Effects:", curses.A_BOLD)
@@ -126,10 +160,11 @@ class GameScreen(BaseScreen):
 
 
     def handle_input(self, key):
-        """Обрабатывает ввод клавиш.
+        """
+        Обрабатывает нажатия клавиш.
 
-        Args:
-            key (int): код клавиши.
+        :param key: код клавиши
+        :type key: int
         """
         if key in [ord("v"), ord("V")]:
             self.mode_3d = not self.mode_3d
@@ -144,41 +179,81 @@ class GameScreen(BaseScreen):
         self.controller.handle_input(key, mode_3d=self.mode_3d)
 
 
-    def draw_3d_view(self, stdscr):
+    def draw_3d_view(self, stdscr) -> None:
+        """
+        Отрисовывает псевдо-3D вид уровня с помощью raycasting.
+
+        Метод реализует простой алгоритм трассировки лучей:
+        для каждого столбца экрана испускается луч в пределах поля зрения (FOV),
+        который движется вперёд до столкновения со стеной или достижения
+        максимальной дистанции.
+
+        Расстояние до стены используется для вычисления высоты вертикального
+        среза стены и выбора символа затенения, создающего эффект глубины.
+
+        Args:
+            stdscr (curses.window): Окно curses, в которое выполняется отрисовка.
+
+        .. note::
+           Алгоритм работает в клеточном пространстве, поэтому позиция игрока
+           смещается на 0.5 для попадания в центр тайла.
+
+        .. warning::
+           Метод является вычислительно затратным и не оптимизирован для
+           больших разрешений терминала.
+        """
         level = self.game.level_manager.get_current_level()
         angle = self.controller.player_angle
+
+        #: Позиция игрока в центре клетки
         px, py = self.game.player.x + 0.5, self.game.player.y + 0.5
-        width, height = stdscr.getmaxyx()
-        fov = math.pi / 3
 
         height, width = stdscr.getmaxyx()
+        fov = math.pi / 3
+
         for col in range(width):
-            ray_angle = angle - fov/2 + (col / width) * fov
-            distance_to_wall = 0
+            #: Угол текущего луча в пределах поля зрения
+            ray_angle = angle - fov / 2 + (col / width) * fov
+
+            distance_to_wall = 0.0
             hit_wall = False
 
+            #: Направление луча
             eye_x = math.cos(ray_angle)
             eye_y = math.sin(ray_angle)
 
+            #: Движение луча вперёд до столкновения
             while not hit_wall and distance_to_wall < 20:
                 distance_to_wall += 0.1
                 test_x = int(px + eye_x * distance_to_wall)
                 test_y = int(py + eye_y * distance_to_wall)
 
-                if test_x < 0 or test_x >= level.width or test_y < 0 or test_y >= level.height:
+                #: Проверка выхода за границы уровня
+                if (
+                    test_x < 0 or test_x >= level.width
+                    or test_y < 0 or test_y >= level.height
+                ):
                     hit_wall = True
                     distance_to_wall = 20
                 elif level.tiles[test_y][test_x] == level.WALL:
                     hit_wall = True
 
+            #: Вычисление границ стены на экране
             ceiling = int((height / 2.0) - height / distance_to_wall)
             floor = height - ceiling
 
-            ceiling = max(0, min(height-1, ceiling))
-            floor = max(0, min(height-1, floor))
+            ceiling = max(0, min(height - 1, ceiling))
+            floor = max(0, min(height - 1, floor))
 
-            shade = "█" if distance_to_wall <= 5 else "▓" if distance_to_wall <= 10 else "▒" if distance_to_wall <= 15 else "░"
+            #: Затенение в зависимости от расстояния
+            shade = (
+                "█" if distance_to_wall <= 5 else
+                "▓" if distance_to_wall <= 10 else
+                "▒" if distance_to_wall <= 15 else
+                "░"
+            )
 
+            #: Вертикальная отрисовка столбца
             for y in range(height):
                 if y < ceiling:
                     char = " "

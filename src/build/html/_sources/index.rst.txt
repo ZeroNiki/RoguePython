@@ -1,9 +1,9 @@
-.. Rogue 1980 documentation master file, created by
-   sphinx-quickstart on Sun Jan  4 14:10:28 2026.
+.. ROGUE 1980 documentation master file, created by
+   sphinx-quickstart on Sun Jan 25 11:21:04 2026.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-Rogue 1980 documentation
+ROGUE 1980 documentation
 ========================
 
 Add your content using ``reStructuredText`` syntax. See the

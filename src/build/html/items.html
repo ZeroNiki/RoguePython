@@ -5,17 +5,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>items package &#8212; документация Rogue 1980 v0.1</title>
+    <title>items package &#8212; документация ROGUE 1980 v1.0</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
-    <script src="_static/documentation_options.js?v=5acb55b1"></script>
+    <script src="_static/documentation_options.js?v=8f669bf1"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
-    <link rel="prev" title="presentation package" href="presentation.html" />
+    <link rel="next" title="entities package" href="entities.html" />
+    <link rel="prev" title="world package" href="world.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -38,11 +39,255 @@
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Ссылка на этот заголовок">¶</a></h2>
 </section>
-<section id="items-weapon-module">
-<h2>items.weapon module<a class="headerlink" href="#items-weapon-module" title="Ссылка на этот заголовок">¶</a></h2>
+<section id="module-items.elixir">
+<span id="items-elixir-module"></span><h2>items.elixir module<a class="headerlink" href="#module-items.elixir" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="items.elixir.Elixir">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">items.elixir.</span></span><span class="sig-name descname"><span class="pre">Elixir</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.elixir.Elixir" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></p>
+<p>Класс элексира</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item_type</strong> (<em>string</em>) – тип для дольнейшего сохранения</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="items.elixir.Elixir.from_dict">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.elixir.Elixir.from_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="items.elixir.Elixir.item_type">
+<span class="sig-name descname"><span class="pre">item_type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'elixir'</span></em><a class="headerlink" href="#items.elixir.Elixir.item_type" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.elixir.Elixir.on_pickup">
+<span class="sig-name descname"><span class="pre">on_pickup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.elixir.Elixir.on_pickup" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Кладет предмет в инвентарь. Эффект не применяется сразу.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.elixir.Elixir.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#items.elixir.Elixir.to_dict" title="Ссылка на это определение">¶</a></dt>
+<dd><p>BASE (goida) сериализация (работает для 80% предметов)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.elixir.Elixir.use">
+<span class="sig-name descname"><span class="pre">use</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.elixir.Elixir.use" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Применяет предмет на игроке.
+Возвращает строку с сообщением.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="items.elixir.TemporaryEffect">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">items.elixir.</span></span><span class="sig-name descname"><span class="pre">TemporaryEffect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.elixir.TemporaryEffect" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Класс для работы с эффектами</p>
+<dl class="simple">
+<dt>Поведение:</dt><dd><ul class="simple">
+<li><p>Применяет эффект</p></li>
+<li><p>Удаляет эффект</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="items.elixir.TemporaryEffect.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.elixir.TemporaryEffect.apply" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.elixir.TemporaryEffect.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.elixir.TemporaryEffect.remove" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 </section>
-<section id="module-contents">
-<h2>Module contents<a class="headerlink" href="#module-contents" title="Ссылка на этот заголовок">¶</a></h2>
+<section id="module-items.food">
+<span id="items-food-module"></span><h2>items.food module<a class="headerlink" href="#module-items.food" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="items.food.Food">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">items.food.</span></span><span class="sig-name descname"><span class="pre">Food</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">heal_amount</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.food.Food" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></p>
+<p>Класс элексира</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item_type</strong> (<em>string</em>) – тип для дольнейшего сохранения</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="items.food.Food.from_dict">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.food.Food.from_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="items.food.Food.item_type">
+<span class="sig-name descname"><span class="pre">item_type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'food'</span></em><a class="headerlink" href="#items.food.Food.item_type" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.food.Food.on_pickup">
+<span class="sig-name descname"><span class="pre">on_pickup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.food.Food.on_pickup" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Кладет предмет в инвентарь. Эффект не применяется сразу.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.food.Food.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#items.food.Food.to_dict" title="Ссылка на это определение">¶</a></dt>
+<dd><p>BASE (goida) сериализация (работает для 80% предметов)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.food.Food.use">
+<span class="sig-name descname"><span class="pre">use</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.food.Food.use" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Применяет предмет на игроке.
+Возвращает строку с сообщением.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-items.item_factory">
+<span id="items-item-factory-module"></span><h2>items.item_factory module<a class="headerlink" href="#module-items.item_factory" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="items.item_factory.ITEM_CLASSES">
+<span class="sig-prename descclassname"><span class="pre">items.item_factory.</span></span><span class="sig-name descname"><span class="pre">ITEM_CLASSES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'elixir':</span> <span class="pre">&lt;class</span> <span class="pre">'domain.entities.items.elixir.Elixir'&gt;,</span> <span class="pre">'food':</span> <span class="pre">&lt;class</span> <span class="pre">'domain.entities.items.food.Food'&gt;,</span> <span class="pre">'scroll':</span> <span class="pre">&lt;class</span> <span class="pre">'domain.entities.items.scroll.Scroll'&gt;,</span> <span class="pre">'weapon':</span> <span class="pre">&lt;class</span> <span class="pre">'domain.entities.items.weapon.Weapon'&gt;}</span></em><a class="headerlink" href="#items.item_factory.ITEM_CLASSES" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Классы и их типы для экспорта из json</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="items.item_factory.ItemFactory">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">items.item_factory.</span></span><span class="sig-name descname"><span class="pre">ItemFactory</span></span><a class="headerlink" href="#items.item_factory.ItemFactory" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Класс для работы с экспортом из json</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="items.item_factory.ItemFactory.from_dict">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.item_factory.ItemFactory.from_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-items.registry">
+<span id="items-registry-module"></span><h2>items.registry module<a class="headerlink" href="#module-items.registry" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="items.registry.ITEM_TYPES">
+<span class="sig-prename descclassname"><span class="pre">items.registry.</span></span><span class="sig-name descname"><span class="pre">ITEM_TYPES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[{'cost':</span> <span class="pre">1,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">6},</span> <span class="pre">{'cost':</span> <span class="pre">2,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">3},</span> <span class="pre">{'cost':</span> <span class="pre">2,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">3},</span> <span class="pre">{'cost':</span> <span class="pre">3,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">3,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2},</span> <span class="pre">{'cost':</span> <span class="pre">3,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">2,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2},</span> <span class="pre">{'cost':</span> <span class="pre">4,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">4,</span> <span class="pre">'spawn_weight':</span> <span class="pre">1},</span> <span class="pre">{'cost':</span> <span class="pre">1,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">7,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2},</span> <span class="pre">{'cost':</span> <span class="pre">2,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">12,</span> <span class="pre">'min_floor':</span> <span class="pre">3,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2},</span> <span class="pre">{'cost':</span> <span class="pre">3,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">15,</span> <span class="pre">'min_floor':</span> <span class="pre">5,</span> <span class="pre">'spawn_weight':</span> <span class="pre">1},</span> <span class="pre">{'cost':</span> <span class="pre">1,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">10,</span> <span class="pre">'min_floor':</span> <span class="pre">1,</span> <span class="pre">'spawn_weight':</span> <span class="pre">3},</span> <span class="pre">{'cost':</span> <span class="pre">4,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">21,</span> <span class="pre">'min_floor':</span> <span class="pre">7,</span> <span class="pre">'spawn_weight':</span> <span class="pre">1},</span> <span class="pre">{'cost':</span> <span class="pre">2,</span> <span class="pre">'factory':</span> <span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;,</span> <span class="pre">'max_floor':</span> <span class="pre">14,</span> <span class="pre">'min_floor':</span> <span class="pre">2,</span> <span class="pre">'spawn_weight':</span> <span class="pre">2}]</span></em><a class="headerlink" href="#items.registry.ITEM_TYPES" title="Ссылка на это определение">¶</a></dt>
+<dd><p>здесь добавляем все предметы и используем в игре</p>
+</dd></dl>
+
+</section>
+<section id="module-items.scroll">
+<span id="items-scroll-module"></span><h2>items.scroll module<a class="headerlink" href="#module-items.scroll" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="items.scroll.Scroll">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">items.scroll.</span></span><span class="sig-name descname"><span class="pre">Scroll</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amount</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.scroll.Scroll" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="items.scroll.Scroll.from_dict">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.scroll.Scroll.from_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.scroll.Scroll.on_pickup">
+<span class="sig-name descname"><span class="pre">on_pickup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.scroll.Scroll.on_pickup" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Кладет предмет в инвентарь. Эффект не применяется сразу.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="items.scroll.Scroll.stat">
+<span class="sig-name descname"><span class="pre">stat</span></span><a class="headerlink" href="#items.scroll.Scroll.stat" title="Ссылка на это определение">¶</a></dt>
+<dd><p>«strength», «agility» или «max_hp»</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.scroll.Scroll.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#items.scroll.Scroll.to_dict" title="Ссылка на это определение">¶</a></dt>
+<dd><p>BASE (goida) сериализация (работает для 80% предметов)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.scroll.Scroll.use">
+<span class="sig-name descname"><span class="pre">use</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.scroll.Scroll.use" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Применяет предмет на игроке.
+Возвращает строку с сообщением.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-items.treasure">
+<span id="items-treasure-module"></span><h2>items.treasure module<a class="headerlink" href="#module-items.treasure" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="items.treasure.Treausre">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">items.treasure.</span></span><span class="sig-name descname"><span class="pre">Treausre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.treasure.Treausre" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></p>
+<p>Сокровище.
+Даёт очки и влияет на итоговый рейтинг.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="items.treasure.Treausre.from_dict">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.treasure.Treausre.from_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="items.treasure.Treausre.item_type">
+<span class="sig-name descname"><span class="pre">item_type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'treause'</span></em><a class="headerlink" href="#items.treasure.Treausre.item_type" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.treasure.Treausre.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#items.treasure.Treausre.to_dict" title="Ссылка на это определение">¶</a></dt>
+<dd><p>BASE (goida) сериализация (работает для 80% предметов)</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-items.weapon">
+<span id="items-weapon-module"></span><h2>items.weapon module<a class="headerlink" href="#module-items.weapon" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="items.weapon.Weapon">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">items.weapon.</span></span><span class="sig-name descname"><span class="pre">Weapon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">damage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strength_bonus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agility_bonus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.weapon.Weapon" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></p>
+<p>Оружие повышает силу игрока при атаке и влияет на урон.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="items.weapon.Weapon.from_dict">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.weapon.Weapon.from_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="items.weapon.Weapon.item_type">
+<span class="sig-name descname"><span class="pre">item_type</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'weapon'</span></em><a class="headerlink" href="#items.weapon.Weapon.item_type" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.weapon.Weapon.on_pickup">
+<span class="sig-name descname"><span class="pre">on_pickup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.weapon.Weapon.on_pickup" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Кладется в инвентарь</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.weapon.Weapon.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#items.weapon.Weapon.to_dict" title="Ссылка на это определение">¶</a></dt>
+<dd><p>BASE (goida) сериализация (работает для 80% предметов)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="items.weapon.Weapon.use">
+<span class="sig-name descname"><span class="pre">use</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#items.weapon.Weapon.use" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Применяет предмет на игроке.
+Возвращает строку с сообщением.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-items">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-items" title="Ссылка на этот заголовок">¶</a></h2>
 </section>
 </section>
 
@@ -53,7 +298,7 @@
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="index.html">Rogue 1980</a></h1>
+<h1 class="logo"><a href="index.html">ROGUE 1980</a></h1>
 
 
 
@@ -74,11 +319,14 @@
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">entities</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="entities.html">entities package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">dataLayer</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dataLayer.html">dataLayer package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presentation.html">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">items package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entities.html">entities package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enemies.html">enemies package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI.html">AI package</a></li>
 </ul>
 </li>
 </ul>
@@ -87,8 +335,9 @@
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
-  <li><a href="modules.html">entities</a><ul>
-      <li>Previous: <a href="presentation.html" title="предыдущая глава">presentation package</a></li>
+  <li><a href="modules.html">dataLayer</a><ul>
+      <li>Previous: <a href="world.html" title="предыдущая глава">world package</a></li>
+      <li>Next: <a href="entities.html" title="следующая глава">entities package</a></li>
   </ul></li>
   </ul></li>
 </ul>

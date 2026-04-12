@@ -21,7 +21,8 @@ class Actor(Entity):
         self.stats = stats
 
     def attack_target(self, other: "Actor"):
-        """Атакует другую сущность, учитывая атаку и защиту.
+        """
+        Атакует другую сущность, учитывая атаку и защиту.
 
         :param other: цель для атаки (другой Actor)
         :return: фактический урон, нанесенный цели

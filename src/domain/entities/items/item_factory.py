@@ -3,6 +3,8 @@ from domain.entities.items.food import Food
 from domain.entities.items.elixir import Elixir
 from domain.entities.items.scroll import Scroll
 
+
+#: Классы и их типы для экспорта из json
 ITEM_CLASSES = {
     "weapon": Weapon,
     "food": Food,
@@ -11,6 +13,10 @@ ITEM_CLASSES = {
 }
 
 class ItemFactory:
+    """
+    Класс для работы с экспортом из json
+    """
+
     @staticmethod
     def from_dict(data):
         t = data["type"]

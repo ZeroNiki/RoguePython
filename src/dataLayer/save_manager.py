@@ -5,6 +5,10 @@ from pathlib import Path
 class SaveManager:
     """
     Отвечает за сохранение и загрузку прогресса игры.
+
+    Поведение:
+        - Проверяет существует ли сохранение
+        - Сохраняет игру
     """
     item_type = "generic"
 
@@ -12,6 +16,14 @@ class SaveManager:
         self.path = Path(__file__).parent / "data" / "save.json"
 
     def save_progress(self, game_state):
+        """
+        Основной метод которы сохраняет текущий стейт (Игрок и тд) в save.json
+
+        Args:
+            game_state: State игры из GameState
+        """
+
+        #: FIX: Не правильно подгружается мир, а так в целом норм
         lm = game_state.level_manager
         data = {
             "floor": lm.current_floor,
@@ -32,9 +44,21 @@ class SaveManager:
             json.dump(data, f, indent=4, ensure_ascii=False)
 
     def has_save(self) -> bool:
+        """
+        Проверка существует ли сохранение
+
+        Returns:
+            bool: True, сохранение есть
+        """
         return self.path.exists()
 
     def load_progress(self) -> dict | None:
+        """
+        Если есть сохранение будет подгружается
+
+        Returns:
+            save: json сохранение из save.json
+        """
         if not self.has_save():
             return None
 

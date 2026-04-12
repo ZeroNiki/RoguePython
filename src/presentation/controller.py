@@ -4,20 +4,28 @@ import curses
 
 
 class PlayerController:
-    """Контроллер игрока: обрабатывает ввод и перемещение.
+    """
+    Контроллер игрока: обрабатывает ввод и перемещение.
 
     Атрибуты:
-        game (GameState): объект состояния игры
+        game (GameState): Объект состояния игры.
+        manager (ScreenManager): Менеджер экранов для отображения сообщений и смены экранов.
+        player_angle (float): Текущий угол взгляда игрока.
+        player_dead (bool): Флаг, указывающий, мертв ли игрок.
+        DEBUG (bool): Флаг режима отладки, включает дополнительные возможности.
     """
 
     #: Аххх ты наглый читер. Ты шо gaUU?
     DEBUG = True
 
     def __init__(self, game_state, manager) -> None:
-        """Инициализация контроллера.
+        """
+        Инициализация контроллера.
 
-        Args:
-            game_state (GameState): состояние игры.
+        :param game_state: Текущее состояние игры.
+        :type game_state: GameState
+        :param manager: Менеджер экранов.
+        :type manager: ScreenManager
         """
         self.game = game_state
         self.manager = manager
@@ -26,6 +34,14 @@ class PlayerController:
         self.player_angle = 0.0
 
     def handle_input(self, key, mode_3d=False):
+        """
+        Обрабатывает нажатие клавиш игрока и управляет его действиями.
+
+        :param key: Нажатая клавиша.
+        :type key: int
+        :param mode_3d: Использовать ли управление для 3D режима.
+        :type mode_3d: bool
+        """        
         player = self.game.player
         level = self.game.level_manager.get_current_level()
 
@@ -41,7 +57,7 @@ class PlayerController:
                 self.manager.message("All enemies killed")
                 return
             elif key == ord("n") and self.DEBUG:
-                self.game.level_manager.go_down()
+                self.game.go_down_and_save()
                 self.manager.message("Cheat: moved down a floor")
                 return
 
@@ -66,9 +82,6 @@ class PlayerController:
             elif key in (ord("e"), ord("E")):
                 self.choose_item_from_inventory(player, "scroll")
 
-            elif key in (ord("f"), ord("F")):
-                player = self.game.player
-                self.choose_item_from_inventory(player, "food")
         else:
             #: WARNING: REPEAT CODE
             if key == ord("i"):
@@ -80,7 +93,7 @@ class PlayerController:
                 self.manager.message("All enemies killed")
                 return
             elif key == ord("n") and self.DEBUG:
-                self.game.level_manager.go_down()
+                self.game.go_down_and_save()
                 self.manager.message("Cheat: moved down a floor")
                 return
 
@@ -106,20 +119,22 @@ class PlayerController:
             elif key in (ord("e"), ord("E")):
                 self.choose_item_from_inventory(player, "scroll")
 
-            elif key in (ord("f"), ord("F")):
-                player = self.game.player
-                self.choose_item_from_inventory(player, "food")
-
         self.move_player(dx, dy)
 
     def choose_item_from_inventory(self, player, item_type, allow_none=False):
         """
-        Показывает игроку список предметов определенного типа из инвентаря
-        и ждет, пока он выберет один из них.
+        Отображает список предметов указанного типа и ожидает выбор игрока.
 
-        item_type: str - "weapon", "food", "elixir", "scroll"
-        allow_none: bool - разрешить отмену выбора (0)
+        :param player: Игрок, чей инвентарь используется.
+        :type player: Player
+        :param item_type: Тип предмета ("weapon", "food", "elixir", "scroll").
+        :type item_type: str
+        :param allow_none: Разрешить выбор "ничего".
+        :type allow_none: bool
+        :return: Выбранный предмет или None.
+        :rtype: Item | None
         """
+
         #: Фильтруем предметы по типу
         items = [i for i in player.inventory if i.item_type == item_type]
 
@@ -160,11 +175,13 @@ class PlayerController:
                     return
 
     def move_player(self, dx, dy):
-        """Двигает игрока, проверяя стены и границы.
+        """
+        Перемещает игрока по карте, учитывая стены, границы и врагов.
 
-        Args:
-            dx (int): смещение по X.
-            dy (int): смещение по Y.
+        :param dx: Смещение по X.
+        :type dx: int
+        :param dy: Смещение по Y.
+        :type dy: int
         """
 
         if self.player_dead:
@@ -219,7 +236,7 @@ class PlayerController:
 
         #: переход вниз
         if level.stairs_down and (player.x, player.y) == level.stairs_down:
-            self.try_go_down()
+            self.game.go_down_and_save()
         elif level.tiles[player.y][player.x] == "E":
             self.manager.message("You completed the dungeon! Congratulations!")
             self.game.player.completed = True
@@ -234,9 +251,12 @@ class PlayerController:
 
     def fight(self, player, enemy):
         """
-        Пошаговый бой игрока с врагом.
+        Перемещает игрока по карте, учитывая стены, границы и врагов.
 
-        Возвращает список сообщений для отображения в интерфейсе.
+        :param dx: Смещение по X.
+        :type dx: int
+        :param dy: Смещение по Y.
+        :type dy: int
         """
         messages = []
 
@@ -272,7 +292,14 @@ class PlayerController:
 
     def attack_actor(self, attacker, target):
         """
-        Атака с проверкой попадания, урона и применения.
+        Выполняет атаку между двумя участниками боя.
+
+        :param attacker: Атакующий.
+        :type attacker: Actor
+        :param target: Цель атаки.
+        :type target: Actor
+        :return: Сообщение о результате атаки.
+        :rtype: str
         """
         hit_chance = 0.5 + 0.05 * (
             getattr(attacker, "agility", 5) - getattr(target, "agility", 5)
@@ -297,35 +324,33 @@ class PlayerController:
         return f"{attacker.name} hits {target.name} for {damage} damage!"
 
     def move_player_to(self, pos):
+        """
+        Перемещает игрока в указанную позицию без проверки столкновений.
+
+        :param pos: Новая позиция игрока (x, y).
+        :type pos: tuple[int, int]
+        """
         player = self.game.player
         player.x, player.y = pos
 
-    def try_go_down(self):
-        level = self.game.level_manager.get_current_level()
-        if (self.game.player.x, self.game.player.y) == level.stairs_down:
-            new_level = self.game.level_manager.go_down()
-            self.move_player_to(new_level.stairs_up)
-            new_level.reset_visability()
-
-        if self.game.level_manager.current_floor >= self.game.level_manager.MAX_FLOOR:
-            self.manager.message("You completed the dungeon!")
-            self.game.player.completed = True
-            self.game.save_attempt_on_exit()
-            self.manager.running = False
-
-    def try_go_up(self):
-        level = self.game.level_manager.get_current_level()
-        if (self.game.player.x, self.game.player.y) == level.stairs_up:
-            new_level = self.game.level_manager.go_up()
-            self.move_player_to(new_level.stairs_down)
-            new_level.reset_visibility()
-
     def move_forward(self):
+        """
+        Перемещает игрока вперёд относительно текущего угла взгляда.
+
+        Смещения по X и Y вычисляются через тригонометрические функции и округляются до целых.
+        Используется в 3D режиме при нажатии клавиши движения вперёд.
+        """
         dx = round(math.cos(self.player_angle))
         dy = round(math.sin(self.player_angle))
         self.move_player(dx, dy)
 
     def move_backward(self):
+        """
+        Перемещает игрока назад относительно текущего угла взгляда.
+
+        Смещение векторно противоположно движению вперёд.
+        Используется в 3D режиме при нажатии клавиши движения назад.
+        """
         dx = -round(math.cos(self.player_angle))
         dy = -round(math.sin(self.player_angle))
         self.move_player(dx, dy)

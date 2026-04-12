@@ -5,18 +5,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>entities package &#8212; документация Rogue 1980 v0.1</title>
+    <title>entities package &#8212; документация ROGUE 1980 v1.0</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
-    <script src="_static/documentation_options.js?v=5acb55b1"></script>
+    <script src="_static/documentation_options.js?v=8f669bf1"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/translations.js?v=cd1d70c9"></script>
     <link rel="index" title="Алфавитный указатель" href="genindex.html" />
     <link rel="search" title="Поиск" href="search.html" />
-    <link rel="next" title="world package" href="world.html" />
-    <link rel="prev" title="entities" href="modules.html" />
+    <link rel="next" title="entities.enemies package" href="entities.enemies.html" />
+    <link rel="prev" title="items package" href="items.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
   
@@ -36,6 +36,219 @@
             
   <section id="entities-package">
 <h1>entities package<a class="headerlink" href="#entities-package" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Ссылка на этот заголовок">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="entities.enemies.html">entities.enemies package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.AI.html">entities.enemies.AI package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.AI.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI.ghost_ai">entities.enemies.AI.ghost_ai module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI.ogr_ai">entities.enemies.AI.ogr_ai module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI.snake_ai">entities.enemies.AI.snake_ai module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI.vampire_ai">entities.enemies.AI.vampire_ai module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#module-entities.enemies.enemy_factory">entities.enemies.enemy_factory module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.html#entities.enemies.enemy_factory.EnemyFactory"><code class="docutils literal notranslate"><span class="pre">EnemyFactory</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.enemy_factory.EnemyFactory.from_dict"><code class="docutils literal notranslate"><span class="pre">EnemyFactory.from_dict()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#module-entities.enemies.ghost">entities.enemies.ghost module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost"><code class="docutils literal notranslate"><span class="pre">Ghost</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.agility"><code class="docutils literal notranslate"><span class="pre">Ghost.agility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.attack"><code class="docutils literal notranslate"><span class="pre">Ghost.attack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.char"><code class="docutils literal notranslate"><span class="pre">Ghost.char</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.color"><code class="docutils literal notranslate"><span class="pre">Ghost.color</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.danger_const"><code class="docutils literal notranslate"><span class="pre">Ghost.danger_const</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.defense"><code class="docutils literal notranslate"><span class="pre">Ghost.defense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.hostility"><code class="docutils literal notranslate"><span class="pre">Ghost.hostility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.hp"><code class="docutils literal notranslate"><span class="pre">Ghost.hp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.init_ai"><code class="docutils literal notranslate"><span class="pre">Ghost.init_ai()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.max_floor"><code class="docutils literal notranslate"><span class="pre">Ghost.max_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.min_floor"><code class="docutils literal notranslate"><span class="pre">Ghost.min_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.name"><code class="docutils literal notranslate"><span class="pre">Ghost.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.spawn_weight"><code class="docutils literal notranslate"><span class="pre">Ghost.spawn_weight</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.strength"><code class="docutils literal notranslate"><span class="pre">Ghost.strength</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ghost.Ghost.treasure"><code class="docutils literal notranslate"><span class="pre">Ghost.treasure</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#module-entities.enemies.ogr">entities.enemies.ogr module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr"><code class="docutils literal notranslate"><span class="pre">Ogr</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.agility"><code class="docutils literal notranslate"><span class="pre">Ogr.agility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.attack"><code class="docutils literal notranslate"><span class="pre">Ogr.attack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.char"><code class="docutils literal notranslate"><span class="pre">Ogr.char</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.color"><code class="docutils literal notranslate"><span class="pre">Ogr.color</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.danger_const"><code class="docutils literal notranslate"><span class="pre">Ogr.danger_const</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.defense"><code class="docutils literal notranslate"><span class="pre">Ogr.defense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.hostility"><code class="docutils literal notranslate"><span class="pre">Ogr.hostility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.hp"><code class="docutils literal notranslate"><span class="pre">Ogr.hp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.init_ai"><code class="docutils literal notranslate"><span class="pre">Ogr.init_ai()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.max_floor"><code class="docutils literal notranslate"><span class="pre">Ogr.max_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.min_floor"><code class="docutils literal notranslate"><span class="pre">Ogr.min_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.name"><code class="docutils literal notranslate"><span class="pre">Ogr.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.spawn_weight"><code class="docutils literal notranslate"><span class="pre">Ogr.spawn_weight</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.strength"><code class="docutils literal notranslate"><span class="pre">Ogr.strength</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.ogr.Ogr.treasure"><code class="docutils literal notranslate"><span class="pre">Ogr.treasure</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#module-entities.enemies.registry">entities.enemies.registry module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#module-entities.enemies.snake">entities.enemies.snake module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage"><code class="docutils literal notranslate"><span class="pre">SnakeMage</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.agility"><code class="docutils literal notranslate"><span class="pre">SnakeMage.agility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.attack"><code class="docutils literal notranslate"><span class="pre">SnakeMage.attack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.char"><code class="docutils literal notranslate"><span class="pre">SnakeMage.char</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.color"><code class="docutils literal notranslate"><span class="pre">SnakeMage.color</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.danger_const"><code class="docutils literal notranslate"><span class="pre">SnakeMage.danger_const</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.defense"><code class="docutils literal notranslate"><span class="pre">SnakeMage.defense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.hostility"><code class="docutils literal notranslate"><span class="pre">SnakeMage.hostility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.hp"><code class="docutils literal notranslate"><span class="pre">SnakeMage.hp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.init_ai"><code class="docutils literal notranslate"><span class="pre">SnakeMage.init_ai()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.max_floor"><code class="docutils literal notranslate"><span class="pre">SnakeMage.max_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.min_floor"><code class="docutils literal notranslate"><span class="pre">SnakeMage.min_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.name"><code class="docutils literal notranslate"><span class="pre">SnakeMage.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.sleep_chance"><code class="docutils literal notranslate"><span class="pre">SnakeMage.sleep_chance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.spawn_weight"><code class="docutils literal notranslate"><span class="pre">SnakeMage.spawn_weight</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.strength"><code class="docutils literal notranslate"><span class="pre">SnakeMage.strength</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.snake.SnakeMage.treasure"><code class="docutils literal notranslate"><span class="pre">SnakeMage.treasure</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#module-entities.enemies.vampire">entities.enemies.vampire module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire"><code class="docutils literal notranslate"><span class="pre">Vampire</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.agility"><code class="docutils literal notranslate"><span class="pre">Vampire.agility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.attack"><code class="docutils literal notranslate"><span class="pre">Vampire.attack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.char"><code class="docutils literal notranslate"><span class="pre">Vampire.char</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.color"><code class="docutils literal notranslate"><span class="pre">Vampire.color</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.danger_const"><code class="docutils literal notranslate"><span class="pre">Vampire.danger_const</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.defense"><code class="docutils literal notranslate"><span class="pre">Vampire.defense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.drain_hp"><code class="docutils literal notranslate"><span class="pre">Vampire.drain_hp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.first_strike_miss"><code class="docutils literal notranslate"><span class="pre">Vampire.first_strike_miss</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.hostility"><code class="docutils literal notranslate"><span class="pre">Vampire.hostility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.hp"><code class="docutils literal notranslate"><span class="pre">Vampire.hp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.init_ai"><code class="docutils literal notranslate"><span class="pre">Vampire.init_ai()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.max_floor"><code class="docutils literal notranslate"><span class="pre">Vampire.max_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.min_floor"><code class="docutils literal notranslate"><span class="pre">Vampire.min_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.name"><code class="docutils literal notranslate"><span class="pre">Vampire.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.spawn_weight"><code class="docutils literal notranslate"><span class="pre">Vampire.spawn_weight</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.strength"><code class="docutils literal notranslate"><span class="pre">Vampire.strength</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.vampire.Vampire.treasure"><code class="docutils literal notranslate"><span class="pre">Vampire.treasure</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#module-entities.enemies.zombie">entities.enemies.zombie module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie"><code class="docutils literal notranslate"><span class="pre">Zombie</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.agility"><code class="docutils literal notranslate"><span class="pre">Zombie.agility</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.attack"><code class="docutils literal notranslate"><span class="pre">Zombie.attack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.char"><code class="docutils literal notranslate"><span class="pre">Zombie.char</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.color"><code class="docutils literal notranslate"><span class="pre">Zombie.color</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.danger_const"><code class="docutils literal notranslate"><span class="pre">Zombie.danger_const</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.defense"><code class="docutils literal notranslate"><span class="pre">Zombie.defense</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.hp"><code class="docutils literal notranslate"><span class="pre">Zombie.hp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.max_floor"><code class="docutils literal notranslate"><span class="pre">Zombie.max_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.min_floor"><code class="docutils literal notranslate"><span class="pre">Zombie.min_floor</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.name"><code class="docutils literal notranslate"><span class="pre">Zombie.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.spawn_weight"><code class="docutils literal notranslate"><span class="pre">Zombie.spawn_weight</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.strength"><code class="docutils literal notranslate"><span class="pre">Zombie.strength</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.enemies.html#entities.enemies.zombie.Zombie.treasure"><code class="docutils literal notranslate"><span class="pre">Zombie.treasure</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.html#module-entities.enemies">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="entities.items.html">entities.items package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.elixir">entities.items.elixir module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.elixir.Elixir"><code class="docutils literal notranslate"><span class="pre">Elixir</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.elixir.Elixir.from_dict"><code class="docutils literal notranslate"><span class="pre">Elixir.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.elixir.Elixir.item_type"><code class="docutils literal notranslate"><span class="pre">Elixir.item_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.elixir.Elixir.on_pickup"><code class="docutils literal notranslate"><span class="pre">Elixir.on_pickup()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.elixir.Elixir.to_dict"><code class="docutils literal notranslate"><span class="pre">Elixir.to_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.elixir.Elixir.use"><code class="docutils literal notranslate"><span class="pre">Elixir.use()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.elixir.TemporaryEffect"><code class="docutils literal notranslate"><span class="pre">TemporaryEffect</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.elixir.TemporaryEffect.apply"><code class="docutils literal notranslate"><span class="pre">TemporaryEffect.apply()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.elixir.TemporaryEffect.remove"><code class="docutils literal notranslate"><span class="pre">TemporaryEffect.remove()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.food">entities.items.food module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.food.Food"><code class="docutils literal notranslate"><span class="pre">Food</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.food.Food.from_dict"><code class="docutils literal notranslate"><span class="pre">Food.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.food.Food.item_type"><code class="docutils literal notranslate"><span class="pre">Food.item_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.food.Food.on_pickup"><code class="docutils literal notranslate"><span class="pre">Food.on_pickup()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.food.Food.to_dict"><code class="docutils literal notranslate"><span class="pre">Food.to_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.food.Food.use"><code class="docutils literal notranslate"><span class="pre">Food.use()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.item_factory">entities.items.item_factory module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.item_factory.ITEM_CLASSES"><code class="docutils literal notranslate"><span class="pre">ITEM_CLASSES</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.item_factory.ItemFactory"><code class="docutils literal notranslate"><span class="pre">ItemFactory</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.item_factory.ItemFactory.from_dict"><code class="docutils literal notranslate"><span class="pre">ItemFactory.from_dict()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.registry">entities.items.registry module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.registry.ITEM_TYPES"><code class="docutils literal notranslate"><span class="pre">ITEM_TYPES</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.scroll">entities.items.scroll module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.scroll.Scroll"><code class="docutils literal notranslate"><span class="pre">Scroll</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.scroll.Scroll.from_dict"><code class="docutils literal notranslate"><span class="pre">Scroll.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.scroll.Scroll.on_pickup"><code class="docutils literal notranslate"><span class="pre">Scroll.on_pickup()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.scroll.Scroll.stat"><code class="docutils literal notranslate"><span class="pre">Scroll.stat</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.scroll.Scroll.to_dict"><code class="docutils literal notranslate"><span class="pre">Scroll.to_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.scroll.Scroll.use"><code class="docutils literal notranslate"><span class="pre">Scroll.use()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.treasure">entities.items.treasure module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.treasure.Treausre"><code class="docutils literal notranslate"><span class="pre">Treausre</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.treasure.Treausre.from_dict"><code class="docutils literal notranslate"><span class="pre">Treausre.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.treasure.Treausre.item_type"><code class="docutils literal notranslate"><span class="pre">Treausre.item_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.treasure.Treausre.to_dict"><code class="docutils literal notranslate"><span class="pre">Treausre.to_dict()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items.weapon">entities.items.weapon module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.items.html#entities.items.weapon.Weapon"><code class="docutils literal notranslate"><span class="pre">Weapon</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.weapon.Weapon.from_dict"><code class="docutils literal notranslate"><span class="pre">Weapon.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.weapon.Weapon.item_type"><code class="docutils literal notranslate"><span class="pre">Weapon.item_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.weapon.Weapon.on_pickup"><code class="docutils literal notranslate"><span class="pre">Weapon.on_pickup()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.weapon.Weapon.to_dict"><code class="docutils literal notranslate"><span class="pre">Weapon.to_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="entities.items.html#entities.items.weapon.Weapon.use"><code class="docutils literal notranslate"><span class="pre">Weapon.use()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.items.html#module-entities.items">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
 <section id="submodules">
 <h2>Submodules<a class="headerlink" href="#submodules" title="Ссылка на этот заголовок">¶</a></h2>
 </section>
@@ -43,7 +256,7 @@
 <span id="entities-actor-module"></span><h2>entities.actor module<a class="headerlink" href="#module-entities.actor" title="Ссылка на этот заголовок">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="entities.actor.Actor">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.actor.</span></span><span class="sig-name descname"><span class="pre">Actor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stats</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.actor.Actor" title="Ссылка на это определение">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.actor.</span></span><span class="sig-name descname"><span class="pre">Actor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stats</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.actor.Actor" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="#entities.entity.Entity" title="entities.entity.Entity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Entity</span></code></a></p>
 <p>Класс для сущностей, которые могут атаковать и иметь характеристики (здоровье, атака, защита).</p>
 <dl class="py method">
@@ -67,9 +280,84 @@
 <span id="entities-enemy-module"></span><h2>entities.enemy module<a class="headerlink" href="#module-entities.enemy" title="Ссылка на этот заголовок">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="entities.enemy.Enemy">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemy.</span></span><span class="sig-name descname"><span class="pre">Enemy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Goblin'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemy.Enemy" title="Ссылка на это определение">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemy.</span></span><span class="sig-name descname"><span class="pre">Enemy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stats</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'YELLOW'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemy.Enemy" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="#entities.actor.Actor" title="entities.actor.Actor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Actor</span></code></a></p>
-<p>Класс врага.</p>
+<p>Класс врага наследуемый от Actor. Прописывается базовое поведения для врагов.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.enemy.Enemy.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemy.Enemy.to_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-entities.enemy_type">
+<span id="entities-enemy-type-module"></span><h2>entities.enemy_type module<a class="headerlink" href="#module-entities.enemy_type" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemy_type.</span></span><span class="sig-name descname"><span class="pre">EnemyType</span></span><a class="headerlink" href="#entities.enemy_type.EnemyType" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Шаблон врага. Используется генератором уровней. Прописываются базовые характеристики и используется при spawn</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.agility">
+<span class="sig-name descname"><span class="pre">agility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.agility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.attack">
+<span class="sig-name descname"><span class="pre">attack</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.attack" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.char">
+<span class="sig-name descname"><span class="pre">char</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'?'</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.char" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.color">
+<span class="sig-name descname"><span class="pre">color</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'WHITE'</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.color" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.defense">
+<span class="sig-name descname"><span class="pre">defense</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.defense" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.hostility">
+<span class="sig-name descname"><span class="pre">hostility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.hostility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.hp">
+<span class="sig-name descname"><span class="pre">hp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.hp" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.init_ai">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enemy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemy_type.EnemyType.init_ai" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Enemy'</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.name" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.spawn">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">spawn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemy_type.EnemyType.spawn" title="Ссылка на это определение">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#entities.enemy.Enemy" title="entities.enemy.Enemy"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enemy</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemy_type.EnemyType.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemy_type.EnemyType.strength" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
 </dd></dl>
 
 </section>
@@ -77,7 +365,7 @@
 <span id="entities-entity-module"></span><h2>entities.entity module<a class="headerlink" href="#module-entities.entity" title="Ссылка на этот заголовок">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="entities.entity.Entity">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.entity.</span></span><span class="sig-name descname"><span class="pre">Entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.entity.Entity" title="Ссылка на это определение">¶</a></dt>
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.entity.</span></span><span class="sig-name descname"><span class="pre">Entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">char</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.entity.Entity" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Базовый класс для всех сущностей на карте.</p>
 <dl class="simple">
@@ -135,34 +423,206 @@ name (str): имя сущности.</p>
 </dd></dl>
 
 </section>
+<section id="module-entities.item">
+<span id="entities-item-module"></span><h2>entities.item module<a class="headerlink" href="#module-entities.item" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.item.Item">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.item.</span></span><span class="sig-name descname"><span class="pre">Item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strength_bonus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">agility_bonus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hp_bonus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_hp_bonus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">damage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.item.Item" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Базовый предмет.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.item.Item.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#entities.item.Item.name" title="Ссылка на это определение">¶</a></dt>
+<dd><p>отображаемое имя.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.item.Item.item_type">
+<span class="sig-name descname"><span class="pre">item_type</span></span><a class="headerlink" href="#entities.item.Item.item_type" title="Ссылка на это определение">¶</a></dt>
+<dd><p>тип предмета (weapon, food, potion, gold etc).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.item.Item.on_pickup">
+<span class="sig-name descname"><span class="pre">on_pickup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.item.Item.on_pickup" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Кладет предмет в инвентарь. Эффект не применяется сразу.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.item.Item.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#entities.item.Item.to_dict" title="Ссылка на это определение">¶</a></dt>
+<dd><p>BASE (goida) сериализация (работает для 80% предметов)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.item.Item.use">
+<span class="sig-name descname"><span class="pre">use</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.item.Item.use" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Применяет предмет на игроке.
+Возвращает строку с сообщением.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 <section id="module-entities.player">
 <span id="entities-player-module"></span><h2>entities.player module<a class="headerlink" href="#module-entities.player" title="Ссылка на этот заголовок">¶</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="entities.player.Player">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.player.</span></span><span class="sig-name descname"><span class="pre">Player</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player" title="Ссылка на это определение">¶</a></dt>
 <dd><p>Базовые классы: <a class="reference internal" href="#entities.actor.Actor" title="entities.actor.Actor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Actor</span></code></a></p>
-<p>Класс игрока.</p>
+<p>Класс игрока с характеристиками, рюкзаком и боевой механикой.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.add_effect">
+<span class="sig-name descname"><span class="pre">add_effect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">effect</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.add_effect" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.player.Player.add_item">
 <span class="sig-name descname"><span class="pre">add_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.add_item" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Добавляет предмет в инвентарь если есть место.</p>
+<dd><p>Добавляет предмет в инвентарь, если есть место.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#entities.item.Item" title="entities.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></span>) – объект предмета</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True если добавлен, False если инвентарь полный</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.add_treasure">
+<span class="sig-name descname"><span class="pre">add_treasure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.add_treasure" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.player.Player.effects">
+<span class="sig-name descname"><span class="pre">effects</span></span><a class="headerlink" href="#entities.player.Player.effects" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Эффекты. От элексира</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.player.Player.equip_weapon">
 <span class="sig-name descname"><span class="pre">equip_weapon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weapon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.equip_weapon" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Экипирует оружие игрока.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>weapon</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="entities.items.html#entities.items.weapon.Weapon" title="entities.items.weapon.Weapon"><code class="xref py py-class docutils literal notranslate"><span class="pre">Weapon</span></code></a></span>) – объект оружия</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.from_dict">
+<span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.from_dict" title="Ссылка на это определение">¶</a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.gain_gold">
+<span class="sig-name descname"><span class="pre">gain_gold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amount</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.gain_gold" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Добавляет сокровища игроку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>amount</strong> (<span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></span>) – количество золота</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.player.Player.hp_lost_on_level">
+<span class="sig-name descname"><span class="pre">hp_lost_on_level</span></span><a class="headerlink" href="#entities.player.Player.hp_lost_on_level" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохранение харектеристик на уровне для баланса</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.player.Player.inventory">
+<span class="sig-name descname"><span class="pre">inventory</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code><span class="pre">[</span><a class="reference internal" href="#entities.item.Item" title="entities.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a><span class="pre">]</span></em><a class="headerlink" href="#entities.player.Player.inventory" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Инвентарь</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.is_alive">
+<span class="sig-name descname"><span class="pre">is_alive</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.is_alive" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Проверяет жив ли игрок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True если здоровье &gt; 0, иначе False</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.player.Player.list_inventory">
 <span class="sig-name descname"><span class="pre">list_inventory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.list_inventory" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Возвращает список предметов.</p>
+<dd><p>Возвращает список предметов в инвентаре.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<a class="reference internal" href="#entities.item.Item" title="entities.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>]</span></p>
+</dd>
+</dl>
 </dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.load_from_save">
+<span class="sig-name descname"><span class="pre">load_from_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.load_from_save" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="entities.player.Player.remove_item">
 <span class="sig-name descname"><span class="pre">remove_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.remove_item" title="Ссылка на это определение">¶</a></dt>
-<dd><p>Удаляет предмет если он есть.</p>
+<dd><p>Удаляет предмет из инвентаря, если он есть.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>item</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#entities.item.Item" title="entities.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></span>) – объект предмета</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></span></p>
+</dd>
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True если предмет был удалён, иначе False</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.player.Player.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><a class="headerlink" href="#entities.player.Player.strength" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Основные характеристики</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.tick_effects">
+<span class="sig-name descname"><span class="pre">tick_effects</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.tick_effects" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.to_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.player.Player.treasure">
+<span class="sig-name descname"><span class="pre">treasure</span></span><a class="headerlink" href="#entities.player.Player.treasure" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Счётчик золота / сокровищ</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.player.Player.use_item">
+<span class="sig-name descname"><span class="pre">use_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.player.Player.use_item" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Использует предмет из инвентаря.</p>
 </dd></dl>
 
 </dd></dl>
@@ -238,7 +698,7 @@ name (str): имя сущности.</p>
       </div>
       <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="index.html">Rogue 1980</a></h1>
+<h1 class="logo"><a href="index.html">ROGUE 1980</a></h1>
 
 
 
@@ -259,11 +719,14 @@ name (str): имя сущности.</p>
 <script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
 <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="modules.html">entities</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">entities package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">dataLayer</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dataLayer.html">dataLayer package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="presentation.html">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="items.html">items package</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">entities package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enemies.html">enemies package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI.html">AI package</a></li>
 </ul>
 </li>
 </ul>
@@ -272,9 +735,9 @@ name (str): имя сущности.</p>
 <h3>Related Topics</h3>
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
-  <li><a href="modules.html">entities</a><ul>
-      <li>Previous: <a href="modules.html" title="предыдущая глава">entities</a></li>
-      <li>Next: <a href="world.html" title="следующая глава">world package</a></li>
+  <li><a href="modules.html">dataLayer</a><ul>
+      <li>Previous: <a href="items.html" title="предыдущая глава">items package</a></li>
+      <li>Next: <a href="entities.enemies.html" title="следующая глава">entities.enemies package</a></li>
   </ul></li>
   </ul></li>
 </ul>

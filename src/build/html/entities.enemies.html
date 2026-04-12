@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>entities.enemies package &#8212; документация ROGUE 1980 v1.0</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=8f669bf1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="entities.enemies.AI package" href="entities.enemies.AI.html" />
+    <link rel="prev" title="entities package" href="entities.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="entities-enemies-package">
+<h1>entities.enemies package<a class="headerlink" href="#entities-enemies-package" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Ссылка на этот заголовок">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="entities.enemies.AI.html">entities.enemies.AI package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.AI.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI.ghost_ai">entities.enemies.AI.ghost_ai module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.AI.html#entities.enemies.AI.ghost_ai.ghost_take_turn"><code class="docutils literal notranslate"><span class="pre">ghost_take_turn()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI.ogr_ai">entities.enemies.AI.ogr_ai module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.AI.html#entities.enemies.AI.ogr_ai.ogr_take_turn"><code class="docutils literal notranslate"><span class="pre">ogr_take_turn()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI.snake_ai">entities.enemies.AI.snake_ai module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.AI.html#entities.enemies.AI.snake_ai.snake_mage_take_turn"><code class="docutils literal notranslate"><span class="pre">snake_mage_take_turn()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI.vampire_ai">entities.enemies.AI.vampire_ai module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="entities.enemies.AI.html#entities.enemies.AI.vampire_ai.vampire_take_turn"><code class="docutils literal notranslate"><span class="pre">vampire_take_turn()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="entities.enemies.AI.html#module-entities.enemies.AI">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Ссылка на этот заголовок">¶</a></h2>
+</section>
+<section id="module-entities.enemies.enemy_factory">
+<span id="entities-enemies-enemy-factory-module"></span><h2>entities.enemies.enemy_factory module<a class="headerlink" href="#module-entities.enemies.enemy_factory" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.enemies.enemy_factory.EnemyFactory">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemies.enemy_factory.</span></span><span class="sig-name descname"><span class="pre">EnemyFactory</span></span><a class="headerlink" href="#entities.enemies.enemy_factory.EnemyFactory" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Экспорт из json</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.enemies.enemy_factory.EnemyFactory.from_dict">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemies.enemy_factory.EnemyFactory.from_dict" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-entities.enemies.ghost">
+<span id="entities-enemies-ghost-module"></span><h2>entities.enemies.ghost module<a class="headerlink" href="#module-entities.enemies.ghost" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemies.ghost.</span></span><span class="sig-name descname"><span class="pre">Ghost</span></span><a class="headerlink" href="#entities.enemies.ghost.Ghost" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnemyType</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.agility">
+<span class="sig-name descname"><span class="pre">agility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.agility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.attack">
+<span class="sig-name descname"><span class="pre">attack</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.attack" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.char">
+<span class="sig-name descname"><span class="pre">char</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'g'</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.char" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.color">
+<span class="sig-name descname"><span class="pre">color</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'WHITE'</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.color" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.danger_const">
+<span class="sig-name descname"><span class="pre">danger_const</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.danger_const" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.defense">
+<span class="sig-name descname"><span class="pre">defense</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.defense" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.hostility">
+<span class="sig-name descname"><span class="pre">hostility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.hostility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.hp">
+<span class="sig-name descname"><span class="pre">hp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.hp" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.init_ai">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enemy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemies.ghost.Ghost.init_ai" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.max_floor">
+<span class="sig-name descname"><span class="pre">max_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.max_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.min_floor">
+<span class="sig-name descname"><span class="pre">min_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.min_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Ghost'</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.name" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.spawn_weight">
+<span class="sig-name descname"><span class="pre">spawn_weight</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.spawn_weight" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.strength" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ghost.Ghost.treasure">
+<span class="sig-name descname"><span class="pre">treasure</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemies.ghost.Ghost.treasure" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-entities.enemies.ogr">
+<span id="entities-enemies-ogr-module"></span><h2>entities.enemies.ogr module<a class="headerlink" href="#module-entities.enemies.ogr" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemies.ogr.</span></span><span class="sig-name descname"><span class="pre">Ogr</span></span><a class="headerlink" href="#entities.enemies.ogr.Ogr" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnemyType</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.agility">
+<span class="sig-name descname"><span class="pre">agility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.agility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.attack">
+<span class="sig-name descname"><span class="pre">attack</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.attack" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.char">
+<span class="sig-name descname"><span class="pre">char</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'O'</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.char" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.color">
+<span class="sig-name descname"><span class="pre">color</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'YELLOW'</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.color" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.danger_const">
+<span class="sig-name descname"><span class="pre">danger_const</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.danger_const" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.defense">
+<span class="sig-name descname"><span class="pre">defense</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.defense" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.hostility">
+<span class="sig-name descname"><span class="pre">hostility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.hostility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.hp">
+<span class="sig-name descname"><span class="pre">hp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">30</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.hp" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.init_ai">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enemy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemies.ogr.Ogr.init_ai" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.max_floor">
+<span class="sig-name descname"><span class="pre">max_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.max_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.min_floor">
+<span class="sig-name descname"><span class="pre">min_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.min_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Ogr'</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.name" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.spawn_weight">
+<span class="sig-name descname"><span class="pre">spawn_weight</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.spawn_weight" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.strength" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.ogr.Ogr.treasure">
+<span class="sig-name descname"><span class="pre">treasure</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">25</span></em><a class="headerlink" href="#entities.enemies.ogr.Ogr.treasure" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-entities.enemies.registry">
+<span id="entities-enemies-registry-module"></span><h2>entities.enemies.registry module<a class="headerlink" href="#module-entities.enemies.registry" title="Ссылка на этот заголовок">¶</a></h2>
+</section>
+<section id="module-entities.enemies.snake">
+<span id="entities-enemies-snake-module"></span><h2>entities.enemies.snake module<a class="headerlink" href="#module-entities.enemies.snake" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemies.snake.</span></span><span class="sig-name descname"><span class="pre">SnakeMage</span></span><a class="headerlink" href="#entities.enemies.snake.SnakeMage" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnemyType</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.agility">
+<span class="sig-name descname"><span class="pre">agility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.agility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.attack">
+<span class="sig-name descname"><span class="pre">attack</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.attack" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.char">
+<span class="sig-name descname"><span class="pre">char</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'s'</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.char" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.color">
+<span class="sig-name descname"><span class="pre">color</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'WHITE'</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.color" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.danger_const">
+<span class="sig-name descname"><span class="pre">danger_const</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.danger_const" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.defense">
+<span class="sig-name descname"><span class="pre">defense</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.defense" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.hostility">
+<span class="sig-name descname"><span class="pre">hostility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">9</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.hostility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.hp">
+<span class="sig-name descname"><span class="pre">hp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">12</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.hp" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.init_ai">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enemy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemies.snake.SnakeMage.init_ai" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.max_floor">
+<span class="sig-name descname"><span class="pre">max_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">21</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.max_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.min_floor">
+<span class="sig-name descname"><span class="pre">min_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.min_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Snake</span> <span class="pre">Mage'</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.name" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.sleep_chance">
+<span class="sig-name descname"><span class="pre">sleep_chance</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.3</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.sleep_chance" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.spawn_weight">
+<span class="sig-name descname"><span class="pre">spawn_weight</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.spawn_weight" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.strength" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.snake.SnakeMage.treasure">
+<span class="sig-name descname"><span class="pre">treasure</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">35</span></em><a class="headerlink" href="#entities.enemies.snake.SnakeMage.treasure" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-entities.enemies.vampire">
+<span id="entities-enemies-vampire-module"></span><h2>entities.enemies.vampire module<a class="headerlink" href="#module-entities.enemies.vampire" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemies.vampire.</span></span><span class="sig-name descname"><span class="pre">Vampire</span></span><a class="headerlink" href="#entities.enemies.vampire.Vampire" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnemyType</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.agility">
+<span class="sig-name descname"><span class="pre">agility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.agility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.attack">
+<span class="sig-name descname"><span class="pre">attack</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.attack" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.char">
+<span class="sig-name descname"><span class="pre">char</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'v'</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.char" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.color">
+<span class="sig-name descname"><span class="pre">color</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'RED'</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.color" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.danger_const">
+<span class="sig-name descname"><span class="pre">danger_const</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.danger_const" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.defense">
+<span class="sig-name descname"><span class="pre">defense</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.defense" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.drain_hp">
+<span class="sig-name descname"><span class="pre">drain_hp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.drain_hp" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.first_strike_miss">
+<span class="sig-name descname"><span class="pre">first_strike_miss</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.first_strike_miss" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.hostility">
+<span class="sig-name descname"><span class="pre">hostility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">8</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.hostility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.hp">
+<span class="sig-name descname"><span class="pre">hp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">15</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.hp" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.init_ai">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_ai</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enemy</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#entities.enemies.vampire.Vampire.init_ai" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.max_floor">
+<span class="sig-name descname"><span class="pre">max_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.max_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.min_floor">
+<span class="sig-name descname"><span class="pre">min_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">7</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.min_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Vampire'</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.name" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.spawn_weight">
+<span class="sig-name descname"><span class="pre">spawn_weight</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.spawn_weight" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.strength" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.vampire.Vampire.treasure">
+<span class="sig-name descname"><span class="pre">treasure</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">50</span></em><a class="headerlink" href="#entities.enemies.vampire.Vampire.treasure" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-entities.enemies.zombie">
+<span id="entities-enemies-zombie-module"></span><h2>entities.enemies.zombie module<a class="headerlink" href="#module-entities.enemies.zombie" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.enemies.zombie.</span></span><span class="sig-name descname"><span class="pre">Zombie</span></span><a class="headerlink" href="#entities.enemies.zombie.Zombie" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">EnemyType</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.agility">
+<span class="sig-name descname"><span class="pre">agility</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.agility" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.attack">
+<span class="sig-name descname"><span class="pre">attack</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">4</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.attack" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.char">
+<span class="sig-name descname"><span class="pre">char</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'z'</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.char" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.color">
+<span class="sig-name descname"><span class="pre">color</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'GREEN'</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.color" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.danger_const">
+<span class="sig-name descname"><span class="pre">danger_const</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.danger_const" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.defense">
+<span class="sig-name descname"><span class="pre">defense</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.defense" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.hp">
+<span class="sig-name descname"><span class="pre">hp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.hp" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.max_floor">
+<span class="sig-name descname"><span class="pre">max_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.max_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.min_floor">
+<span class="sig-name descname"><span class="pre">min_floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.min_floor" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Zombie'</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.name" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.spawn_weight">
+<span class="sig-name descname"><span class="pre">spawn_weight</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.spawn_weight" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.strength">
+<span class="sig-name descname"><span class="pre">strength</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.strength" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="entities.enemies.zombie.Zombie.treasure">
+<span class="sig-name descname"><span class="pre">treasure</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></em><a class="headerlink" href="#entities.enemies.zombie.Zombie.treasure" title="Ссылка на это определение">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-entities.enemies">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-entities.enemies" title="Ссылка на этот заголовок">¶</a></h2>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">ROGUE 1980</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">dataLayer</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="dataLayer.html">dataLayer package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presentation.html">presentation package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">world package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="items.html">items package</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="entities.html">entities package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="enemies.html">enemies package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AI.html">AI package</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="modules.html">dataLayer</a><ul>
+  <li><a href="entities.html">entities package</a><ul>
+      <li>Previous: <a href="entities.html" title="предыдущая глава">entities package</a></li>
+      <li>Next: <a href="entities.enemies.AI.html" title="следующая глава">entities.enemies.AI package</a></li>
+  </ul></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, nellaror, madgeker.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/entities.enemies.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
